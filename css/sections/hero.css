@@ -1,0 +1,45 @@
+/* SCENE 1: THE DOOR (stage 0 closed, 1 opening, 2 inside; set on .door-scene[data-stage]) */
+.door-scene { position: relative; overflow: hidden; }
+.door-scene[data-stage="2"] .outside, .door-scene:not([data-stage="2"]) .inside { display: none; }
+
+.outside { position: relative; background: var(--ink); color: #fff; min-height: 820px; }
+.outside__inner { max-width: var(--max); margin: 0 auto; padding: 0 5%; min-height: 820px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+.outside__copy { flex: 1 1 560px; min-width: 0; position: relative; z-index: 2; }
+.hero-h { font: 600 112px/.96 var(--f-head); letter-spacing: -.045em; }
+.hero-lede { margin-top: 36px; font-size: 20px; line-height: 1.6; color: var(--g-200); max-width: 540px; font-weight: 300; }
+.hero-ctas { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+.doorcol { flex: 0 1 460px; min-width: 320px; height: 820px; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 120px; }
+.doorcol__floor { position: absolute; left: -40%; right: -40%; bottom: 120px; height: 1px; background: var(--line-dark); }
+.beam { position: absolute; z-index: 1; bottom: 0; height: 120px; left: 50%; width: 300px; margin-left: -150px; background: var(--mint); opacity: .18; clip-path: polygon(90% 0%, 100% 0%, 118% 100%, 72% 100%); }
+.zoom { position: relative; z-index: 3; transform-origin: 50% 55%; }
+.door { position: relative; display: block; width: 300px; height: 520px; padding: 0; border: 12px solid var(--cell-2); border-bottom: 0; background: #fff; cursor: pointer; perspective: 1600px; }
+.door__leaf { position: absolute; inset: 0; display: block; background: var(--cell); border: 1px solid var(--edge); transform-origin: left center; transform: rotateY(-7deg); }
+.door__p { position: absolute; left: 26px; right: 26px; border: 1px solid var(--line-dark); }
+.door__p--top { top: 30px; height: 190px; }
+.door__p--bot { top: 244px; height: 220px; }
+.door__handle { position: absolute; right: 22px; top: 258px; width: 6px; height: 46px; background: var(--mint); }
+.push { position: absolute; bottom: 72px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .28em; color: var(--g-400); }
+.flood { position: absolute; inset: 0; z-index: 6; background: #fff; pointer-events: none; opacity: 0; }
+
+/* Peek, swing, zoom and flood are animated by js/sections/door.js (GSAP). */
+
+.inside { background: #fff; min-height: 820px; }
+.inside__inner { max-width: var(--max); margin: 0 auto; padding: 120px 5% 112px; }
+.inside__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.replay { background: none; border: 0; padding: 0; min-height: 44px; font-size: 13px; letter-spacing: .14em; color: var(--g-500); cursor: pointer; }
+.replay:hover { color: var(--ink); }
+.inside-h { margin-top: 24px; font: 600 76px/1.04 var(--f-head); letter-spacing: -.045em; max-width: 1160px; }
+.inside__grid { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 56px; align-items: stretch; justify-content: space-between; }
+.inside__left { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; }
+.inside__p { font-size: 19px; line-height: 1.65; color: var(--g-600); max-width: 600px; font-weight: 300; }
+.row-ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.event { flex: 0 1 420px; background: var(--ink); color: #fff; border-top: 4px solid var(--mint); padding: 32px 32px 30px; display: flex; flex-direction: column; }
+.event__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.tag { background: var(--mint); color: var(--ink); padding: 5px 10px; font-size: 11px; letter-spacing: .16em; font-weight: 600; }
+.event__title { margin-top: 22px; font: 600 30px/1.12 var(--f-head); letter-spacing: -.02em; }
+.event__meta { margin-top: 8px; font-size: 13px; letter-spacing: .08em; color: var(--g-300); }
+.event__rule { height: 1px; background: var(--line-dark); margin: 22px 0; }
+.event__text { font-size: 15px; line-height: 1.6; color: var(--g-200); }
+.event__link { margin-top: 24px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; border-bottom: 1px solid var(--mint); }
+

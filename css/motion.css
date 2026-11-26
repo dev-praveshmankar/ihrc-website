@@ -1,0 +1,10 @@
+/* Ambient loops stay in CSS (they never depend on scroll).
+   Entrances, scroll reveals, the door, the pin, counters, marquee, stamp and pill are GSAP: see js/sections/*.js. */
+@keyframes pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.pulse { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes ring { 0% { opacity: 0; transform: scale(.25); } 25% { opacity: .9; } 100% { opacity: 0; transform: scale(1); } }
+.ring { transform-box: fill-box; transform-origin: center; animation: ring 3s ease-out infinite; }
+.ring-2 { animation-delay: 1s; }
+.ring-3 { animation-delay: 2s; }
+@keyframes draw { 0% { stroke-dashoffset: 1; } 55%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.draw { stroke-dasharray: 1; animation: draw 3.2s ease-in-out infinite; }

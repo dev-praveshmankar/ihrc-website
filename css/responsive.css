@@ -1,0 +1,73 @@
+/* Breakpoints (keep in sync with js/lib/motion.js (MQ) and docs/QA-CHECKLIST.md)
+   Desktop  >= 981px wide (design frame 1366, QA at 1366 and 1440)
+   Tablet   761px to 980px (layout of mobile, wider gutters)
+   Mobile   <= 760px (design frame 375, QA at 375 and 390)
+   The pinned "What members get" scene runs only on desktop between 700px and 1399px tall. */
+
+/* ---------- tablet and mobile ---------- */
+@media (max-width: 980px) {
+  .head__links .nl { display: none; }
+  .menu-btn { display: inline-flex; }
+  .doorcol { display: none; }
+  .outside, .outside__inner { min-height: 640px; }
+  .hero-h { font-size: 88px; }
+  .inside-h { font-size: 56px; }
+  .numbers__grid { grid-template-columns: 1fr 1fr; }
+  .num:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+  .head__nav { padding: 12px 5%; flex-wrap: nowrap; }
+  .head__links { flex-wrap: nowrap; gap: 8px; }
+  .head__logo img { height: 36px; }
+  .head__cta { padding: 10px 12px; font-size: 13px; white-space: nowrap; }
+  .outside, .outside__inner { min-height: 560px; }
+  .hero-h { font-size: 60px; }
+  .hero-lede { font-size: 18px; margin-top: 28px; }
+  .btn { min-height: 52px; padding: 0 22px; }
+  .inside__inner { padding: 88px 5% 80px; }
+  .inside-h { font-size: 40px; }
+  .inside__p { font-size: 17px; }
+  .h-xl { font-size: 42px; }
+  .members-h { font-size: 34px; }
+  .numbers__grid { grid-template-columns: 1fr; }
+  .num { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-dark); }
+  .num:first-child { border-top: 0; }
+  .num__v { font-size: 64px; }
+  .logo-cell { width: 160px; height: 88px; }
+  .pcard { padding: 0 18px 18px; }
+  .pcard__t { font-size: 22px; }
+  .record .wrap, .teams .wrap { padding-top: 88px; padding-bottom: 88px; }
+  .files { grid-template-columns: 1fr; margin-top: 40px; }
+  .file { min-height: 0; padding: 24px 22px; }
+  .file__q { font-size: 22px; margin-top: 28px; }
+  .gath > .wrap:first-child { padding-top: 88px; }
+  .reel { margin-top: 36px; }
+  .frame { min-width: 280px; flex-basis: 280px; }
+  .frame__img { height: 220px; }
+  .frame__title { font-size: 22px; }
+  .gath__story { padding-top: 32px; padding-bottom: 88px; }
+  .story__main, .story__people { padding: 32px 22px; }
+  .story__title { font-size: 30px; }
+  .why .wrap { padding-top: 64px; padding-bottom: 64px; }
+  .beat { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-dark); }
+  .beat:first-child { border-top: 0; }
+  .promise { padding: 20px; }
+  .teams__num { font-size: 64px; }
+  .programs { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .prog__t { font-size: 17px; }
+  .invite__grid { padding-top: 88px; padding-bottom: 88px; gap: 48px; }
+  .form { grid-template-columns: 1fr; }
+  .ticket { padding: 32px 24px; }
+  .ticket__name { font-size: 38px; }
+  .pill { right: 16px; bottom: 16px; }
+  .pill__t { display: none; }
+}
+
+/* ---------- reduced motion: CSS loops and hovers off (GSAP checks the same query) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ring, .draw, .pulse { animation: none !important; }
+  .file, .frame, .frame__img img, .zoom-img, .x, .beat, .logo-cell { transition: none !important; }
+}

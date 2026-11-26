@@ -1,0 +1,16 @@
+/* Design tokens. Replace values here when the design guideline arrives; every section reads from these. */
+:root {
+  --ink: #0a0c0b;
+  --mint: #76ddac;
+  --green: #0b7443;
+  --paper: #f5f5f3;
+  --g-100: #d5d9d6; --g-200: #b4bab6; --g-300: #9aa19d; --g-400: #858c88;
+  --g-500: #6b726e; --g-600: #5c635f; --g-700: #3a403c;
+  --line-dark: #262b28; --line-light: #d6d9d7; --cell: #141816; --cell-2: #1c211e; --edge: #2e3430;
+  --f-head: "Inter", system-ui, sans-serif;
+  --f-body: "Fira Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-door: cubic-bezier(.7, 0, .2, 1);
+  --max: 1320px;
+}
+

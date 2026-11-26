@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility check · IHRC</title>
+<style>
+  body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: #f5f5f3; color: #0a0c0b; }
+  header { padding: 16px 20px; background: #0a0c0b; color: #fff; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header button { min-height: 40px; padding: 0 14px; border: 0; background: #76ddac; font: inherit; cursor: pointer; }
+  main { display: grid; grid-template-columns: 1fr 420px; gap: 0; height: calc(100vh - 72px); }
+  iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  #out { overflow: auto; padding: 16px 20px; }
+  .v { border-left: 4px solid #c0392b; background: #fff; padding: 10px 12px; margin: 10px 0; }
+  .v.minor, .v.moderate { border-color: #e1a33b; }
+  code { font-size: 12px; word-break: break-all; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <strong>Accessibility check (axe-core, WCAG 2.2 AA)</strong>
+  <button type="button" data-run="1366">Run at 1366px (desktop)</button>
+  <button type="button" data-run="375">Run at 375px (mobile)</button>
+  <span id="status">Open this page from the local server, then pick a width.</span>
+</header>
+<main>
+  <iframe id="site" title="Site under test" src="../index.html"></iframe>
+  <section id="out" aria-live="polite"></section>
+</main>
+<script>
+  const frame = document.getElementById('site'), out = document.getElementById('out'), status = document.getElementById('status');
+  async function run(width) {
+    frame.style.width = width + 'px';
+    status.textContent = 'Running at ' + width + 'px...';
+    await new Promise((r) => { frame.onload = r; frame.contentWindow.location.reload(); });
+    await new Promise((r) => setTimeout(r, 1500));
+    const doc = frame.contentDocument;
+    const s = doc.createElement('script'); s.textContent = await (await fetch('https://cdn.jsdelivr.net/npm/axe-core@4.10.2/axe.min.js')).text(); doc.head.appendChild(s);
+    const res = await frame.contentWindow.axe.run(doc, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } });
+    window.lastResult = res;
+    status.textContent = width + 'px: ' + res.violations.length + ' rule(s) failing, ' + res.passes.length + ' passing, ' + res.incomplete.length + ' to review by hand.';
+    out.innerHTML = res.violations.length ? '' : '<p>No automatic violations. Still run the manual checks in docs/ACCESSIBILITY.md.</p>';
+    res.violations.forEach((v) => {
+      const d = document.createElement('div');
+      d.className = 'v ' + v.impact;
+      d.innerHTML = '<strong>' + v.impact + ': ' + v.help + '</strong> (' + v.id + ')<br>' + v.nodes.slice(0, 5).map((n) => '<code>' + n.target.join(' ') + '</code>').join('<br>') + (v.nodes.length > 5 ? '<br>+ ' + (v.nodes.length - 5) + ' more' : '');
+      out.appendChild(d);
+    });
+  }
+  document.querySelectorAll('[data-run]').forEach((b) => b.addEventListener('click', () => run(+b.dataset.run)));
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* LOGOS */
+.logos { background: #fff; border-bottom: 1px solid #e6e8e6; padding: 64px 0 72px; }
+.logos__title { max-width: var(--max); margin: 0 auto; padding: 0 5%; font-size: 12px; letter-spacing: .22em; color: var(--g-500); font-weight: 500; text-align: center; }
+.marquee { margin-top: 32px; overflow: hidden; width: 100%; }
+.track { display: flex; align-items: stretch; width: max-content; border-block: 1px solid #e6e8e6; }
+.logo-cell { flex: none; width: 210px; height: 104px; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e6e8e6; transition: background-color .25s ease; }
+.logo-cell:hover { background: var(--paper); }
+.logo-cell img { max-height: 36px; max-width: 140px; width: auto; height: auto; }
+
+.marquee-ctrl { display: flex; justify-content: center; margin-top: 16px; }
+.marquee-ctrl button { min-height: 44px; padding: 0 16px; background: none; border: 1px solid #d6d9d7; color: var(--g-500); font-size: 13px; letter-spacing: .08em; cursor: pointer; }
