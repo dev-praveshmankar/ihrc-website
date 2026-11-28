@@ -39,7 +39,7 @@ export function initHeader() {
   }
   gsap.set(pill, { yPercent: 160, autoAlpha: 0 });
 
-  // Mobile menu (below 981px the nav links collapse into it).
+  // Menu (below 1201px the nav links collapse into it).
   const btn = $('[data-menu-btn]'), menu = $('[data-menu]');
   const setMenu = (open) => { btn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('is-open', open); btn.textContent = open ? 'Close' : 'Menu'; };
   btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));

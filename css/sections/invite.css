@@ -11,34 +11,71 @@
 .in::placeholder { color: var(--g-600); }
 .form__err { grid-column: 1 / -1; font-size: 14px; color: var(--mint); }
 .form__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 8px; }
-.form__login { font-size: 15px; color: var(--g-200); border-bottom: 1px solid var(--g-700); padding-bottom: 2px; }
-.sent { margin-top: 44px; max-width: 560px; border-left: 4px solid var(--mint); padding: 8px 0 8px 28px; }
-.sent__t { font: 500 28px var(--f-head); }
+/* Sign-in for existing members: a text link with the Google G, on the same line as the request button. */
+.form__actions .form__or { font-size: 15px; color: var(--g-300); margin-right: -8px; }
+.glink { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: #fff; padding-bottom: 2px; border-bottom: 1px solid var(--mint); }
+.glink svg { width: 17px; height: 17px; flex: none; }
+.glink:hover { color: var(--mint); opacity: 1; }
+.sent { margin-top: 44px; max-width: 580px; display: flex; align-items: flex-start; gap: 20px; padding: 24px 28px; border-radius: 12px;
+  background: rgba(118, 221, 172, .07); border: 1px solid rgba(118, 221, 172, .35); }
+.sent[hidden] { display: none; }
+/* Success check: the ring draws itself, then the tick, so it's unmistakable the request went through. */
+.sent__icon { flex: none; width: 52px; height: 52px; }
+.sent__icon svg { width: 100%; height: 100%; fill: none; stroke: var(--mint); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sent__ring { stroke-dasharray: 145; stroke-dashoffset: 145; animation: sent-draw .6s ease-out .1s forwards; fill: rgba(118, 221, 172, .12); }
+.sent__tick { stroke-width: 3.6; stroke-dasharray: 34; stroke-dashoffset: 34; animation: sent-draw .4s ease-out .6s forwards; }
+@keyframes sent-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sent__ring, .sent__tick { animation: none; stroke-dashoffset: 0; } }
+.sent__copy { min-width: 0; padding-top: 4px; }
+.sent__t { font: 600 26px var(--f-head); letter-spacing: -.01em; color: #fff; }
 .sent__p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--g-300); }
 .perks { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--line-dark); max-width: 620px; }
 .perk { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--line-dark); display: flex; gap: 14px; font-size: 15px; line-height: 1.5; color: var(--g-100); }
 .perk span:first-child { color: var(--mint); font-size: 12px; letter-spacing: .1em; padding-top: 3px; }
-.ticket-col { flex: 1 1 440px; min-width: 0; position: relative; padding-top: 12px; }
-.ticket { background: var(--paper); color: var(--ink); padding: 44px 44px 36px; position: relative; overflow: hidden; border-top: 6px solid var(--mint); }
-.ticket__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; font-size: 11px; letter-spacing: .26em; font-weight: 600; }
-.ticket__top > span:last-child { letter-spacing: .2em; color: var(--g-500); font-weight: 400; }
-.ticket__held { margin-top: 64px; font-size: 12px; letter-spacing: .22em; color: var(--g-500); }
-.ticket__name { margin-top: 14px; font: 600 48px/1.04 var(--f-head); letter-spacing: -.035em; min-height: 50px; word-break: break-word; }
-.ticket__line { margin-top: 12px; font-size: 18px; color: var(--g-700); min-height: 26px; }
-.ticket__picks { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ticket__picks[hidden] { display: none; }
-.ticket__picks-l { font-size: 11px; letter-spacing: .22em; color: var(--g-500); margin-right: 4px; }
-.ticket__chip { background: var(--ink); color: var(--mint); padding: 5px 10px; font-size: 12px; letter-spacing: .06em; }
-.ticket__rule { margin-top: 44px; height: 1px; background: #cdd1ce; }
-.ticket__p { margin-top: 22px; font-size: 15px; line-height: 1.6; color: var(--g-700); max-width: 360px; }
-.meter { margin-top: 28px; display: flex; align-items: center; gap: 12px; }
-.meter__bar { flex: 1; height: 4px; background: var(--line-light); }
-.meter__bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width .4s ease; }
-.meter span { font-size: 12px; letter-spacing: .08em; color: var(--g-500); white-space: nowrap; }
-.ticket__foot { margin-top: 20px; display: flex; justify-content: space-between; font-size: 13px; color: var(--g-500); }
-.ticket__foot strong { color: var(--ink); font-weight: 600; }
-.stamp { position: absolute; right: 36px; top: 108px; border: 3px solid var(--green); color: var(--green); padding: 10px 16px; font: 700 18px var(--f-head); letter-spacing: .18em; transform: rotate(-14deg); }
-.stamp[hidden] { display: none; }
-.ticket__shadow1 { height: 14px; margin: 0 22px; background: var(--line-dark); }
-.ticket__shadow2 { height: 14px; margin: 0 44px; background: var(--cell-2); }
+.ticket-col { flex: 1 1 440px; min-width: 0; position: relative; display: flex; justify-content: center; }
 
+/* The invitation as a lanyard ID badge (reference: conference badges). It hangs from a strap and clip, sways
+   gently, and fills in as the visitor types. Green sunburst top (echoes the IHRC mark), warm paper body. */
+.badge { --bw: 360px; position: relative; width: var(--bw); max-width: 100%; padding-top: 150px; transform-origin: 50% 0;
+  animation: badge-sway 6s ease-in-out infinite; }
+@keyframes badge-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@media (prefers-reduced-motion: reduce) { .badge { animation: none; } }
+.badge__strap { position: absolute; left: 50%; top: -128px; width: 34px; height: 262px; margin-left: -17px; z-index: 1;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .09) 0 1px, transparent 1px 4px),
+              linear-gradient(90deg, #075f37 0%, #0b7443 30%, #129256 55%, #0b7443 80%, #075f37 100%);
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .7); }
+.badge__clip { position: absolute; left: 50%; top: 118px; width: 40px; height: 56px; margin-left: -20px; z-index: 3;
+  fill: none; stroke: #c9cfcc; stroke-width: 3.5; stroke-linejoin: round; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .6)); }
+.badge__back { position: absolute; left: 14px; right: -14px; top: 166px; bottom: -12px; z-index: 0; border-radius: 14px;   /* a second badge peeking behind */
+  background: linear-gradient(180deg, #3fb985 0 40%, #e3dccb 40%); transform: rotate(4deg); opacity: .55; }
+
+.ticket { position: relative; z-index: 2; overflow: hidden; border-radius: 14px; background: #efe9da; color: var(--forest);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.badge__art { position: relative; height: 200px; background: radial-gradient(120% 90% at 50% 0%, #0f8a50 0%, #0b7443 55%, #075f37 100%); }
+.badge__rays { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #8fe3b8; stroke-width: 2.6; }   /* the IHRC mark, scaled up around the punch hole */
+.badge__mk--1 { opacity: .95; }
+.badge__mk--2 { opacity: .55; }
+.badge__mk--3 { opacity: .28; }
+.badge__hole { position: absolute; left: 50%; top: 24px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 4px #0b7443, 0 0 0 6px rgba(143, 227, 184, .7), inset 0 2px 3px rgba(0, 0, 0, .8); }
+.badge__no { position: absolute; right: 18px; bottom: 14px; font-size: 11px; letter-spacing: .18em; color: #d4f5e3; }
+
+.badge__body { padding: 22px 26px 22px; }
+.ticket__line { font-size: 13px; color: #3c5a4e; min-height: 18px; word-break: break-word; }
+.ticket__name { margin-top: 6px; font: 600 38px/1.02 var(--f-head); letter-spacing: -.03em; color: var(--forest); min-height: 40px; word-break: break-word; }
+.ticket__picks { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ticket__picks[hidden] { display: none; }
+.ticket__picks-l { font-size: 10px; letter-spacing: .2em; color: #5e7a6e; margin-right: 2px; }
+.ticket__chip { background: var(--forest); color: var(--mint); padding: 4px 9px; font-size: 11px; letter-spacing: .05em; border-radius: 4px; }
+.meter { margin-top: 18px; display: flex; align-items: center; gap: 10px; }
+.meter__bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(0, 44, 33, .12); overflow: hidden; }
+.meter__bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width .4s ease; }
+.meter span { font-size: 11px; letter-spacing: .06em; color: #5e7a6e; white-space: nowrap; }
+.badge__foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(0, 44, 33, .14); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.badge__brand { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--f-head); color: var(--forest); }
+.badge__brand img { width: 22px; height: 22px; }
+.badge__meta { font-size: 11px; line-height: 1.35; color: #5e7a6e; text-align: right; }
+.badge__meta strong { color: var(--forest); font-weight: 600; }
+.stamp { position: absolute; right: 40px; top: 206px; border: 3px solid var(--green); color: var(--green); padding: 6px 10px; border-radius: 4px;
+  font: 700 13px var(--f-sub); letter-spacing: .14em; transform: rotate(-14deg); background: rgba(239, 233, 218, .85); }
+.stamp[hidden] { display: none; }

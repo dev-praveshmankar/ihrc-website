@@ -3,16 +3,19 @@
 
 const IMG = 'assets/images';
 
+/* Logo widths are set for equal visual weight, not equal height: each logo gets about the same inked area
+   (width × height ≈ 3000px²), nudged up for light or thin marks and down for dense ones.
+   Wide wordmarks come out shorter, compact marks taller. They render at 66.6% of these widths (56.6% on mobile), and never wider than their cell. */
 export const LOGOS = [
-  ['amazon', 'Amazon'], ['microsoft', 'Microsoft'], ['oracle', 'Oracle'], ['walmart', 'Walmart'], ['havells', 'Havells'],
-  ['techmahindra', 'Tech Mahindra'], ['syngene', 'Syngene'], ['gehealthcare', 'GE HealthCare'], ['commbank', 'Commonwealth Bank']
-].map(([file, alt]) => ({ src: `${IMG}/logos/logo-${file}.svg`, alt }));
+  ['amazon', 'Amazon', 95], ['microsoft', 'Microsoft', 122], ['oracle', 'Oracle', 136], ['walmart', 'Walmart', 117], ['havells', 'Havells', 118],
+  ['techmahindra', 'Tech Mahindra', 105], ['syngene', 'Syngene', 111], ['gehealthcare', 'GE HealthCare', 146], ['commbank', 'Commonwealth Bank', 72]
+].map(([file, alt, w]) => ({ src: `${IMG}/logos/logo-${file}.svg`, alt, w }));
 
 export const REASONS = [
-  { name: 'Connect', title: 'Peers who face what you face.', text: 'A verified room of HR leaders and professionals. Ask the questions you would only ask a trusted colleague, and hear how others are handling them.', points: ['Members-only discussions and opinions', 'Priority access to IHRC events', 'Verified members only, no selling'], quote: 'The conversations you cannot have on LinkedIn.', alt: 'You at the centre of the table, connecting to the seats around you and the wider network behind each one' },
-  { name: 'Learn', title: 'Learn from people who have done the job.', text: 'Sessions, webinars and the India HR Conclave, led by practitioners on the questions HR leaders are actually facing this year.', points: ['Members-only webinars', 'Keynotes and panels at the India HR Conclave', 'Blogs written by fellow members'], quote: 'Real answers from people who have been there.', alt: 'One seat at the table speaking while signals travel across the room' },
-  { name: 'Grow', title: 'Put your thinking in front of your peers.', text: 'Publish your perspective, share your opinion on the issues shaping HR, and build a profile your peers recognise.', points: ['Publish your own blogs on IHRC', 'Share opinions on topical HR questions', 'Get featured for your contributions'], quote: 'Be known for how you think, not just your title.', alt: 'One seat moving to the centre of the table as every other seat points to it' },
-  { name: 'Thrive', title: 'Look after the people who look after everyone.', text: 'Wellbeing for HR leaders, including financial wellbeing. Expert-led, plain-language sessions on tax, salary structuring and planning, with no sales pressure. When you are ready, the same clarity for your team.', points: ['Wellbeing sessions for members', 'Nothing sold to you', 'Bring it to your team, when you choose'], stat: '2 in 3 professionals say personal finances add to their stress during work hours.', source: '1 Finance workplace survey, 2026 (637 professionals, six metros)', alt: 'A steady pulse running across the table with every seat lit' }
+  { name: 'Connect', title: "Build connections you can count on", text: "Connect with verified HR heads, founders and CXOs who understand your professional challenges. Exchange perspectives, seek advice and learn how others approach similar decisions.", points: ["Members-only peer discussions", "Priority access to IHRC events", "Verified network of HR and business leaders"], quote: 'The conversations you cannot have on LinkedIn.', alt: 'You at the centre of the table, connecting to the seats around you and the wider network behind each one' },
+  { name: 'Learn', title: "Learn what works from those who've tried it", text: "Get first-hand insights from experienced HR professionals through webinars, expert-led sessions and industry research.", points: ["Exclusive webinars and learning sessions", "Insights from past India HR Conclaves", "Industry research and member-written articles"], quote: 'Real answers from people who have been there.', alt: 'One seat at the table speaking while signals travel across the room' },
+  { name: 'Grow', title: "Make your voice heard across the HR community", text: "Share your perspectives on important HR issues, publish your articles and build recognition among industry peers through IHRC to reach a wider audience.", points: ["Publish your articles on IHRC", "Contribute to discussions on current HR issues", "Get recognised for your contributions"], quote: 'Be known for how you think, not just your title.', alt: 'One seat moving to the centre of the table as every other seat points to it' },
+  { name: 'Thrive', title: "Bring financial wellbeing into your workplace", text: "IHRC helps you explore ways to improve employees' financial awareness through expert-led sessions on taxation, salary structures and financial planning. You can also extend these learning opportunities to your organisation.", points: ["Expert-led financial wellbeing sessions", "Practical insights on tax and financial planning", "Opportunities to organise sessions for your employees"], stat: '2 in 3 professionals say personal finances add to their stress during work hours.', source: '1 Finance workplace survey, 2026 (637 professionals, six metros)', alt: 'A steady pulse running across the table with every seat lit' }
 ];
 
 export const REASON_ICONS = [
@@ -22,13 +25,23 @@ export const REASON_ICONS = [
   '<path d="M6 26h9l4-9 6 18 5-12 3 3h9"/>'
 ];
 
+/* Off the record cards. type: 'question' (from the community), 'opinion' (from the community) or 'quote' (from a Conclave).
+   Mix the three freely. Only the first 6 show (SHOW in js/sections/record.js); the last row fades out. */
+export const FILE_TYPES = { question: 'Community question', opinion: 'Community opinion', quote: 'Conclave quote' };
+/* Bottom line of each card: where it came from. */
+export const FILE_SOURCE = { question: 'Raised at', opinion: 'Shared in', quote: 'Said at' };
+
+/* PLACEHOLDER: the opinion and quote cards below are sample text until Nikita's team shares the real ones. */
 export const FILES = [
-  { no: '014', a: 'Is the ', x: '70-hour', b: ' work week a breakthrough, or a burnout plan?', where: 'India HR Conclave 2025', tag: 'The 70-hour week' },
-  { no: '027', a: 'When ', x: 'AI', b: ' can do the rest, what do we still need people for?', where: 'India HR Conclave 2026', tag: 'AI and people' },
-  { no: '031', a: 'Our people earn well. So why are they ', x: 'running short', b: ' every month?', where: 'India HR Mixer 2024', tag: 'Money stress' },
-  { no: '038', a: 'How do you convince the board that ', x: 'burnout', b: ' is a business problem?', where: 'Closed-door session', tag: 'Burnout' },
-  { no: '042', a: 'Which ', x: 'benefits', b: ' are worth keeping when everyone is cutting costs?', where: 'Closed-door session', tag: 'Benefits' },
-  { no: '049', a: 'What does an inclusive workplace look like when ', x: 'nobody', b: ' is watching?', where: 'India HR Conclave 2025', tag: 'Inclusion' }
+  { type: 'question', no: '014', a: 'Is the ', x: '70-hour', b: ' work week a breakthrough, or a burnout plan?', where: 'India HR Conclave 2025', tag: 'The 70-hour week' },
+  { type: 'opinion', placeholder: true, a: 'Most ', x: 'wellness programmes', b: ' fail because nobody asks employees what they actually need.', where: 'Community discussion' },
+  { type: 'quote', placeholder: true, a: 'The best HR decision I made this year was ', x: 'saying no', b: ' to a policy everyone wanted.', where: 'India HR Conclave 2026' },
+  { type: 'question', no: '027', a: 'When ', x: 'AI', b: ' can do the rest, what do we still need people for?', where: 'India HR Conclave 2026', tag: 'AI and people' },
+  { type: 'question', no: '031', a: 'Our people earn well. So why are they ', x: 'running short', b: ' every month?', where: 'India HR Mixer 2024', tag: 'Money stress' },
+  { type: 'opinion', placeholder: true, a: 'Hybrid work did not break culture. ', x: 'Weak managers', b: ' did.', where: 'Community discussion' },
+  { type: 'question', no: '038', a: 'How do you convince the board that ', x: 'burnout', b: ' is a business problem?', where: 'Closed-door session', tag: 'Burnout' },
+  { type: 'question', no: '042', a: 'Which ', x: 'benefits', b: ' are worth keeping when everyone is cutting costs?', where: 'Closed-door session', tag: 'Benefits' },
+  { type: 'question', no: '049', a: 'What does an inclusive workplace look like when ', x: 'nobody', b: ' is watching?', where: 'India HR Conclave 2025', tag: 'Inclusion' }
 ];
 
 export const SPEAKER_PHOTOS = {
@@ -38,8 +51,8 @@ export const SPEAKER_PHOTOS = {
 export const speakerSrc = (file) => `${IMG}/gatherings/speakers/${file}`;
 
 export const EDITIONS = [
-  { file: 'gatherings-conclave-2026.jpg', pos: '50% 14%', label: 'INDIA HR CONCLAVE 2026', title: 'The Human Edge', watch: 'Watch India HR Conclave 2026', meta: '500+ founders, HR heads & CXOs · 20+ speakers',
-    intro: 'As AI reshapes what organisations can automate, this conclave focuses on what remains irreplaceably human. How we lead, how we care for our people, and how we renegotiate the terms of work itself.',
+  { file: 'gatherings-conclave-2026.jpg', pos: '50% 14%', label: 'INDIA HR CONCLAVE 2026', title: 'The Human Edge', watch: 'Watch India HR Conclave 2026', meta: '500+ founders, HR heads & CXOs | 20+ speakers',
+    intro: 'As AI takes on more tasks, what remains uniquely human? The Human Edge explored the judgement, empathy and trust that shape leadership, employee wellbeing and the future of work.',
     peopleLabel: 'SPEAKERS', people: [['S. Ramann', 'Chairperson, PFRDA'], ['Dilip Sinha', 'President & CHRO, Jindal Steel Ltd'], ['Prabir Jha', 'Founder & CEO, Prabir Jha People Advisory'], ['Mussarat Hussain', 'Head of HR, Suzuki R&D Center, India'], ['Padma Priya Saraswatula', 'Partner & Executive Director, IBM Consulting'], ['Mukesh Jain', 'CTO & Executive Vice President, Capgemini']] },
   { file: 'gatherings-conclave-2025.jpg', pos: '50% 40%', label: 'INDIA HR CONCLAVE 2025', title: 'Empower. Upskill. Grow.', watch: 'Watch India HR Conclave 2025', meta: '4 April 2025 · Courtyard by Marriott, Bengaluru · 200+ leaders',
     intro: 'Over 200 founders, CXOs and leaders came together for a packed day of conversations that mattered. From shaping personal presence and tackling burnout to building more inclusive, growth-focused workplaces.',

@@ -19,7 +19,7 @@ export function initGatherings() {
     b.setAttribute('aria-controls', 'gath-story');
     b.innerHTML = `<span class="frame__holes" aria-hidden="true">${holes}</span>
       <span class="frame__img"><picture><source media="(max-width: 760px)" srcset="${gatheringSrc(e.file, 'mobile')}"><img src="${gatheringSrc(e.file, 'desktop')}" alt="" style="object-position:${e.pos}" draggable="false" loading="lazy"></picture></span>
-      <span class="frame__cap"><span class="frame__label">${esc(e.label)}</span><span class="frame__title">${esc(e.title)}</span><span class="frame__meta">${esc(e.meta.split(' · ')[0])}</span></span>
+      <span class="frame__cap"><span class="frame__label">${esc(e.label)}</span><span class="frame__title">${esc(e.title)}</span><span class="frame__meta">${esc(e.meta.split(/ [·|] /)[0])}</span></span>
       <span class="frame__holes" aria-hidden="true">${holes}</span>`;
     b.addEventListener('click', () => pick(i));
     row.appendChild(b);

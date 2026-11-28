@@ -1,6 +1,6 @@
 /* WHY */
 .why { background: var(--ink); color: #fff; }
-.why .wrap { padding-top: 80px; padding-bottom: 72px; }
+.why .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
 .why__eyebrow { display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: .22em; color: var(--mint); font-weight: 500; flex-wrap: wrap; }
 .why__eyebrow img { height: 22px; width: auto; }
 .why__rule { width: 40px; height: 1px; background: var(--g-700); }
@@ -12,9 +12,9 @@
 .beat:first-child { padding-left: 0; border-left: 0; }
 .beat:hover { background: var(--cell); }
 .beat__top { display: flex; align-items: baseline; gap: 14px; }
-.beat__no { font: 200 56px/1 var(--f-head); color: var(--mint); letter-spacing: -.04em; }
+.beat__no { font: 200 56px/1 var(--f-head); color: var(--beige); letter-spacing: -.04em; }
 .beat__tag { font-size: 12px; letter-spacing: .2em; color: var(--g-400); }
-.beat__t { margin-top: 24px; font: 600 24px/1.2 var(--f-head); letter-spacing: -.015em; }
+.beat__t { margin-top: 24px; font: 600 24px/1.2 var(--f-sub); letter-spacing: -.015em; }
 .beat__p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--g-300); }
 .promise { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 28px; background: var(--cell); border-left: 4px solid var(--mint); }
 .promise__items { display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 15px; color: var(--g-100); }

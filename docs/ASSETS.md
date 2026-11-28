@@ -6,7 +6,7 @@ All images live in `assets/images/`, in one folder per page section. Folder name
 
 | Folder | Section | Contents | Versions |
 |---|---|---|---|
-| `global/` | Header, footer, Who's behind | `ihrc-logo.png`, `1finance-logo.svg` | one |
+| `global/` | Header, footer, Who's behind | `ihrc-logo-dark.svg` (white text, for dark backgrounds), `ihrc-logo-light.svg` (dark text, for light backgrounds), `1finance-logo.svg` | one |
 | `logos/` | Members from leading organisations | `logo-<company>.svg` | one (SVG scales) |
 | `gatherings/desktop/` | Past gatherings reel | `gatherings-<event>-<year>.jpg` | desktop |
 | `gatherings/mobile/` | Past gatherings reel | same file names | mobile, 600px wide |
@@ -45,3 +45,11 @@ The reel frames are built in `js/sections/gatherings.js` the same way, using `ga
 ## Current sizes
 
 The source images came from the Design board and are small: gatherings are 803–964px wide and teams are 964 × 1159. They are fine for review. Before launch, swap in full-resolution exports from Figma (about 1600px for desktop and 800px for mobile).
+
+## Self-hosted dependencies (the site makes no third-party requests)
+
+| Folder | What | Source / licence |
+|---|---|---|
+| `assets/vendor/` | `gsap.min.js`, `ScrollTrigger.min.js` (v3.12.5), loaded as globals in `index.html` | GSAP standard licence (gsap.com/standard-license) |
+| `assets/fonts/` | Outfit (headings) and Inter (body), variable `.woff2`, latin + latin-ext subsets; declared in `css/fonts.css` | Google Fonts, SIL Open Font License |
+| `assets/data/pattern.json` | Square-pattern data extracted from the brand pattern SVGs | IHRC brand assets |

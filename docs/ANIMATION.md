@@ -16,7 +16,7 @@ Timings match the reference Design board, "Homepage v2: The Room".
 | Header | Hides on scroll down, shows on scroll up | Scroll direction past 160px | yPercent 0↔−100, 0.35s | `header.js` |
 | Header | Progress bar | Scroll | scaleX = page progress | `header.js` |
 | Numbers | Count up, with a bar under each | Grid reaches 75% of the viewport; resets when it leaves | 2.4s, `power2.out` | `numbers.js` |
-| Logos | Marquee | Always; pauses on hover or the Pause button | xPercent 0→−50, 90s linear, repeating | `logos.js` |
+| Logos | Marquee that follows scroll direction (right→left on scroll down, left→right on scroll up), edges faded with a CSS mask | Always; scroll speed adds a boost; pauses on hover | xPercent wraps 0↔−50, 60s per loop, boost up to ×7 decaying | `logos.js` |
 | What members get | Scene pinned; cards rise and stack | Scroll, 1840px pinned | each card: yPercent (1−q)·175, y −44px and scale −2.5% per card above it | `members.js` |
 | What members get | Room graphic changes per reason | The step changes (q ≥ 0.5) | CSS transitions 0.4–0.8s on SVG styles | `members.js` |
 | Off the record | Hidden topic revealed | Hover, focus, or the card is picked | CSS transition 0.45s | `record.css` |
@@ -26,7 +26,7 @@ Timings match the reference Design board, "Homepage v2: The Room".
 | Conclave pill | Slides up | In Off the record, Gatherings, Who's behind or Teams | yPercent 160→0, 0.45s | `header.js` |
 | Headings (`data-reveal`) | Fade and un-blur | Scrubbed from element top at viewport bottom to 60% | opacity, y 32, blur 6px | `reveal.js` |
 
-Hover states (card lift, image zoom, cell tint) and the ambient loops (pulse, rings, heartbeat) stay in CSS on purpose: they don't depend on scroll, and CSS is cheaper for them.
+Hover states (card lift, image zoom, cell tint, logo scale ×1.2 on a grey cell) and the ambient loops (pulse, rings, heartbeat) stay in CSS on purpose: they don't depend on scroll, and CSS is cheaper for them.
 
 ## Rules
 

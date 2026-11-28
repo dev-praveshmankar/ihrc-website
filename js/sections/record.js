@@ -1,40 +1,96 @@
-/* Off the record. Hover or focus reveals the hidden topic. "+ On my table too" marks a question;
-   the CTA counts the picks and the picks are announced to the invitation card via the "ihrc:picks" event. */
-import { $, $$ } from '../lib/dom.js';
-import { FILES } from '../data/content.js';
+/* Off the record. A grid of cards mixing community questions, community opinions and Conclave quotes
+   (see FILES in js/data/content.js). Hover or focus reveals the hidden topic word. The last row of cards
+   fades out toward the bottom, like a list that continues. */
+import { gsap, ScrollTrigger, MQ } from '../lib/motion.js';
+import { $ } from '../lib/dom.js';
+import { FILES, FILE_TYPES, FILE_SOURCE } from '../data/content.js';
+
+const SHOW = 6; // cards on the page: two rows of three on desktop, the second row fading out
+
+const ICONS = {
+  question: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/>',
+  opinion: '<path d="M4 5h16v11H9l-5 4z"/>',
+  quote: '<path d="M10 7H6v5h4v-1c0 2-1 3.5-3 4M18 7h-4v5h4v-1c0 2-1 3.5-3 4"/>'
+};
 
 export function initRecord() {
-  const box = $('[data-files]'), cta = $('[data-record-cta]'), note = $('[data-record-note]');
-  const picks = [];
-  const els = FILES.map((f, i) => {
+  const box = $('[data-files]');
+
+  const cards = FILES.slice(0, SHOW).map((f) => {
     const a = document.createElement('article');
-    a.className = 'file';
-    a.innerHTML = `<div class="file__top"><span class="file__no">FILE ${f.no}</span><span class="file__tag">OFF THE RECORD</span></div><p class="file__q"></p><div class="file__meta"><span></span><span>SPEAKER <span aria-hidden="true">████</span><span class="sr-only">name withheld</span></span></div><button type="button" class="pick" aria-pressed="false">+ On my table too</button>`;
-    const q = $('.file__q', a);
-    q.append(f.a);
+    a.className = `file file--${f.type}`;
+    a.innerHTML = `<div class="file__type"><svg class="file__ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[f.type]}</svg><span></span></div><p class="file__q"></p><div class="file__meta"><span></span><span>SPEAKER <span aria-hidden="true">████</span><span class="sr-only">name withheld</span></span></div>`;
+    $('.file__type span', a).textContent = FILE_TYPES[f.type];
+    const q = $('.file__q', a), quoted = f.type === 'quote';
+    q.append((quoted ? '\u201C' : '') + f.a);
     const x = document.createElement('span'); x.className = 'x'; x.textContent = f.x; q.append(x);
-    q.append(f.b);
-    $('.file__meta span', a).textContent = `Raised at: ${f.where}`;
-    $('.pick', a).addEventListener('click', () => {
-      const k = picks.indexOf(i);
-      k >= 0 ? picks.splice(k, 1) : picks.push(i);
-      render();
-    });
+    q.append(f.b + (quoted ? '\u201D' : ''));
+    $('.file__meta > span', a).textContent = `${FILE_SOURCE[f.type]}: ${f.where}`;
     box.appendChild(a);
     return a;
   });
 
-  function render() {
-    els.forEach((a, i) => {
-      const on = picks.includes(i), b = $('.pick', a);
-      a.classList.toggle('is-picked', on);
-      b.setAttribute('aria-pressed', String(on));
-      b.textContent = on ? '✓ On my table' : '+ On my table too';
-    });
-    const n = picks.length;
-    cta.textContent = n === 0 ? 'Join the conversation →' : n === 1 ? 'Bring this question to the room →' : `Bring these ${n} questions to the room →`;
-    note.hidden = n === 0;
-    const tags = picks.slice().sort((p, q) => p - q).map((i) => FILES[i].tag);
-    document.dispatchEvent(new CustomEvent('ihrc:picks', { detail: { tags } }));
+  /* Fade starts at the top of the last row; the row count changes with the screen width. */
+  function placeFade() {
+    if (!cards.length) return;
+    const tops = cards.map((c) => c.offsetTop), last = Math.max(...tops), multi = new Set(tops).size > 1;
+    cards.forEach((c, i) => c.classList.toggle('is-fading', multi && tops[i] === last));
   }
+  placeFade();
+  new ResizeObserver(placeFade).observe(box);
+
+  /* Curved top edge: starts as a dome when the section comes into view, straight by the time it nears the top. */
+  const section = $('#record');
+  gsap.matchMedia().add(MQ.motionOk, () => {
+    gsap.fromTo(section, { '--curve': () => (window.innerWidth <= 760 ? '64px' : '160px') }, {
+      '--curve': '0px', ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 15%', scrub: true, invalidateOnRefresh: true }
+    });
+  });
+
+  /* Hover: the card tilts in 3D toward the pointer (up to 6deg each way). */
+  gsap.matchMedia().add(`${MQ.motionOk} and (hover: hover) and (pointer: fine)`, () => {
+    const move = (e) => {
+      const c = e.currentTarget, r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.setProperty('--ry', `${(x * 12).toFixed(2)}deg`);
+      c.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
+    };
+    const leave = (e) => { e.currentTarget.style.removeProperty('--rx'); e.currentTarget.style.removeProperty('--ry'); };
+    cards.forEach((c) => { c.addEventListener('pointermove', move); c.addEventListener('pointerleave', leave); });
+    return () => cards.forEach((c) => { c.removeEventListener('pointermove', move); c.removeEventListener('pointerleave', leave); c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+  });
+
+  /* Scroll-out (reference: twain.ai). Nothing moves until you reach the end of the green section, so the cards and
+     the "Join the conversation" button scroll and read normally. From there the whole group holds still on screen
+     while the next section rises over it: first it covers the button, then the cards drop one at a time and slide
+     underneath (bottom row, then top row, left to right).
+     Every card drops the same distance with the same easing, and a card never starts before the one below it in
+     its column, so nothing ever overlaps. */
+  const foot = $('.record__foot');
+  const TILT = [-2.5, 2, -2, 2.5, -2, 2];   // degrees; small enough that neighbours never touch (14px gap)
+  gsap.matchMedia().add(`${MQ.motionOk} and (min-width: 761px)`, () => {
+    const order = () => cards.slice().sort((a, b) => (b.offsetTop - a.offsetTop) || (a.offsetLeft - b.offsetLeft));
+    let seq = order();
+    const LEAD = 0.22;   // first share of the scroll: the rising section covers the button before any card moves
+    const W = 0.34;      // share of the scroll each card takes to drop
+    const st = ScrollTrigger.create({
+      trigger: section, start: 'bottom bottom', end: () => `+=${Math.round(window.innerHeight * 0.95)}`,
+      invalidateOnRefresh: true,
+      onRefresh: () => { seq = order(); },
+      onUpdate(self) {
+        // hang: the group holds still on screen while the next section rises; D: each card's own fall
+        const range = self.end - self.start, p = self.progress, hang = p * range, D = window.innerHeight * 0.6;
+        const step = (1 - LEAD - W) / (seq.length - 1);
+        foot.style.setProperty('--drop', `${hang.toFixed(1)}px`);
+        seq.forEach((el, j) => {
+          const q = Math.min(1, Math.max(0, (p - LEAD - j * step) / W)), e = q * q;   // ease-in: starts gently, then falls
+          el.style.setProperty('--drop', `${(hang + e * D).toFixed(1)}px`);
+          el.style.setProperty('--tilt', `${(q * TILT[cards.indexOf(el) % TILT.length]).toFixed(2)}deg`);
+          el.style.setProperty('--sink', (1 - 0.05 * q).toFixed(3));
+        });
+      }
+    });
+    return () => { st.kill(); [...cards, foot].forEach((c) => ['--drop', '--tilt', '--sink'].forEach((v) => c.style.removeProperty(v))); };
+  });
 }

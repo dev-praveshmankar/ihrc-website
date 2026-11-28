@@ -1,22 +1,44 @@
-/* OFF THE RECORD */
-.record { background: var(--ink); color: #fff; }
-.record .wrap { padding-top: 128px; padding-bottom: 128px; }
-.files { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; }
-.file { background: var(--paper); color: var(--ink); padding: 32px 32px 28px; display: flex; flex-direction: column; min-height: 300px; position: relative; transition: transform .35s ease, background-color .35s ease; }
-.file:hover { transform: translateY(-6px); }
-.file.is-picked { background: #fff; box-shadow: inset 0 5px 0 var(--mint); }
-.file__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.file__no { font-size: 12px; letter-spacing: .18em; color: var(--g-500); }
-.file__tag { border: 1px solid var(--ink); padding: 4px 8px; font-size: 10px; letter-spacing: .22em; font-weight: 600; }
-.file__q { margin-top: 40px; font: 500 26px/1.3 var(--f-head); letter-spacing: -.015em; }
-.x { background: var(--ink); color: transparent; padding: 0 4px; transition: background-color .45s ease, color .45s ease; }
-.file:hover .x, .file:focus-within .x, .file.is-picked .x { background: var(--mint); color: var(--ink); }
-.file__meta { margin-top: auto; padding-top: 28px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--g-500); border-top: 1px solid var(--line-light); }
-.file__meta span { padding-top: 14px; }
-.file__meta span:last-child { letter-spacing: .12em; }
-.pick { margin-top: 18px; align-self: flex-start; min-height: 44px; padding: 0 16px; font-size: 14px; cursor: pointer; border: 1px solid var(--ink); background: transparent; color: var(--ink); transition: background-color .2s ease, color .2s ease; }
-.pick[aria-pressed="true"] { background: var(--ink); color: var(--mint); }
-.record__foot { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.record__foot .btn { padding: 0 32px; }
-.record__note { font-size: 14px; color: var(--g-300); }
+/* OFF THE RECORD: card grid on Forest green. Cards are landscape rectangles with rounded corners;
+   the last row fades out toward the bottom, and on scroll-out the cards drop under the next section. */
+.record { background: var(--forest); color: #fff; position: relative; --curve: 0px; }
+/* Curved top edge: the top of the section is cut into a dome (the corners take the light colour of the section
+   above), and it flattens to a straight edge as the section scrolls up the screen. It stays inside this section,
+   so it never covers the content above. --curve is animated by js/sections/record.js. */
+.record::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: -1px; height: var(--curve); pointer-events: none;
+  background: radial-gradient(ellipse 52% 100% at 50% 100%, var(--forest) calc(100% - 1.5px), var(--paper) 100%); }
+.record .wrap { padding-top: 128px; padding-bottom: 128px; position: relative; z-index: 1; }
+.files-wrap { position: relative; margin-top: 64px; }
+.files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }   /* minmax(0): long lines never push a column wider than the screen */
+.file { background: transparent; color: var(--ink); border-radius: 8px; isolation: isolate; padding: 28px 28px 24px; display: flex; flex-direction: column; aspect-ratio: 7 / 5; position: relative; transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
+/* Card surface (reference: twain.ai): a solid soft-white layer behind the content, with a hairline
+   shadow underneath and a bright inner edge along the top. */
+.file::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background-color: #f7f8f6;   /* solid, so the background pattern never shows through the cards */
+  box-shadow: rgba(22, 24, 29, .04) 0 1px 0 0, #fff 0 1.5px 0 0 inset; }
+/* Hover: the card tilts in 3D toward the pointer (--rx/--ry set by js/sections/record.js) and lifts a little. */
+.file { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transform-style: preserve-3d; }
+.file:hover { --lift: -4px; box-shadow: 0 24px 44px -20px rgba(0, 0, 0, .65); transition: transform .12s ease-out, box-shadow .35s ease; }
+.file__type { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--g-600); }
+.file__ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--green); }
+.file__q { margin-top: 20px; font: 500 22px/1.3 var(--f-sub); letter-spacing: -.015em; }
+.x { background: var(--beige-light); color: var(--ink); padding: 0 4px; border-radius: 3px; transition: background-color .35s ease, color .35s ease; }
+.file:hover .x, .file:focus-within .x { background: var(--mint); color: var(--ink); }   /* topic word: beige, turns Mint #76DDAC on hover */
+.file__meta { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--g-500); border-top: 1px solid var(--line-light); white-space: nowrap; }
+.file__meta > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.file__meta > span:last-child { letter-spacing: .08em; flex: none; }
 
+/* Last row: each of its cards fades to transparent toward its bottom (rows are marked by js/sections/record.js). */
+.file.is-fading { pointer-events: none;   /* no hover lift on the faded row */
+  -webkit-mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .55) 35%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .55) 35%, transparent 85%); }
+
+/* Scroll-out: cards drop one at a time, tilting slightly, and slide under the next section, which rises over them with rounded corners.
+   --drop, --tilt and --sink are set by js/sections/record.js; they use translate/rotate/scale, so the hover tilt
+   (transform) still works. */
+.file { translate: 0 var(--drop, 0px); rotate: var(--tilt, 0deg); scale: var(--sink, 1); }
+.record .wrap { padding-bottom: 168px; }   /* 128px + the 40px the next section overlaps */
+.record__foot { position: relative; z-index: 2; translate: 0 var(--drop, 0px); }   /* the button sinks with the cards */
+.record + .gath { position: relative; z-index: 3; margin-top: -40px; border-radius: 40px 40px 0 0; }
+
+.record__foot { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.record__foot .btn { padding: 0 32px; }

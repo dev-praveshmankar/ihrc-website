@@ -1,7 +1,7 @@
 /* HEADER */
 .head { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; border-bottom: 1px solid var(--cell-2); }
 .head__nav { max-width: var(--max); margin: 0 auto; padding: 18px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-.head__logo img { height: 44px; width: auto; }
+.head__logo img { height: 53px; width: auto; }
 .head__links { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; font-size: 15px; }
 .nl { padding: 6px 0; color: var(--g-200); transition: color .2s ease, box-shadow .2s ease; box-shadow: inset 0 -2px 0 transparent; }
 .nl:hover { color: #fff; opacity: 1; }
@@ -14,4 +14,4 @@
 .menu { display: none; border-top: 1px solid var(--cell-2); padding: 8px 5% 20px; }
 .menu.is-open { display: block; }
 .menu a { display: block; padding: 14px 0; border-bottom: 1px solid var(--cell-2); color: var(--g-100); font-size: 16px; }
-@media (min-width: 981px) { .menu { display: none !important; } }
+@media (min-width: 1201px) { .menu { display: none !important; } }

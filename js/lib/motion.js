@@ -1,4 +1,4 @@
-/* Shared GSAP setup. GSAP and ScrollTrigger load from the CDN as globals (see index.html). */
+/* Shared GSAP setup. GSAP and ScrollTrigger load as globals from assets/vendor/ (local copies, v3.12.5; see index.html). */
 export const gsap = window.gsap;
 export const ScrollTrigger = window.ScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);

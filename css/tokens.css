@@ -1,16 +1,31 @@
-/* Design tokens. Replace values here when the design guideline arrives; every section reads from these. */
+/* Design tokens from the IHRC brand guidelines v1.0 (Nov 2026). Every section reads from these.
+   Layout rule: 60% white or black, 30% green (dark or light), 10% beige. See docs/DESIGN-GUIDELINES.md. */
 :root {
-  --ink: #0a0c0b;
-  --mint: #76ddac;
-  --green: #0b7443;
-  --paper: #f5f5f3;
+  /* 60% base */
+  --ink: #0a0c0b;        /* Black: dark base, text on white */
+  --white: #fff;         /* White: light base */
+  --paper: #f5f5f3;      /* Soft white: alternate light sections */
+  /* 30% green */
+  --forest: #002c21;     /* Forest: dark green ground */
+  --forest-2: #003c2a;   /* Forest raised: panels on Forest */
+  --green: #0b7443;      /* Green deep: green text on white */
+  --green-data: #049d5e; /* Green: data marks only, never text on black */
+  --mint: #76ddac;       /* Mint: light green for buttons, active bars, focus ring */
+  /* 10% accent */
+  --beige: #e8d299;      /* Beige: numbers, icons, lines. Never as text on white. */
+  --beige-light: #e7d3ad; /* Light beige: the highlight marker behind headline words on white */
+
   --g-100: #d5d9d6; --g-200: #b4bab6; --g-300: #9aa19d; --g-400: #858c88;
   --g-500: #6b726e; --g-600: #5c635f; --g-700: #3a403c;
   --line-dark: #262b28; --line-light: #d6d9d7; --cell: #141816; --cell-2: #1c211e; --edge: #2e3430;
-  --f-head: "Inter", system-ui, sans-serif;
-  --f-body: "Fira Sans", system-ui, sans-serif;
+
+  --f-head: "Outfit", system-ui, sans-serif;    /* headings: headlines, numbers, quotes */
+  --f-sub: "Inter", system-ui, sans-serif;      /* secondary: subheads, card titles, names */
+  --f-body: "Inter", system-ui, sans-serif;     /* secondary: paragraphs, labels, buttons, forms, captions */
+
   --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-door: cubic-bezier(.7, 0, .2, 1);
   --max: 1320px;
+  --section-y: 128px;    /* section padding, top and bottom */
+  --measure: 600px;      /* max paragraph width */
 }
-

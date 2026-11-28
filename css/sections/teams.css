@@ -6,14 +6,16 @@
 .teams__copy .h-xl { max-width: 720px; }
 .teams__p { margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--g-600); max-width: 600px; font-weight: 300; }
 .teams__stat { flex: 0 1 380px; border-left: 4px solid var(--mint); padding: 4px 0 4px 28px; }
-.teams__num { font: 200 88px/1 var(--f-head); letter-spacing: -.05em; }
+.teams__num { font: 600 88px/1 var(--f-head); font-variant-numeric: tabular-nums; letter-spacing: -.05em; }
 .teams__lbl { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--g-700); }
 .teams__src { margin-top: 10px; font-size: 13px; color: var(--g-500); }
 .programs { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-.prog { border-top: 1px solid var(--ink); }
-.prog__img { margin-top: 20px; aspect-ratio: 964 / 1159; overflow: hidden; background: #e9ebe9; }
+.prog { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.prog:hover { transition-duration: .12s; }   /* follows the pointer quickly, settles back slowly */
+.prog__img { aspect-ratio: 964 / 1159; overflow: hidden; background: #e9ebe9; border-radius: 8px; transition: box-shadow .35s ease; }
+.prog:hover .prog__img { box-shadow: 0 24px 44px -22px rgba(0, 0, 0, .45); }
 .zoom-img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
 .prog:hover .zoom-img { transform: scale(1.06); }
-.prog__no { margin-top: 18px; font-size: 12px; letter-spacing: .18em; color: var(--g-500); }
-.prog__t { margin-top: 8px; font: 500 21px var(--f-head); letter-spacing: -.01em; }
+.prog__t { margin-top: 18px; font: 500 21px var(--f-sub); letter-spacing: -.01em; }
 
+.teams__foot { margin-top: 48px; display: flex; justify-content: center; }

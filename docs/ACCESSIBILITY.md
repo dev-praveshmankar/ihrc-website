@@ -16,9 +16,9 @@ axe asked for three items to be reviewed by hand. They were checked and pass:
 ## What is built in
 
 - **Landmarks:** header, `<main>` and footer, plus a "Skip to content" link as the first focusable element.
-- **Headings:** one `<h1>` per visible state ("Not everyone gets in." outside the door, "Welcome inside…" inside), then `<h2>` per section and `<h3>` for cards.
-- **Door:** after "Step inside" is clicked, focus moves to the "Welcome inside" heading.
-- **Marquee:** a Pause/Play button (WCAG 2.2.2), plus pause on hover.
+- **Headings:** one `<h1>` per visible state ("There's more to HR…" outside the door, "India's exclusive community…" inside), then `<h2>` per section and `<h3>` for cards.
+- **Door:** after "Step inside" is clicked, focus moves to the heading inside the door.
+- **Marquee:** pauses on hover.
 - **Mobile menu:** `aria-expanded` and `aria-controls`; Escape closes it.
 - **Toggle buttons** (On my table, reel frames) use `aria-pressed`.
 - **Story panel and room caption** use `aria-live="polite"`, so changes are announced.
