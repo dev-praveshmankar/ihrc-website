@@ -1,24 +1,37 @@
-/* WHY */
+/* 1 FINANCE (#why): building a financially healthier workforce. Dark ground. Heading and the 70% figure on the left,
+   the copy and link on the right. */
 .why { background: var(--ink); color: #fff; }
 .why .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
-.why__eyebrow { display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: .22em; color: var(--mint); font-weight: 500; flex-wrap: wrap; }
-.why__eyebrow img { height: 22px; width: auto; }
-.why__rule { width: 40px; height: 1px; background: var(--g-700); }
-.why__head { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between; }
-.why__head .h-xl { flex: 1 1 560px; min-width: 0; margin: 0; }
-.why__intro { flex: 1 1 440px; min-width: 0; font-size: 18px; line-height: 1.6; color: var(--g-100); font-weight: 300; }
-.beats { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); border-top: 1px solid var(--line-dark); }
-.beat { padding: 28px 28px 24px; border-left: 1px solid var(--line-dark); transition: background-color .3s ease; }
-.beat:first-child { padding-left: 0; border-left: 0; }
-.beat:hover { background: var(--cell); }
-.beat__top { display: flex; align-items: baseline; gap: 14px; }
-.beat__no { font: 200 56px/1 var(--f-head); color: var(--beige); letter-spacing: -.04em; }
-.beat__tag { font-size: 12px; letter-spacing: .2em; color: var(--g-400); }
-.beat__t { margin-top: 24px; font: 600 24px/1.2 var(--f-sub); letter-spacing: -.015em; }
-.beat__p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--g-300); }
-.promise { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 28px; background: var(--cell); border-left: 4px solid var(--mint); }
-.promise__items { display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 15px; color: var(--g-100); }
-.promise__items span { display: flex; align-items: center; gap: 12px; }
-.promise__items span::before { content: ""; width: 10px; height: 10px; background: var(--mint); flex: none; }
-.promise__link { font-size: 15px; font-weight: 500; border-bottom: 1px solid var(--mint); padding-bottom: 2px; white-space: nowrap; }
+.why__eyebrow { font-size: 13px; letter-spacing: .22em; color: var(--mint); font-weight: 500; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.why__eyebrow img { height: 24px; width: auto; }   /* the 1 Finance logo in place of the words, light version for the dark ground */
+.why__grid { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 80px; align-items: start; }
+.why__lead .h-xl { margin: 0; }
+.why__stat { margin-top: 44px; display: flex; align-items: center; gap: 24px; padding-top: 28px; border-top: 1px solid var(--line-dark); }
+.why__num { flex: none; font: 200 96px/.9 var(--f-head); letter-spacing: -.06em; color: var(--beige); }
+.why__num span { font-size: .42em; font-weight: 600; letter-spacing: 0; margin-left: .06em; vertical-align: baseline; }   /* % sits on the same baseline as the digits */
+.why__lbl { max-width: 340px; font: 500 18px/1.45 var(--f-sub); color: var(--g-100); }
+.why__body { display: flex; flex-direction: column; gap: 18px; font-size: var(--fs-body-l); line-height: 1.6; color: var(--g-200); font-weight: 300; padding-top: 6px; }
+.why__link { align-self: flex-start; margin-top: 8px; font-size: 16px; font-weight: 500; color: #fff; border-bottom: 1px solid var(--beige); padding-bottom: 3px; }
+.why__link:hover { color: var(--beige); opacity: 1; }
+@media (max-width: 980px) {
+  .why__grid { grid-template-columns: 1fr; row-gap: 32px; }
+}
+@media (max-width: 760px) {
+  .why__num { font-size: 72px; }
+  .why__stat { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .why__body { font-size: 17px; }
+}
+.why__logo { display: inline-flex; border-radius: var(--r-xs); transition: opacity .2s ease; }
+.why__logo:hover { opacity: .8; }
+.why__logo:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
 
+/* IHRC mark as a half circle: the burst is centred on the section's right edge, so only its left half shows, faint
+   on the dark ground, behind the copy. It turns slowly, like the wheel in the invite card. */
+.why { position: relative; isolation: isolate; overflow: hidden; }
+.why::after { content: ""; position: absolute; z-index: -1; top: 50%; right: 0; width: min(640px, 48vw); aspect-ratio: 1;
+  translate: 50% -50%; opacity: .14; pointer-events: none;
+  background: url("../../assets/images/global/ihrc-mark.svg") center / contain no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  .why::after { animation: why-mark-spin 90s linear infinite; }
+}
+@keyframes why-mark-spin { to { rotate: 360deg; } }

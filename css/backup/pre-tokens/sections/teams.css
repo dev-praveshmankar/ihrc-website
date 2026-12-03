@@ -1,0 +1,26 @@
+/* TEAMS: fits one screen on desktop (1366x768 and up): the content is centred in a viewport-tall column. */
+.teams { background: #fff; }
+.teams .wrap { min-height: min(100svh, 940px); padding-top: 64px; padding-bottom: 56px; display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 981px) and (max-height: 760px) { .teams .wrap { padding-top: 40px; padding-bottom: 32px; } }   /* short laptop screens: still one view */
+
+/* Two columns. Left: heading and the first paragraph 24px under it. Right: the other two paragraphs and the
+   button, their top level with the heading. */
+.teams__head { flex: none; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 80px; align-items: start; }
+.teams__intro { margin-top: 24px; max-width: 560px; }
+.teams__lead .h-xl { margin-top: 0; font-size: 64px; }
+.teams__lead .hl { white-space: nowrap; }   /* the marked phrase stays whole, on its own line */
+.teams__body { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }   /* starts level with the heading's first line */
+.teams__p { font-size: 17px; line-height: 1.6; color: var(--g-600); font-weight: 300; }
+.teams__cta { margin-top: 18px; }
+
+/* Four programmes in one even row. Photos are a fixed 3:4 portrait frame with 12px corners; hover is a slow zoom only.
+   Titles always take two lines, so the four cards line up. */
+.programs { flex: none; margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.prog { display: flex; flex-direction: column; }
+.prog__img { aspect-ratio: 3 / 4; overflow: hidden; background: #e9ebe9; border-radius: 12px; isolation: isolate; }   /* corners match the event cards */
+.zoom-img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.prog:hover .zoom-img { transform: scale(1.06); }
+.prog__meta { flex: none; margin-top: 16px; display: flex; gap: 12px; align-items: baseline; }
+.prog__no { font: 600 13px var(--f-head); letter-spacing: .08em; color: var(--green); }
+.prog__t { font: 500 18px/1.25 var(--f-sub); letter-spacing: -.01em; min-height: 2.5em; text-wrap: balance;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }   /* always two lines */

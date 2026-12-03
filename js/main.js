@@ -13,6 +13,7 @@ import { initPattern } from './sections/pattern.js';
 import { initInvite } from './sections/invite.js';
 import { initReveal } from './sections/reveal.js';
 import { initWords } from './sections/words.js';
+import { initWiden } from './sections/widen.js';
 
 initInvite();      // listens for picks, so it starts before Off the record
 initHeader();
@@ -27,6 +28,7 @@ initGlow();
 initPattern();
 initReveal();
 initWords();
+initWiden();
 
 // Images and fonts change section heights; recalculate pin and trigger positions once they are in.
 window.addEventListener('load', () => ScrollTrigger.refresh());

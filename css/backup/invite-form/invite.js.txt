@@ -1,0 +1,78 @@
+/* Ask for a seat. If a preview card is on the page (the lanyard badge, now kept for the Conclave page), it fills in as you type; its number is seeded from the name;
+   status goes Draft -> Ready to send -> Under review. Name, email, designation and company are required (the email must be valid); LinkedIn is optional.
+   Picked "Off the record" topics arrive through the "ihrc:picks" event. */
+import { gsap, EASE, prefersReducedMotion } from '../lib/motion.js';
+import { $ } from '../lib/dom.js';
+
+const EMAIL = /\S+@\S+\.\S+/;
+export function initInvite() {
+  const form = $('[data-form]'), err = $('[data-form-err]'), sentEl = $('[data-sent]');
+  const cName = $('[data-card-name]'), cLine = $('[data-card-line]'), cNo = $('[data-card-no]'), cStatus = $('[data-card-status]');
+  const meter = $('[data-meter]'), meterText = $('[data-meter-text]'), stamp = $('[data-stamp]'), picksBox = $('[data-card-picks]');
+  let sent = false, pickedTags = [];
+  const val = (n) => form.elements[n].value || '';
+
+  function render() {
+    const name = val('name'), email = val('email'), role = val('role'), company = val('company'), linkedin = val('linkedin');
+    const emailOk = EMAIL.test(email);
+    const filled = [name.trim(), emailOk ? 'y' : '', role.trim(), company.trim(), linkedin.trim()].filter(Boolean).length;
+    let seed = 0;
+    for (let i = 0; i < name.length; i++) seed = (seed * 31 + name.charCodeAt(i)) % 9000;
+    if (!cName) return;   // no preview card beside the form (e.g. the floating-circles design): nothing to fill in
+    cName.textContent = name || 'Your name';
+    cLine.textContent = role && company ? `${role}, ${company}` : (role || company || 'Designation, Company');
+    cNo.textContent = String(3001 + seed);
+    cStatus.textContent = sent ? 'Under review' : (name.trim() && emailOk ? 'Ready to send' : 'Draft');
+    meter.style.width = `${sent ? 100 : filled * 20}%`;
+    meterText.textContent = sent ? 'Sent' : `${filled} of 5 details`;
+  }
+
+  document.addEventListener('ihrc:picks', (e) => {
+    if (!picksBox) return;
+    const was = pickedTags.length;
+    pickedTags = e.detail.tags;
+    picksBox.querySelectorAll('.ticket__chip').forEach((c) => c.remove());
+    pickedTags.forEach((t) => { const s = document.createElement('span'); s.className = 'ticket__chip'; s.textContent = t; picksBox.appendChild(s); });
+    picksBox.hidden = pickedTags.length === 0;
+    if (!was && pickedTags.length && !prefersReducedMotion()) gsap.from(picksBox, { y: 12, opacity: 0, duration: 0.5, ease: 'power1.out' });
+  });
+
+  form.addEventListener('input', (e) => {
+    if (e.target.hasAttribute('aria-invalid')) e.target.removeAttribute('aria-invalid'); if (!form.querySelector('[aria-invalid]')) err.hidden = true;
+    render();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // every field except LinkedIn is required; the email must look like an email
+    const fields = ['name', 'email', 'role', 'company'];   // LinkedIn is optional
+    const bad = fields.filter((n) => (n === 'email' ? !EMAIL.test(val(n)) : !val(n).trim()));
+    fields.forEach((n) => form.elements[n].toggleAttribute('aria-invalid', bad.includes(n)));
+    if (bad.length) { err.hidden = false; form.elements[bad[0]].focus(); return; }
+    // TODO(dev): POST the request to the membership API, including pickedTags.
+    sent = true;
+    form.hidden = true;
+    sentEl.hidden = false;
+    if (stamp) stamp.hidden = false;
+    render();
+    sentEl.setAttribute('tabindex', '-1');
+    sentEl.focus();
+    if (!prefersReducedMotion()) {
+      gsap.from(sentEl, { y: 24, opacity: 0, duration: 0.9, ease: EASE });
+      if (stamp) gsap.timeline()
+        .fromTo(stamp, { rotation: -14, scale: 2.2, autoAlpha: 0 }, { scale: 0.92, autoAlpha: 1, duration: 0.42, ease: EASE })
+        .to(stamp, { scale: 1, duration: 0.28, ease: 'power1.out' });
+    } else if (stamp) {
+      gsap.set(stamp, { rotation: -14 });
+    }
+  });
+
+  render();
+
+  // the benefits burst fans open the first time the card comes into view
+  const sec = $('#invite');
+  if (sec && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 });
+    io.observe(sec);
+  } else if (sec) sec.classList.add('is-in');
+}

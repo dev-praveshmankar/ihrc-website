@@ -1,0 +1,36 @@
+/* Scene 1: the hero (direction B, split doors) and the welcome below it.
+   Desktop with motion on: the hero fills the screen as two panels (headline left, hook stat right) meeting at a seam.
+   Scrolling slides them apart, tied to the scroll and reversible, over about one screen, revealing the welcome
+   section that sits behind them. Everywhere else the same content is stacked, with no opening.
+   The previous hero script is kept in css/backup/hero-collage/door.js.txt. */
+import { gsap, EASE, MQ, prefersReducedMotion } from '../lib/motion.js';
+import { $ } from '../lib/dom.js';
+
+export function initDoor() {
+  const scene = $('.door-scene');
+  if (!scene || prefersReducedMotion()) return;
+  const outside = $('.outside', scene);
+
+  gsap.from('[data-rise]', { y: 24, opacity: 0, duration: 0.9, ease: EASE, stagger: 0.15 });
+  const bar = $('[data-hk-bar]', scene);
+  if (bar) gsap.from(bar, { scaleX: 0, duration: 1.4, ease: EASE, delay: 0.7 });   // the stat's bar fills to two thirds
+
+  const mm = gsap.matchMedia();
+  mm.add(`${MQ.desktopPin} and ${MQ.motionOk}`, () => {
+    // The whole scene is pinned: the welcome fills the screen behind, the doors lie over it, then slide apart.
+    scene.classList.add('is-doors');
+    const l = $('.dr--l', outside), r = $('.dr--r', outside), seal = $('.dr__seal', outside);
+    const welcome = $('.inside__inner', scene);
+    gsap.timeline({ scrollTrigger: { trigger: scene, start: 'top 72px', end: '+=100%', pin: true, scrub: 0.6, anticipatePin: 1 } })
+      .to(seal, { scale: 0.6, opacity: 0, ease: 'power1.in', duration: 0.25 }, 0)
+      .to(l, { xPercent: -100, ease: 'power2.inOut', duration: 1 }, 0)
+      .to(r, { xPercent: 100, ease: 'power2.inOut', duration: 1 }, 0)
+      .fromTo(welcome, { scale: 0.96, opacity: 0.3 }, { scale: 1, opacity: 1, ease: 'power1.out', duration: 1 }, 0);
+    return () => scene.classList.remove('is-doors');
+  });
+  // Without the doors the welcome's text rises in once as it scrolls into view.
+  mm.add(`not all and ${MQ.desktopPin}, not all and ${MQ.motionOk}`, () => {
+    gsap.from('[data-rise-in]', { y: 20, opacity: 0, duration: 0.7, ease: EASE, stagger: 0.08,
+      scrollTrigger: { trigger: $('.inside', scene), start: 'top 75%', once: true } });
+  });
+}

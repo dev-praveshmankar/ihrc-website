@@ -1,6 +1,6 @@
 /* Word-by-word reveal, scrubbed to scroll (reference: shootforit.com). Mark a heading with data-words:
    each word fades in, in reading order, as the heading moves up the screen. A highlighted span inside
-   (e.g. <span class="hl">) is kept whole so its background block appears with its words. */
+   (e.g. <span class="hl">) is kept whole so its underline appears with its words. */
 import { gsap, MQ } from '../lib/motion.js';
 
 /* Wrap each word of el's text in <span class="word">. Child elements are kept as one unit. */

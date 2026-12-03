@@ -2,24 +2,20 @@
    Desktop  >= 981px wide (design frame 1366, QA at 1366 and 1440)
    Tablet   761px to 980px (layout of mobile, wider gutters)
    Mobile   <= 760px (design frame 375, QA at 375 and 390)
-   The pinned "What members get" scene runs only on desktop between 700px and 1399px tall. */
+   Member benefits cards stack with position: sticky on every screen 600px tall or more. */
 
 /* ---------- short laptop screens (768px, 720px tall): less air around the welcome scene so it fits in one view ---------- */
 @media (min-width: 981px) and (max-height: 820px) {
-  .inside__inner { padding-top: 36px; padding-bottom: 36px; }
   .inside-h { margin-top: 14px; }
-  .inside__grid { margin-top: 22px; }
+  .inside__grid { margin-top: 0; }
 }
 
 /* ---------- small laptops: the five nav links + button need ~980px, so below 1200px they collapse into the menu
    (otherwise the header wraps onto two rows and pushes the welcome scene off screen) ---------- */
 @media (max-width: 1200px) {
-  .file__meta { white-space: normal; flex-wrap: wrap; row-gap: 2px; }   /* cards are narrower: let "Raised at…" wrap, never cut */
-  .file { aspect-ratio: auto; min-height: 250px; }
   .num__v { font-size: 64px; }
   .head__links .nl { display: none; }
   .menu-btn { display: inline-flex; }
-  .inside__inner { padding-top: 56px; padding-bottom: 56px; }
 }
 
 /* ---------- 981-1200px: the left column is too narrow for the welcome heading, so the heading spans both columns
@@ -28,35 +24,44 @@
   .inside__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-areas: "h h" "p e" "c e";
     column-gap: 40px; row-gap: 22px; align-items: start; }
   .inside__left { display: contents; }
-  .inside__left .inside-h { grid-area: h; }
+  .inside__left .inside__heading { grid-area: h; }
   .inside__p { grid-area: p; }
   .row-ctas { grid-area: c; }
   .event { grid-area: e; align-self: center; }
+  .inside__grid:has(> .env[hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "p" "c"; }   /* envelope hidden: one full-width column */
 }
 
 /* ---------- tablet and mobile ---------- */
 @media (max-width: 980px) {
-  .badge { padding-top: 110px; }   /* stacked under the form: shorter strap so it doesn't reach into the form */
-  .badge__strap { top: -40px; height: 182px; }
-  .badge__clip { top: 78px; }
-  .badge__back { top: 126px; }
-  .doorcol { display: none; }
-  .outside, .outside__inner { min-height: 640px; }
+  .events { gap: 16px; }
+  .ev__year { font-size: 36px; }
+  .ev__title { font-size: 20px; }
+  .ev__top { top: 16px; left: 16px; right: 16px; } .ev__bot { left: 16px; right: 16px; bottom: 18px; }
+  .gath__hint { max-width: none; }
+  .teams .wrap { height: auto; min-height: 0; max-height: none; padding-top: var(--section-y); padding-bottom: var(--section-y); }
+  .programs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teams__head { grid-template-columns: 1fr; row-gap: 14px; }
+  .teams__body { padding-top: 0; }
+  .outside__inner { padding-top: 72px; }
   .hero-h, .h-xl { font-size: 54px; }
   .inside-h { font-size: 48px; }   /* one heading size per breakpoint, page-wide */
-  .numbers__grid { grid-template-columns: 1fr 1fr; }
-  .num:nth-child(odd) { border-left: 0; }
-  .num:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
   .files { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- mobile ---------- */
 @media (max-width: 760px) {
+  :root { --section-y: 64px; }
+  .teams__lead .hl { white-space: normal; }
   .head__nav { padding: 12px 5%; flex-wrap: nowrap; }
   .head__links { flex-wrap: nowrap; gap: 8px; }
   .head__logo img { height: 43px; }
   .head__cta { padding: 10px 12px; font-size: 13px; white-space: nowrap; }
-  .outside, .outside__inner { min-height: 560px; }
+  .outside__inner { padding-top: 48px; padding-bottom: 44px; }
+  .outside { padding-bottom: 0; }
+  .cl { gap: 2.5vw; }
+  .cl__col { width: 30vw; gap: 2.5vw; }
+  .cl__col--main { width: 62vw; }
+  .cl__col--edge { display: none; }
   .hero-h { font-size: 40px; }
   .hero-lede { font-size: 18px; margin-top: 28px; }
   .btn { min-height: 52px; padding: 0 22px; }
@@ -64,41 +69,34 @@
   .inside-h { font-size: 40px; line-height: 1.1; }
   .inside__p { font-size: 17px; }
   .h-xl { font-size: 40px; }
-  .members-h { font-size: 34px; }
   .numbers__grid { grid-template-columns: 1fr; }
   .num { padding: 24px 22px; border-left: 0; border-top: 1px solid var(--line-dark); }
   .num:first-child { border-top: 0; }
   .numbers__hatch { height: 40px; }
-  .numbers .wrap { padding-top: 88px; padding-bottom: 88px; }
+  .numbers .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+  .logos { padding: var(--section-y) 0; }
   .num__v { font-size: 64px; }
   .logo-cell { width: 160px; height: 88px; padding: 0 16px; }
   .logo-cell img { width: calc(var(--w) * .68px); }
-  .pcard { padding: 0 18px 18px; }
-  .pcard__t { font-size: 22px; }
-  .record .wrap, .teams .wrap { padding-top: 88px; padding-bottom: 88px; }
+  .record .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
   .files-wrap { margin-top: 40px; }
   .files { grid-template-columns: 1fr; }
-  .file { aspect-ratio: auto; min-height: 220px; padding: 24px 22px 20px; }
-  .file__q { font-size: 21px; margin-top: 18px; }
-  .gath > .wrap:first-child { padding-top: 88px; }
-  .reel { margin-top: 36px; }
-  .frame { min-width: 280px; flex-basis: 280px; }
-  .frame__img { height: 220px; }
-  .frame__title { font-size: 22px; }
-  .gath__story { padding-top: 32px; padding-bottom: 88px; }
-  .story__main, .story__people { padding: 32px 22px; }
-  .story__title { font-size: 30px; }
-  .why .wrap { padding-top: 64px; padding-bottom: 64px; }
-  .beat { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-dark); }
-  .beat:first-child { border-top: 0; }
-  .promise { padding: 20px; }
-  .teams__num { font-size: 64px; }
-  .programs { grid-template-columns: 1fr 1fr; gap: 16px; }
-  .prog__t { font-size: 17px; }
-  .invite__grid { padding-top: 88px; padding-bottom: 88px; gap: 48px; }
+  .file { padding: 55px 22px 20px; }
+  .file__type { left: 22px; }
+  .file__q { font-size: 18px; }
+  .gath > .wrap:first-child { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+  .events { margin-top: 32px; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-right: -5.6%; padding-right: 5%; scrollbar-width: none; }
+  .events::-webkit-scrollbar { display: none; }
+  .ev { flex: 0 0 82%; scroll-snap-align: start; }
+  .ev__top { top: 18px; left: 18px; right: 18px; } .ev__bot { left: 18px; right: 18px; bottom: 20px; }
+  .ev__year { font-size: 36px; }
+  .ev__title { font-size: 20px; }
+  .why .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+  .teams__lead .h-xl { font-size: 42px; }
+  .programs { gap: 32px 16px; margin-top: 56px; }
+  .prog__t { font-size: 16px; display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }   /* narrow cards: let titles wrap fully instead of cutting them */
+  .prog__meta { gap: 10px; }
   .form { grid-template-columns: 1fr; }
-  .badge { --bw: 320px; }
-  .ticket__name { font-size: 32px; }
   .pill { right: 16px; bottom: 16px; }
   .pill__t { display: none; }
 }
@@ -107,5 +105,23 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ring, .draw, .pulse { animation: none !important; }
-  .file, .frame, .frame__img img, .zoom-img, .x, .beat, .logo-cell, .logo-cell::before, .logo-cell img { transition: none !important; }
+  .file, .ev__img img, .ev__pill, .ev__shade, .zoom-img, .x, .logo-cell, .logo-cell::before, .logo-cell img { transition: none !important; }
+}
+
+/* ---------- one section per screen on desktop (design-token pass): trims so short laptops see a whole section ---------- */
+@media (min-width: 981px) {
+  /* Past events: cards stay 4:5 (portrait) on every screen */
+  .gath .events { margin-top: 40px; }
+  .gath .ev { aspect-ratio: 4 / 5; height: auto; }
+  /* For your teams: the section fills the screen under the header; square photos */
+  .teams .wrap { min-height: min(calc(100svh - 72px), 940px); padding-top: 48px; padding-bottom: 44px; }
+  .prog__img { aspect-ratio: 4 / 5; }
+  .teams .programs { margin-top: clamp(40px, 8vh, 72px); }   /* air between the text and the photos; still one screen */
+}
+}
+
+/* Section intro paragraphs: one rule for all sections, 80% of the content width (tablet and desktop; phones use the full width) */
+@media (min-width: 761px) {
+  .gath__hint, .record .sec-intro, .teams__intro, .teams__body,
+  .inside__grid:has(> .env[hidden]) .inside__p { max-width: 80%; }
 }

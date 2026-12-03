@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India HR Community · A community for HR leaders</title>
+<meta name="description" content="India HR Community: a community for HR leaders, founders and CXOs to connect, learn and exchange ideas for a financially healthier workforce.">
+<link rel="preload" href="assets/fonts/outfit-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER: hides on scroll down, shows progress and the active section ============ -->
+<header class="head" data-head>
+  <nav class="head__nav" aria-label="Main">
+    <a href="#top" class="head__logo"><img src="assets/images/global/ihrc-logo-dark.svg" alt="India HR Community" height="53"></a>
+    <div class="head__links">
+      <a class="nl" href="#members" data-nav="members">Member benefits</a>
+      <a class="nl" href="#record" data-nav="record">Conversations</a>
+      <a class="nl" href="#" hidden>Conclave 2027</a><!-- hidden for now: no Conclave 2027 page yet -->
+      <a class="nl" href="#gatherings" data-nav="gatherings">Past events</a>
+      <a class="nl" href="#">Blogs</a><!-- TODO: link to the blog page -->
+      <a class="nl" href="#invite">Log in</a>
+      <a class="head__cta" href="#invite">Request an invitation</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu</button>
+    </div>
+  </nav>
+  <div class="menu" id="menu" data-menu>
+    <a href="#members">Member benefits</a>
+    <a href="#record">Conversations</a>
+    <a href="#" hidden>Conclave 2027</a><!-- hidden for now -->
+    <a href="#gatherings">Past events</a>
+    <a href="#">Blogs</a>
+    <a href="#invite">Log in</a>
+  </div>
+  <div class="head__prog" aria-hidden="true"><i data-prog></i></div>
+</header>
+
+<main id="main">
+
+<!-- ============ SCENE 1: THE DOOR (stage 0 closed, 1 opening, 2 inside) ============ -->
+<section id="top" class="door-scene" aria-label="Enter India HR Community">
+  <!-- The hero, then the welcome below it: a normal scroll, no switching or opening animation.
+       Earlier opening ideas are kept in css/backup/: hero-switch.js.txt (hero swapped for the welcome on scroll),
+       hero-invite.* (sealed invitation), hero-iris.* (growing photo circle), hero-split.* (split page),
+       hero-door.css + door-scene.js.txt (3D door). -->
+
+  <div class="outside" data-glow-area>
+    <canvas class="pattern" data-pattern="wide" data-anchor="top" data-alpha=".9" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true" data-hero-glow><span class="hero-glow__a"></span><span class="hero-glow__b"></span><span class="hero-glow__c"></span></div>
+    <div class="outside__inner">
+      <div class="outside__copy">
+        <h1 class="hero-h" data-rise>A community for HR leaders for a <span class="accent">financially healthier workforce</span></h1>
+        <p class="hero-lede" data-rise>The India HR Community is a space for India's HR leaders to connect, learn and exchange ideas on the challenges shaping today's workplaces, as employee wellbeing goes beyond the workplace. Financial stress affects how people live, work and make decisions.</p>
+        <div class="hero-ctas" data-rise>
+          <a class="btn btn--mint" href="#invite">Be a part of the community</a>
+        </div>
+        <a class="scroll-cue" href="#welcome" data-rise>Scroll down <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+    <!-- Photo collage (reference: a centred hero with a row of real team photos below it): IHRC moments, the big one in
+         the middle, bleeding off both edges. Photos rise in on load and drift gently on scroll (js/sections/door.js).
+         The earlier left-aligned hero styles are in css/backup/hero-left-copy.css. -->
+    <div class="cl" aria-hidden="true">
+      <div class="cl__col cl__col--edge" data-cl="1"><span class="cl__tile"><img src="assets/images/teams/desktop/teams-personal-finance-workshop.jpg" alt="" style="object-position:50% 40%" loading="eager"></span></div>
+      <div class="cl__col" data-cl="2"><span class="cl__tile"><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" style="object-position:50% 30%" loading="eager"></span><span class="cl__tile"><img src="assets/images/invite/invite-member-hamper-6.jpg" alt="" style="object-position:50% 35%" loading="eager"></span></div>
+      <div class="cl__col cl__col--main" data-cl="3"><span class="cl__tile"><img src="assets/images/gatherings/desktop/gatherings-conclave-2025.jpg" alt="" style="object-position:50% 45%" loading="eager"></span></div>
+      <div class="cl__col" data-cl="2"><span class="cl__tile"><img src="assets/images/gatherings/desktop/gatherings-mixer-2024.jpg" alt="" style="object-position:50% 55%" loading="eager"></span><span class="cl__tile"><img src="assets/images/invite/invite-member-hamper-7.jpg" alt="" style="object-position:50% 90%" loading="eager"></span></div>
+      <div class="cl__col cl__col--edge" data-cl="1"><span class="cl__tile"><img src="assets/images/teams/desktop/teams-employee-financial-wellbeing.jpg" alt="" style="object-position:50% 45%" loading="eager"></span></div>
+    </div>
+  </div>
+
+  <div class="inside" id="welcome">
+    <div class="inside__inner">
+      <div class="inside__grid" data-rise-in>
+        <div class="inside__left">
+          <div class="inside__heading">
+            <span class="eyebrow eyebrow--green">WELCOME TO INDIA HR COMMUNITY</span>
+            <h1 class="inside-h" data-rise-in>Where HR leaders come together<br class="br-wide"> to <span class="hl">shape better workplaces</span></h1>
+          </div>
+          <div class="inside__p">
+            <p>India HR Community is a network of HR leaders, founders and CXOs who come together to share experiences, discuss workplace challenges and learn from one another.</p>
+            <p>From closed-door conversations and industry research to exclusive events and financial wellbeing initiatives, IHRC gives you the connections and insights to make a difference in your organisation.</p>
+          </div>
+          <div class="row-ctas">
+            <a class="btn btn--dark" href="#invite">Join India HR Community</a>
+          </div>
+        </div>
+        <!-- Conclave 2027 as a sealed envelope: a short line and one link to the Conclave page (page to come, so "#" for now).
+             The earlier open envelope with the full invitation card is kept in css/backup/conclave-envelope-open.css. -->
+        <!-- HIDDEN for now (1 Dec 2026): until the Conclave 2027 details and page are final. Remove the hidden attribute to bring it back. -->
+        <a hidden class="event env" href="#" aria-label="India HR Conclave 2027, registrations opening soon. See the conclave">
+          <span class="env__body" aria-hidden="true"></span>
+          <span class="env__flap" aria-hidden="true"></span>
+          <span class="env__seal" aria-hidden="true"><img src="assets/images/global/ihrc-mark.svg" alt=""></span>
+          <span class="env__text">
+            <span class="env__eyebrow">OUR FLAGSHIP EVENT</span>
+            <span class="env__title">India HR Conclave 2027</span>
+            <span class="env__meta">Invite-only <span aria-hidden="true">·</span> Registrations opening soon</span>
+            <span class="env__cta">See the conclave →</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS: count up with a bar, reset when off screen ============ -->
+<section id="numbers" class="numbers" aria-label="India HR Community in numbers">
+  <div class="wrap">
+    <div class="numbers__head">
+      <div class="eyebrow eyebrow--mint" data-words>THE COMMUNITY IN NUMBERS</div>
+    </div>
+    <div class="numbers__grid" data-numbers>
+      <div class="num"><div class="num__v"><span data-target="3000">0</span><span class="accent">+</span></div><div class="num__l">Founders, HR heads &amp; CXOs</div><div class="num__bar" aria-hidden="true"><i></i></div></div>
+      <div class="num"><div class="num__v"><span data-target="10">0</span><span class="accent">M+</span></div><div class="num__l">Total reach</div><div class="num__bar" aria-hidden="true"><i></i></div></div>
+      <div class="num"><div class="num__v"><span data-target="50">0</span><span class="accent">+</span></div><div class="num__l">Past speakers</div><div class="num__bar" aria-hidden="true"><i></i></div></div>
+    </div>
+    <div class="numbers__hatch" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ LOGOS: marquee, follows scroll direction, pauses on hover ============ -->
+<section class="logos" aria-label="Members from leading organisations">
+  <div class="logos__title">MEMBERS FROM LEADING ORGANISATIONS</div>
+  <div class="marquee"><div class="track" data-track></div></div>
+</section>
+
+<!-- ============ WHAT MEMBERS GET: pinned, cards stack on scroll, the room changes ============ -->
+<section id="members" class="members" aria-labelledby="members-h">
+  <div class="pin" data-pin>
+    <div class="pin-view" data-pin-view>
+      <!-- Brand square pattern, as in the hero, in grey at 10% on the light grey ground. -->
+      <div class="pin-grid">
+        <div class="pin-left">
+          <div class="eyebrow eyebrow--green">MEMBER BENEFITS</div><!-- no data-words: the scrubbed word reveal mis-times inside the pinned scene, hiding the heading when scrolling back up -->
+          <h2 id="members-h" class="members-h">More than just <span class="hl">a network</span></h2>
+          <div class="pin-stage" data-stack></div>
+        </div>
+        <aside class="pin-side" aria-label="The room, changing with each reason">
+          <div class="pin-side__head"><span class="pin-side__no"><span data-pin-no>01</span> / 04</span></div>
+          <svg class="room" viewBox="0 0 560 480" role="img" data-room></svg>
+          <div class="segs" data-segs></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONVERSATIONS: card grid of discussions (platform top left, speaker at the bottom); last row fades out ============ -->
+<section id="record" class="record" aria-labelledby="record-h">
+  <canvas class="pattern" data-pattern="tall" data-anchor="sides" data-alpha=".8" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 id="record-h" class="h-xl" data-reveal>Be a part of the conversations</h2>
+      </div>
+      <div class="sec-intro sec-intro--dark" data-reveal>
+        <p>From discussions and community meet-ups to opportunities to share your perspectives on important HR issues, there's always something happening within the community.</p>
+        <p>Here's a glimpse of the conversations and experiences you can be part of.</p>
+      </div>
+    </div>
+    <div class="files-wrap" data-reveal>
+      <div class="files" data-files></div>
+    </div>
+    <div class="record__foot">
+      <a class="btn btn--mint" href="#invite">Join the conversation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAST GATHERINGS: a row of event cards (year top left, title bottom left, details on hover); each opens the event videos ============ -->
+<section id="gatherings" class="gath" aria-labelledby="gath-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 id="gath-h" class="h-xl" data-words>When the community comes together</h2>
+      </div>
+      <p class="gath__hint">Ideas are shared, experiences are exchanged and important conversations take shape. Explore moments from our past events and conversations.</p>
+    </div>
+    <div class="events" data-events></div>
+  </div>
+</section>
+
+<!-- ============ 1 FINANCE: building a financially healthier workforce ============ -->
+<section id="why" class="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="why__eyebrow"><span>AN INITIATIVE BY</span><img src="assets/images/global/1finance-logo-light.svg" alt="1 Finance" width="106" height="27"></div>
+    <div class="why__grid">
+      <div class="why__lead">
+        <h2 id="why-h" class="h-xl" data-words>Building a financially <span class="accent">healthier workforce</span></h2>
+        <div class="why__stat">
+          <div class="why__num">70<span>%+</span></div>
+          <p class="why__lbl">of employees report feeling stressed at work due to financial concerns.</p>
+        </div>
+      </div>
+      <div class="why__body">
+        <p>Financial stress doesn't stop at the workplace door. It can affect how employees think, work and make decisions.</p>
+        <p>Through India HR Community, 1&nbsp;Finance brings HR leaders together to make financial wellbeing a meaningful part of employee care.</p>
+        <a href="https://1finance.co.in/" target="_blank" rel="noopener" class="why__link">Know more about 1&nbsp;Finance →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOR YOUR TEAMS: financial wellbeing sessions for the member's organisation ============ -->
+<section id="teams" class="teams" aria-labelledby="teams-h">
+  <div class="wrap">
+    <div class="teams__head">
+      <div class="teams__lead">
+        <h2 id="teams-h" class="h-xl" data-words>Bring financial wellbeing <span class="hl">to your workplace</span></h2>
+        <p class="teams__p teams__intro">Financial worries can affect how employees approach their work and everyday decisions.</p>
+      </div>
+      <div class="teams__body">
+        <p class="teams__p">As a member of the community, you can bring practical financial learning opportunities to your organisation through expert-led workshops and webinars on personal finance, taxation and financial planning.</p>
+        <p class="teams__p">These sessions can be organised within your organisation, based on your team's learning needs.</p>
+        <div class="teams__cta"><a class="btn btn--dark" href="#invite">Request an invitation</a></div>
+      </div>
+    </div>
+    <div class="programs" data-reveal>
+      <div class="prog"><div class="prog__img"><picture><source media="(max-width: 760px)" srcset="assets/images/teams/mobile/teams-personal-finance-workshop.jpg"><img class="zoom-img" src="assets/images/teams/desktop/teams-personal-finance-workshop.jpg" alt="Personal Finance Workshop" width="964" height="1159" loading="lazy"></picture></div></div>
+      <div class="prog"><div class="prog__img"><picture><source media="(max-width: 760px)" srcset="assets/images/teams/mobile/teams-educational-series.jpg"><img class="zoom-img" src="assets/images/teams/desktop/teams-educational-series.jpg" alt="Educational Series for Teams" width="964" height="1159" loading="lazy"></picture></div></div>
+      <div class="prog"><div class="prog__img"><picture><source media="(max-width: 760px)" srcset="assets/images/teams/mobile/teams-employee-financial-wellbeing.jpg"><img class="zoom-img" src="assets/images/teams/desktop/teams-employee-financial-wellbeing.jpg" alt="Employee Financial Wellbeing" width="964" height="1159" loading="lazy"></picture></div></div>
+      <div class="prog"><div class="prog__img"><picture><source media="(max-width: 760px)" srcset="assets/images/teams/mobile/teams-plan-my-tax-webinar.jpg"><img class="zoom-img" src="assets/images/teams/desktop/teams-plan-my-tax-webinar.jpg" alt="Tax Webinar Session" width="964" height="1159" loading="lazy"></picture></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASK FOR A SEAT: the invitation takes shape as you type ============ -->
+<section id="invite" class="invite" aria-labelledby="invite-h">
+  <div class="wrap invite__grid">
+    <div class="invite__left">
+      <div class="eyebrow eyebrow--mint" data-words>REQUEST AN INVITATION</div>
+      <h2 id="invite-h" class="h-xl" data-words>Ask for a seat.</h2>
+      <p class="sec-intro sec-intro--dark invite__intro">Membership is free and by invitation. Tell us who you are and watch your invitation take shape. Our team reviews every request.</p>
+
+      <form class="form" aria-label="Request an invitation" data-form novalidate>
+        <label class="fl">Full name<input class="in" type="text" name="name" autocomplete="name" placeholder="Your name"></label>
+        <label class="fl">Work email<input class="in" type="email" name="email" autocomplete="email" placeholder="name@company.com"></label>
+        <label class="fl">Designation<input class="in" type="text" name="role" autocomplete="organization-title" placeholder="CHRO"></label>
+        <label class="fl">Company<input class="in" type="text" name="company" autocomplete="organization" placeholder="Company"></label>
+        <label class="fl fl--wide">LinkedIn profile<input class="in" type="url" name="linkedin" placeholder="linkedin.com/in/yourname"></label>
+        <div class="form__err" role="alert" data-form-err hidden>Add your name and work email to send the request.</div>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--mint">Send my request →</button>
+          <span class="form__or">Already a member?</span>
+          <a href="#invite" class="glink" data-google-login><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Log in with Google</a>
+        </div>
+      </form>
+      <div class="sent" data-sent role="status" hidden>
+        <div class="sent__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="sent__ring" cx="26" cy="26" r="23"/><path class="sent__tick" d="M15 27 l7.5 7.5 L37.5 19"/></svg></div>
+        <div class="sent__copy">
+        <div class="sent__t">Request received.</div>
+        <p class="sent__p">Our team reviews every request personally. If there's a seat for you, your invitation will reach your work email.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-col">
+      <!-- Members, in motion (reference: masterclass.com hero): two columns of rounded photos sliding steadily upward, top to bottom of the section,
+           both at the same speed, the second column offset. Each column holds its photos four times (two identical halves, each long enough to fill the gallery) so the loop is seamless.
+           Member photos only: onboarded members receiving their IHRC hampers.
+           The previous floating-circles visual is kept in css/backup/invite-orbit.css. -->
+      <div class="reel" aria-hidden="true">
+        <div class="reel__col"><div class="reel__track"><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" style="object-position:50% 30%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-3.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-5.jpg" alt="" style="object-position:50% 70%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" style="object-position:50% 30%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-3.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-5.jpg" alt="" style="object-position:50% 70%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" style="object-position:50% 30%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-3.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-5.jpg" alt="" style="object-position:50% 70%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" style="object-position:50% 30%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-3.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-5.jpg" alt="" style="object-position:50% 70%" loading="lazy"></span></div></div>
+        <div class="reel__col reel__col--b"><div class="reel__track"><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-2.webp" alt="" style="object-position:50% 35%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-4.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-6.jpg" alt="" style="object-position:50% 50%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-7.jpg" alt="" style="object-position:50% 95%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-2.webp" alt="" style="object-position:50% 35%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-4.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-6.jpg" alt="" style="object-position:50% 50%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-7.jpg" alt="" style="object-position:50% 95%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-2.webp" alt="" style="object-position:50% 35%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-4.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-6.jpg" alt="" style="object-position:50% 50%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-7.jpg" alt="" style="object-position:50% 95%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-2.webp" alt="" style="object-position:50% 35%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-4.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-6.jpg" alt="" style="object-position:50% 50%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-7.jpg" alt="" style="object-position:50% 95%" loading="lazy"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FLOATING CONCLAVE PILL ============ -->
+<a href="#" class="pill" data-pill tabindex="-1" aria-hidden="true">
+  <span class="pill__dot pulse" aria-hidden="true"></span>
+  <span class="pill__t">India HR Conclave 2027 · Coming soon</span>
+  <span class="pill__cta">See it →</span>
+</a>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot" data-glow-area>
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <img src="assets/images/global/ihrc-logo-dark.svg" alt="India HR Community" height="52">
+        <div class="foot__by">An initiative by <img src="assets/images/global/1finance-logo.svg" alt="1 Finance" height="20"></div>
+      </div>
+      <div><div class="foot__h">EVENTS</div><ul class="foot__ul"><li hidden><a href="#">HR Conclave 2027</a></li><!-- hidden for now: no Conclave 2027 page yet --><li><a href="#gatherings">HR Conclave 2026</a></li><li><a href="#gatherings">HR Conclave 2025</a></li><li><a href="#gatherings">HR Mixer 2025</a></li></ul></div>
+      <div><div class="foot__h">COMMUNITY</div><ul class="foot__ul"><li><a href="#invite">Request an invitation</a></li><li><a href="#">Community Rules</a></li><li><a href="#">Terms of Membership</a></li></ul></div>
+      <div><div class="foot__h">CONTACT</div><ul class="foot__ul"><li><a href="mailto:connect@indiahrcommunity.com">connect@indiahrcommunity.com</a></li><li><a href="tel:+918850358936">+91-8850358936</a></li></ul></div>
+      <div><div class="foot__h">FIND US ON</div><div class="foot__social">
+        <a href="https://youtube.com/@indiahrcommunity" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.41 3.1A3.52 3.52 0 0 0 24.94.59C22.76 0 14 0 14 0S5.24 0 3.06.59A3.52 3.52 0 0 0 .59 3.1C0 5.31 0 9.92 0 9.92s0 4.6.59 6.82a3.52 3.52 0 0 0 2.47 2.5c2.18.6 10.94.6 10.94.6s8.76 0 10.94-.6a3.52 3.52 0 0 0 2.47-2.5c.59-2.21.59-6.82.59-6.82s0-4.61-.59-6.82Z"/><path fill="#fff" d="M11.2 14.17 18.47 9.92 11.2 5.67v8.5Z"/></svg></a>
+        <a href="https://www.instagram.com/1financehq" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="4" y="4" width="24" height="24" rx="7" fill="none" stroke="url(#igg)" stroke-width="2.6"/><circle cx="16" cy="16" r="5.6" fill="none" stroke="url(#igg)" stroke-width="2.6"/><circle cx="22.7" cy="9.3" r="1.7" fill="url(#igg)"/></svg></a>
+        <a href="https://www.linkedin.com/company/india-hr-community/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="3" fill="#0A66C2"/><path fill="#fff" d="M9.4 13h3.5v11H9.4V13Zm1.75-5.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM14.9 13h3.35v1.5h.05c.47-.88 1.6-1.8 3.3-1.8 3.53 0 4.18 2.32 4.18 5.34V24h-3.5v-5.3c0-1.26-.02-2.9-1.76-2.9-1.77 0-2.04 1.38-2.04 2.8V24h-3.5V13Z"/></svg></a>
+      </div></div>
+    </div>
+    <div class="foot__base"><span>© 2026 1finance.co.in. All Rights Reserved.</span><span>SEBI RIA Registration No: INA000017523 | 1 Finance Private Limited</span><span><a href="#">Privacy Policy</a> · <a href="#">Community Rules</a></span></div>
+  </div>
+</footer>
+
+<!-- GSAP 3.12.5, pinned. Devs can swap to npm (gsap@3.12.5) when a build step is added. -->
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

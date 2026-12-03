@@ -1,0 +1,7 @@
+22:export const REASON_ICONS = [
+23-  '<rect x="20" y="4" width="8" height="8"/><rect x="4" y="36" width="8" height="8"/><rect x="36" y="36" width="8" height="8"/><path d="M24 12v12M24 24L8 36M24 24l16 12"/>',
+24-  '<path d="M10 4h20l8 8v32H10z"/><path d="M30 4v8h8M16 22h16M16 29h16M16 36h10"/>',
+25-  '<rect x="18" y="6" width="12" height="22" rx="6"/><path d="M12 24a12 12 0 0 0 24 0M24 36v6M18 42h12"/>',
+26-  '<path d="M6 26h9l4-9 6 18 5-12 3 3h9"/>'
+27-];
+28-

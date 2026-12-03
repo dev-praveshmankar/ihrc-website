@@ -1,0 +1,23 @@
+/* 1 FINANCE (#why): building a financially healthier workforce. Dark ground. Heading and the 70% figure on the left,
+   the copy and link on the right. */
+.why { background: var(--ink); color: #fff; }
+.why .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+.why__eyebrow { font-size: 13px; letter-spacing: .22em; color: var(--mint); font-weight: 500; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.why__eyebrow img { height: 24px; width: auto; }   /* the 1 Finance logo in place of the words, light version for the dark ground */
+.why__grid { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 80px; align-items: start; }
+.why__lead .h-xl { margin: 0; }
+.why__stat { margin-top: 44px; display: flex; align-items: center; gap: 24px; padding-top: 28px; border-top: 1px solid var(--line-dark); }
+.why__num { flex: none; font: 200 96px/.9 var(--f-head); letter-spacing: -.06em; color: var(--beige); }
+.why__num span { font-size: .42em; font-weight: 600; letter-spacing: 0; margin-left: .04em; vertical-align: top; }
+.why__lbl { max-width: 340px; font: 500 18px/1.45 var(--f-sub); color: var(--g-100); }
+.why__body { display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.6; color: var(--g-200); font-weight: 300; padding-top: 6px; }
+.why__link { align-self: flex-start; margin-top: 8px; font-size: 16px; font-weight: 500; color: #fff; border-bottom: 1px solid var(--beige); padding-bottom: 3px; }
+.why__link:hover { color: var(--beige); opacity: 1; }
+@media (max-width: 980px) {
+  .why__grid { grid-template-columns: 1fr; row-gap: 32px; }
+}
+@media (max-width: 760px) {
+  .why__num { font-size: 72px; }
+  .why__stat { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .why__body { font-size: 17px; }
+}

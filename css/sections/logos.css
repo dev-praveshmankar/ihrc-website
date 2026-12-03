@@ -1,6 +1,6 @@
 /* LOGOS */
-.logos { background: #fff; border-bottom: 1px solid #e6e8e6; padding: 64px 0 72px; }
-.logos__title { max-width: var(--max); margin: 0 auto; padding: 0 5%; font-size: 12px; letter-spacing: .22em; color: var(--g-500); font-weight: 500; text-align: center; }
+.logos { background: #fff; border-bottom: 1px solid #e6e8e6; padding: calc(var(--section-y) / 2) 0 var(--section-y); }   /* half gap above, to the numbers */
+.logos__title { max-width: var(--max); margin: 0 auto; padding: 0 5%; font: 500 30px/1.2 var(--f-head); letter-spacing: -.01em; color: var(--g-500); text-align: center; }
 .marquee { margin-top: 32px; overflow: hidden; width: 100%;
   /* Soft fade at the left and right edges instead of a hard cut */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);

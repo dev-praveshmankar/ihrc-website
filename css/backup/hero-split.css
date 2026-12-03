@@ -1,0 +1,8 @@
+/* Split-open reveal (js/sections/door.js): two copies of the hero, clipped to its left and right halves, slide apart
+   while the welcome shows behind them; a soft shadow along each inner edge gives the halves some depth. */
+.split { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.split__half { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+.split__half--l { clip-path: inset(0 50% 0 0); }
+.split__half--r { clip-path: inset(0 0 0 50%); }
+.split__half > .outside { position: absolute; left: 0; right: 0; }
+.split__half--l::after, .split__half--r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40px; pointer-events: none; }

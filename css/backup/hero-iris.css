@@ -1,0 +1,18 @@
+/* Photo circle (a glimpse of the community) under the button; it doubles as the "Scroll down" cue. A soft Mint ring
+   breathes around it. On opening, js/sections/door.js grows a full-screen copy of it (.iris) from this exact spot. */
+.peek { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0; background: none; border: 0; cursor: pointer; color: inherit; }
+.peek__circle { position: relative; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; display: block;
+  box-shadow: 0 0 0 1px rgba(11, 116, 67, .25), 0 12px 28px -12px rgba(0, 44, 33, .45); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.peek__circle img { width: 100%; height: 100%; object-fit: cover; }
+.peek__circle::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(4, 157, 94, .45); animation: peek-ring 2.4s ease-out infinite; }
+@keyframes peek-ring { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+.peek:hover .peek__circle { transform: scale(1.06); }
+.peek:hover .scroll-cue { color: var(--ink); }
+.peek .scroll-cue { margin-top: 0; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .peek__circle::after { animation: none; opacity: 0; } }
+
+/* The growing circle: a fixed full-screen photo clipped to a circle (--r radius at --cx/--cy), with a light Forest
+   tint, above the page and below the header. */
+.iris { position: fixed; inset: 0; z-index: 40; pointer-events: none; background: #0a0c0b center 30% / cover no-repeat;
+  clip-path: circle(var(--r, 48px) at var(--cx, 50%) var(--cy, 50%)); }
+.iris::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 44, 33, .15), rgba(0, 44, 33, .45)); }

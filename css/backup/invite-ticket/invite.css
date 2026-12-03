@@ -1,0 +1,63 @@
+/* INVITE */
+.invite { background: var(--ink); color: #fff; }
+.invite__grid { padding-top: var(--section-y); padding-bottom: var(--section-y); display: flex; flex-wrap: wrap; gap: 72px; align-items: flex-start; }
+.invite__left { flex: 1 1 520px; min-width: 0; }
+.invite__intro { margin-top: 24px; max-width: 520px; }
+.form { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 620px; }
+.fl { display: flex; flex-direction: column; gap: 8px; font-size: 13px; letter-spacing: .06em; color: var(--g-200); }
+.fl--wide { grid-column: 1 / -1; }
+.in { background: var(--cell); border: 1px solid var(--edge); color: #fff; height: 52px; padding: 0 16px; font-size: 16px; outline: none; transition: border-color .2s ease; }
+.in:focus { border-color: var(--mint); }
+.in::placeholder { color: var(--g-600); }
+.form__err { grid-column: 1 / -1; font-size: 14px; color: var(--mint); }
+.form__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 8px; }
+/* Sign-in for existing members: a text link with the Google G, on the same line as the request button. */
+.form__actions .form__or { font-size: 15px; color: var(--g-300); margin-right: -8px; }
+.glink { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: #fff; padding-bottom: 2px; border-bottom: 1px solid var(--mint); }
+.glink svg { width: 17px; height: 17px; flex: none; }
+.glink:hover { color: var(--mint); opacity: 1; }
+.sent { margin-top: 44px; max-width: 580px; display: flex; align-items: flex-start; gap: 20px; padding: 24px 28px; border-radius: var(--r-md);
+  background: rgba(118, 221, 172, .07); border: 1px solid rgba(118, 221, 172, .35); }
+.sent[hidden] { display: none; }
+/* Success check: the ring draws itself, then the tick, so it's unmistakable the request went through. */
+.sent__icon { flex: none; width: 52px; height: 52px; }
+.sent__icon svg { width: 100%; height: 100%; fill: none; stroke: var(--mint); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sent__ring { stroke-dasharray: 145; stroke-dashoffset: 145; animation: sent-draw .6s ease-out .1s forwards; fill: rgba(118, 221, 172, .12); }
+.sent__tick { stroke-width: 3.6; stroke-dasharray: 34; stroke-dashoffset: 34; animation: sent-draw .4s ease-out .6s forwards; }
+@keyframes sent-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sent__ring, .sent__tick { animation: none; stroke-dashoffset: 0; } }
+.sent__copy { min-width: 0; padding-top: 4px; }
+.sent__t { font: 600 26px var(--f-head); letter-spacing: -.01em; color: #fff; }
+.sent__p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--g-300); }
+.ticket-col { flex: 1 1 440px; min-width: 0; position: relative; display: flex; justify-content: center; }
+/* Desktop: form and visual side by side in two equal columns. */
+@media (min-width: 981px) {
+  .invite__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; }
+  /* The photo columns run the full height of the section, top edge to bottom edge: the column stretches to the
+     form's height and then reaches out over the section's top and bottom padding (128px each). */
+  .ticket-col { align-self: stretch; margin: calc(-1 * var(--section-y)) 0; justify-content: flex-end; }
+  .ticket-col .reel { position: absolute; top: 10%; bottom: 10%; right: 0; height: auto; }   /* 80% of the section height, centred */   /* out of the flow, so the form alone sets the height; beats the fixed 600px below */
+}
+
+/* Members, in motion (reference: masterclass.com hero). Two columns of rounded portrait photos slide steadily upward
+   in a loop, both at the same speed; the second column starts part-way through, so the rows never line up. Each track holds its
+   photos twice and moves up by exactly half its height, so the loop has no seam. The top and bottom edges fade into
+   the background. It never pauses (not even on hover); only reduced-motion users see it still. */
+.reel { position: relative; width: 100%; max-width: 560px; height: 600px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 17.6%, #000 82.4%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 17.6%, #000 82.4%, transparent 100%); }
+.reel__col { min-width: 0; }
+.reel__track { display: flex; flex-direction: column; animation: reel-up 80s linear infinite; will-change: transform; }
+.reel__col--b .reel__track { animation-duration: 88s; animation-delay: -12s; }   /* its loop is ~9% longer, so a ~9% longer duration keeps the same speed; part-way up so the columns stay staggered */
+.reel__card { display: block; margin-bottom: 16px; aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden; background: var(--cell); }   /* margin, not gap: keeps the two halves exactly equal */
+.reel__card img { width: 100%; height: 100%; object-fit: cover; }
+.reel__card--wide { aspect-ratio: 1 / 1; }
+.reel__card--land { aspect-ratio: 4 / 3; }   /* wide group photos: a landscape frame keeps both people in */   /* landscape photos: a squarer frame so people at the edges aren't cropped out */
+/* Slight overlay so the photos sit back behind the form: a light black wash with a soft Forest tone from the bottom
+   (the same family as the Past events cards, but lighter). */
+.reel__card { position: relative; }
+.reel__card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-color: rgba(10, 12, 11, .176);
+  background-image: linear-gradient(0deg, rgba(0, 44, 33, .36) 0%, rgba(0, 44, 33, 0) 60%); }   /* both 20% lighter than first set (.22 / .45) */
+@keyframes reel-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (max-width: 760px) { .reel { height: 440px; gap: 10px; } .reel__card { margin-bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { .reel__track { animation: none; } }

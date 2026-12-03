@@ -1,4 +1,5 @@
-/* Header: hides on scroll down, returns on scroll up, shows page progress and the current section.
+/* Header: hides on scroll down, returns on scroll up (except while the pinned members scene is on screen),
+   shows page progress and the current section.
    Also owns the mobile menu and the floating Conclave pill (both depend on the current section). */
 import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from '../lib/motion.js';
 import { $, $$ } from '../lib/dom.js';
@@ -9,6 +10,14 @@ export function initHeader() {
   const dur = prefersReducedMotion() ? 0 : 0.35;
   let hidden = false, pillOn = false, lastY = 0;
 
+  // True while a pinned scene is fixed to the top of the screen (ScrollTrigger pins it at top 0).
+  const pinView = $('[data-pin-view]');
+  function inPinnedScene() {
+    if (!pinView || !pinView.closest('.is-pinned')) return false;
+    const r = pinView.getBoundingClientRect();
+    return r.top <= 1 && r.bottom >= window.innerHeight * 0.5;
+  }
+
   ScrollTrigger.create({
     start: 0, end: 'max',
     onUpdate(self) {
@@ -17,6 +26,7 @@ export function initHeader() {
       let hide = hidden;
       if (Math.abs(y - lastY) > 8) { hide = y > lastY && y > 160; lastY = y; }
       if (y <= 160) hide = false;
+      if (inPinnedScene()) hide = true;   // the pinned "What members get" scene fills the screen; the header would cover its top
       if (hide !== hidden) { hidden = hide; gsap.to(head, { yPercent: hide ? -100 : 0, duration: dur, ease: 'power1.out' }); }
       updateActive();
     }

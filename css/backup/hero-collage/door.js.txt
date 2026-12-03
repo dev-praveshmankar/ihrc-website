@@ -1,0 +1,37 @@
+/* Scene 1: the hero (copy and photo collage) and the welcome below it. The page scrolls normally between them (no switching or opening
+   animation). The hero's text rises in on load; the welcome's text rises in once, as it scrolls into view; the hero's
+   green glow fades as you scroll away from the top. "Be a part of the community" and "Scroll down" are plain links
+   (#invite, #welcome), smooth-scrolled by js/main.js.
+   The earlier hero-to-welcome switch is kept in css/backup/hero-switch.js.txt. */
+import { gsap, EASE, prefersReducedMotion } from '../lib/motion.js';
+import { $ } from '../lib/dom.js';
+
+export function initDoor() {
+  const scene = $('.door-scene');
+  if (!scene || prefersReducedMotion()) return;
+
+  gsap.from('[data-rise]', { y: 24, opacity: 0, duration: 0.9, ease: EASE, stagger: 0.15 });
+
+  // Collage: the photos rise in from the middle outwards after the copy, then drift at slightly different speeds
+  // as the page scrolls (outer columns a little faster than the middle), for a soft sense of depth.
+  const cols = gsap.utils.toArray('[data-cl]', scene);
+  if (cols.length) {
+    const order = cols.map((c, i) => ({ c, d: +c.dataset.cl })).sort((a, b) => b.d - a.d).map((x) => x.c);
+    gsap.from(order, { y: 60, opacity: 0, duration: 1, ease: EASE, stagger: 0.09, delay: 0.35 });
+    cols.forEach((c) => {
+      const depth = 4 - +c.dataset.cl;   // middle 1, inner 2, outer 3
+      gsap.to(c, { y: -depth * 22, ease: 'none',
+        scrollTrigger: { trigger: '.cl', start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  }
+
+  // opacity, not autoAlpha, so the welcome heading stays focusable while it fades in.
+  gsap.from('[data-rise-in]', { y: 20, opacity: 0, duration: 0.7, ease: EASE, stagger: 0.08,
+    scrollTrigger: { trigger: $('.inside', scene), start: 'top 75%', once: true } });
+
+  const glow = $('[data-hero-glow]', scene);
+  if (glow) {
+    gsap.to(glow, { opacity: 0, yPercent: -12, ease: 'none',
+      scrollTrigger: { trigger: $('.outside', scene), start: 'top top', end: '+=420', scrub: true } });
+  }
+}

@@ -1,45 +1,82 @@
 /* PAST GATHERINGS */
-.gath { background: var(--paper); }
-.gath > .wrap:first-child { padding-top: 128px; }
-.reel-ctrl { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--g-500); }
-.reel-btn { width: 52px; height: 52px; border: 1px solid var(--ink); background: #fff; font-size: 18px; cursor: pointer; }
-.reel-btn--dark { background: var(--ink); color: #fff; }
-.reel { margin-top: 56px; overflow-x: auto; scroll-snap-type: x mandatory; background: var(--ink); cursor: grab; scrollbar-width: none; user-select: none; -webkit-user-select: none; }
-.reel::-webkit-scrollbar { display: none; }
-.reel__row { display: flex; min-width: 100%; padding: 0 5%; }
-.frame { flex: 1 0 420px; min-width: 420px; scroll-snap-align: start; padding: 0; margin: 0; border: 0; border-left: 1px solid var(--line-dark); background: var(--ink); cursor: pointer; font-family: inherit; display: block; transition: transform .35s ease, box-shadow .3s ease; }
-.frame:not([aria-pressed="true"]) .frame__img { opacity: .6; transition: opacity .3s ease; }
-.frame:hover { transform: translateY(-6px); }
-.frame[aria-pressed="true"] { box-shadow: inset 0 -4px 0 var(--mint); }
-.frame__holes { display: flex; justify-content: space-between; padding: 14px 10px; }
-.frame__holes i { width: 14px; height: 10px; background: var(--paper); }
-.frame__img { display: block; height: 360px; position: relative; overflow: hidden; background: var(--cell); }
-.frame__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
-.frame:hover .frame__img img { transform: scale(1.05); }
-.frame__cap { display: block; padding: 22px 24px 8px; text-align: left; color: #fff; }
-.frame__label { display: block; font-size: 12px; letter-spacing: .18em; color: var(--mint); }
-.frame__title { display: block; margin-top: 10px; font: 500 26px var(--f-sub); letter-spacing: -.02em; }
-.frame__meta { display: block; margin-top: 8px; font-size: 14px; color: var(--g-300); }
-.gath__story { padding-top: 56px; padding-bottom: 128px; }
-.story { background: #fff; display: flex; flex-wrap: wrap; }
-.story__main { flex: 1 1 520px; padding: 48px 48px 44px; }
-.story__label { font-size: 12px; letter-spacing: .18em; color: var(--green); font-weight: 500; }
-.story__title { margin-top: 14px; font: 600 40px/1.08 var(--f-head); letter-spacing: -.03em; }
-.story__meta { margin-top: 10px; font-size: 15px; color: var(--g-500); }
-.story__intro { margin-top: 22px; font-size: 17px; line-height: 1.65; color: var(--g-700); max-width: 560px; }
-.watch { margin-top: 32px; display: flex; align-items: center; gap: 18px; max-width: 560px; padding: 18px 20px; border: 1px solid var(--ink); background: #fff; }
-.watch__play { width: 52px; height: 52px; flex: none; background: var(--ink); display: flex; align-items: center; justify-content: center; }
-.watch__play::after { content: ""; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 14px solid var(--mint); margin-left: 4px; }
-.watch__txt { display: flex; flex-direction: column; gap: 4px; }
-.watch__txt b { font: 600 17px var(--f-sub); }
-.watch__txt small { font-size: 14px; color: var(--g-500); }
-.watch__arr { margin-left: auto; font-size: 20px; }
-.story__people { flex: 1 1 380px; background: var(--ink); color: #fff; padding: 48px 44px; }
-.story__plabel { font-size: 12px; letter-spacing: .2em; color: var(--g-400); }
-.story__ul { margin-top: 24px; }
-.story__ul li { padding: 12px 0; border-bottom: 1px solid var(--line-dark); display: flex; align-items: center; gap: 16px; }
-.story__ul img, .story__ini { width: 52px; height: 52px; object-fit: cover; flex: none; background: #e9ebe9; }
-.story__ini { background: var(--cell-2); color: var(--mint); display: flex; align-items: center; justify-content: center; font: 600 15px var(--f-sub); }
-.story__name { display: block; font: 500 17px var(--f-sub); }
-.story__role { display: block; margin-top: 4px; font-size: 14px; color: var(--g-300); }
+.gath { background: var(--paper); overflow: hidden; overflow: clip; }   /* cards rising from below (js) never draw over the next section */
+.gath > .wrap:first-child { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+.gath__hint { max-width: 640px; font-size: var(--fs-body-l); line-height: 1.6; color: var(--g-600); font-weight: 300; text-wrap: pretty; }   /* same size and width as the other section intros */
+.gath .sec-head { row-gap: 24px; }
+.gath .sec-head .h-xl { margin-top: 0; }   /* no eyebrow above it */
+/* Desktop: heading on the left, intro on the right, tops level. Stacks on tablet and phone. */
+@media (min-width: 981px) {
+  .gath .sec-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); column-gap: 64px; align-items: start; }
+  .gath__hint { max-width: none; padding-top: 4px; }   /* starts level with the heading's first line */
+}
 
+/* Event cards: one row of three, 12px corners. Photo under a light overlay, the year big at the top left, the theme
+   as the heading at the bottom left; on hover/focus the photo zooms and the figures appear in glass pills above the title.
+   Each card is a link to that event's videos. */
+.events { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ev { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; margin: 0; border: 0; overflow: hidden;
+  background: var(--ink); color: #fff; font-family: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); isolation: isolate; }
+.ev__img, .ev__img img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ev__img img { object-fit: cover; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+.ev:hover .ev__img img, .ev:focus-visible .ev__img img { transform: scale(1.07); }
+/* Overlay (reference: masterclass.com/gift cards): a dark band fading in from the top behind the event name and year,
+   a deeper one rising from the bottom behind the title, a light wash over the whole photo, and the soft Forest-green
+   tone from the bottom-left corner (reference: flaviojimenez.com hero). The middle of the photo stays clear. */
+.ev__shade { position: absolute; inset: 0; background-color: rgba(10, 12, 11, .16);
+  background-image:
+    linear-gradient(180deg, rgba(10, 12, 11, .62) 0%, rgba(10, 12, 11, .28) 22%, rgba(10, 12, 11, 0) 42%),
+    linear-gradient(0deg, rgba(10, 12, 11, .78) 0%, rgba(10, 12, 11, .4) 26%, rgba(10, 12, 11, 0) 50%),
+    radial-gradient(120% 85% at 0% 100%, rgba(0, 60, 42, .6) 0%, rgba(0, 60, 42, .25) 38%, rgba(0, 60, 42, 0) 70%);
+  transition: background-color .45s ease; }
+.ev:hover .ev__shade, .ev:focus-visible .ev__shade { background-color: rgba(10, 12, 11, .3); }
+.ev:hover { opacity: 1; }   /* cancel the global link hover fade */
+
+.ev__top { position: absolute; top: 20px; left: 20px; right: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+/* The event name in a small solid pill at the top left (reference: the "New" tag on masterclass.com cards). */
+.ev__tag { margin-bottom: 4px; padding: 5px 11px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 600; letter-spacing: .12em; line-height: 1.4; text-shadow: none; }
+.ev__year { font: 600 44px/1 var(--f-head); letter-spacing: -.03em; }
+.ev__bot { position: absolute; left: 20px; right: 20px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+.ev__title { font: 600 22px/1.15 var(--f-head); letter-spacing: -.02em; }
+.ev__meta { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+/* Pills appear on hover/focus. The fade sits on each pill itself, never on .ev__meta: fading a parent of a
+   backdrop-filter makes the blur pop in late, while fading the blurred element itself keeps the blur from frame one. */
+/* Glass pills (reference: frosted tags on project cards): see-through white, hairline light border, blurred backdrop. */
+.ev__pill { padding: 6px 12px; border-radius: var(--r-sm); font-size: 13px; line-height: 1.3; color: #fff; white-space: nowrap;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .4s cubic-bezier(.2, .7, .2, 1); }
+.ev__pill + .ev__pill { transition-delay: .06s; }
+.ev:hover .ev__pill, .ev:focus-visible .ev__pill { opacity: 1; transform: none; }
+@media (hover: none) { .ev__pill { opacity: 1; transform: none; } }   /* touch: no hover, so always show them */
+
+/* Video popup (js/sections/gatherings.js): the event video, 16:9, centred over a dark backdrop, with a close button
+   above its top-right corner. Page scrolling is paused while it is open. */
+.vid { width: min(1040px, 92vw); max-width: none; padding: 0; border: 0; background: transparent; overflow: visible; }
+.vid::backdrop { background: rgba(10, 12, 11, .86); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.vid[open] { animation: vid-in .35s cubic-bezier(.2, .7, .2, 1); }
+@keyframes vid-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+.vid__box { position: relative; }
+.vid__frame { aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: #000; box-shadow: var(--shadow-3); }
+.vid__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.vid__close { position: absolute; right: 0; bottom: calc(100% + 12px); width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1; color: #fff;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); transition: background-color .2s ease, color .2s ease; }
+.vid__close:hover { background: var(--beige); border-color: var(--beige); color: var(--ink); }
+.vid-open, .vid-open body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .vid[open] { animation: none; } }
+
+/* "Play" tooltip: a small white pill that follows the pointer while it is over a card (position set by
+   js/sections/gatherings.js), sitting just below and right of the cursor. Mouse only. */
+.ev__tip { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ev__tip { position: absolute; left: 0; top: 0; z-index: 3; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 9px;
+    border-radius: 999px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap;
+    pointer-events: none; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .45);
+    transform: translate(calc(var(--tx, 50%) + 14px), calc(var(--ty, 50%) + 16px)) scale(.85); opacity: 0;
+    transition: opacity .2s ease, scale .2s ease; }
+  .ev__tip svg { width: 11px; height: 11px; fill: currentColor; }
+  .ev:hover .ev__tip { opacity: 1; transform: translate(calc(var(--tx, 50%) + 14px), calc(var(--ty, 50%) + 16px)); }
+}
+/* Heading on top, intro under it (all sections share this) */
+.gath .sec-head { display: flex; flex-direction: column; align-items: flex-start; row-gap: 24px; }
+.gath__hint { max-width: 760px; padding-top: 0; }

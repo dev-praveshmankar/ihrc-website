@@ -1,15 +1,16 @@
 /* NUMBERS */
-.numbers { background: var(--ink); color: #fff; }
-.numbers .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
-.numbers__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.numbers__note { font-size: 15px; color: var(--g-400); }
-.numbers__grid { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line-dark); }   /* boxed cells */
-.num { padding: 32px 28px 28px; border-left: 1px solid var(--line-dark); }
+.numbers { background: #fff; color: var(--ink); }   /* white, so it stands apart from the dark video hero it slides over */
+.numbers .wrap { padding-top: var(--section-y); padding-bottom: calc(var(--section-y) / 2); }   /* half gap to the logos below (with .logos padding-top) */
+.numbers__title { font: 500 30px/1.2 var(--f-head); letter-spacing: -.01em; color: var(--g-500); text-align: center; }   /* same as the logos heading */
+.numbers__head { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 24px; }
+.numbers__grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line-light); background: #fff; }   /* boxed white cells */
+.num { padding: 32px 28px 28px; border-left: 1px solid var(--line-light); }
 .num:first-child { border-left: 0; }
 .num__v { font: 600 80px/1 var(--f-head); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-.num__l { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--g-200); max-width: 240px; }
+.num__l { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--g-600); max-width: 240px; }
 .num__bar { margin-top: 22px; max-width: 180px; }
-.num__bar i { display: block; height: 2px; background: var(--mint); width: 0; }
+.num__bar i { display: block; height: 2px; background: var(--green-data); width: 0; }
+.numbers .accent { color: var(--green); }   /* the + and M+ in Green deep (Beige is never text on white) */
 
 /* Light diagonal hatch band under the boxed numbers, closed by the same border. */
 .numbers__hatch { height: 56px; border: 1px solid var(--line-dark); border-top: 0;

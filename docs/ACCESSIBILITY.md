@@ -9,9 +9,8 @@ Start the local server and open `http://localhost:8766/qa/a11y.html`. Click **Ru
 **Last run (26 Nov 2026):** 0 violations at 1366px and at 375px.
 
 axe asked for three items to be reviewed by hand. They were checked and pass:
-- The reel arrow buttons show a single arrow character, black on white and white on black.
 - "Push the door" is #858C88 on #0A0C0B, about 5.5:1.
-- The reel frame titles are white on #0A0C0B.
+- The event card year and title are white over the photo with a 38% black overlay (52% on hover).
 
 ## What is built in
 
@@ -20,7 +19,7 @@ axe asked for three items to be reviewed by hand. They were checked and pass:
 - **Door:** after "Step inside" is clicked, focus moves to the heading inside the door.
 - **Marquee:** pauses on hover.
 - **Mobile menu:** `aria-expanded` and `aria-controls`; Escape closes it.
-- **Toggle buttons** (On my table, reel frames) use `aria-pressed`.
+- **Toggle buttons** (On my table) use `aria-pressed`.
 - **Story panel and room caption** use `aria-live="polite"`, so changes are announced.
 - **Form:**
   - Every input has a visible label.

@@ -1,0 +1,51 @@
+/* BACKUP, not loaded. The 3D door from the hero (replaced on 1 Dec 2026 by the split-open reveal).
+   Markup (was in index.html after .outside__copy):
+      <div class="doorcol">
+        <div class="doorcol__floor" aria-hidden="true"></div>
+        <div class="beam" aria-hidden="true"></div>
+        <div class="zoom">
+          <button type="button" class="door" aria-label="Push the door open" data-open-door data-door>
+            <span class="door__leaf" aria-hidden="true">
+              <span class="door__p door__p--top"></span>
+              <span class="door__p door__p--bot"></span>
+              <span class="door__handle"></span>
+              <span class="door__edge"></span>
+            </span>
+          </button>
+        </div>
+        <div class="push pulse" aria-hidden="true">PUSH THE DOOR</div>
+      </div>
+    </div>
+    <div class="flood" aria-hidden="true"></div>
+*/
+.doorcol { flex: 0 1 460px; min-width: 320px; height: 820px; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 200px; }   /* door top ~100px below the header */
+.doorcol__floor { position: absolute; left: -40%; right: -40%; bottom: 200px; height: 1px; background: var(--line-dark); }
+.beam { position: absolute; z-index: 1; bottom: 80px; height: 120px; left: 50%; width: 300px; margin-left: -150px; background: var(--mint); opacity: .18; clip-path: polygon(90% 0%, 100% 0%, 118% 100%, 72% 100%); }
+.zoom { position: relative; z-index: 3; transform-origin: 50% 55%; }
+.zoom::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -18px; height: 36px; z-index: -1;   /* contact shadow on the floor */
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0)); }
+/* The door: a bevelled frame lit from above by the green glow, and a leaf with thickness, raised panels and a lit
+   handle, so it reads as a solid 3D door against the dark background. */
+.door { position: relative; display: block; width: 300px; height: 520px; padding: 0; cursor: pointer; perspective: 1600px;
+  border: 14px solid; border-bottom: 0; border-color: #2b3833 #1f2a26 transparent #17201c;
+  background: radial-gradient(120% 80% at 30% 40%, #fff 0%, #e6fbef 55%, #b9ecd2 100%);   /* light behind the door */
+  box-shadow: 0 0 0 1px rgba(118, 221, 172, .16), 0 -30px 90px -30px rgba(4, 157, 94, .45),
+              inset 0 0 0 1px rgba(0, 0, 0, .5), 0 30px 60px -20px rgba(0, 0, 0, .8); }
+.door::before { content: ""; position: absolute; inset: -14px -14px 0; pointer-events: none;   /* rim light along the frame top */
+  border-top: 1px solid rgba(160, 240, 200, .35); }
+.door__leaf { position: absolute; inset: 0; display: block; transform-origin: left center; transform: rotateY(-7deg); transform-style: preserve-3d;
+  background: linear-gradient(100deg, #111915 0%, #18211d 45%, #1f2a25 100%);
+  box-shadow: inset 1px 0 0 rgba(0, 0, 0, .6), inset -1px 0 0 rgba(255, 255, 255, .07), inset 0 1px 0 rgba(160, 240, 200, .12); }
+.door__p { position: absolute; left: 26px; right: 26px; border-radius: 2px;   /* raised, bevelled panels */
+  background: linear-gradient(160deg, rgba(255, 255, 255, .045), rgba(0, 0, 0, .18));
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .08), inset -1px -1px 0 rgba(0, 0, 0, .55),
+              1px 1px 0 rgba(255, 255, 255, .04), -1px -1px 0 rgba(0, 0, 0, .45), 0 6px 12px -6px rgba(0, 0, 0, .6); }
+.door__p--top { top: 30px; height: 190px; }
+.door__p--bot { top: 244px; height: 220px; }
+.door__handle { position: absolute; right: 22px; top: 258px; width: 7px; height: 48px; border-radius: 4px;
+  background: linear-gradient(90deg, #b6f2d4 0%, var(--mint) 45%, #3fa877 100%);
+  box-shadow: 2px 3px 6px rgba(0, 0, 0, .7), 0 0 16px rgba(118, 221, 172, .45); transform: translateZ(6px); }
+.door__edge { position: absolute; top: 0; left: 100%; width: 16px; height: 100%; transform-origin: left center; transform: rotateY(90deg);   /* the leaf's thickness, seen as it swings */
+  background: linear-gradient(90deg, #2a3631, #141b18); }
+.push { position: absolute; bottom: 152px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .28em; color: var(--g-400); }
+.flood { position: absolute; inset: 0; z-index: 6; background: #fff; pointer-events: none; opacity: 0; }

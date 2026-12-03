@@ -1,0 +1,109 @@
+/* INVITE: "Request an invitation" as one card, in the layout of the live indiahrcommunity.com sign-in screen.
+   Left: forest-green panel with the membership benefits and a radial burst at its foot. Right: white panel with the
+   request form, Google sign-in, terms and the invite-only line. The previous design is in css/backup/invite-ticket/. */
+.invite { background: var(--paper); color: var(--ink); }
+.invite__wrap { padding-top: clamp(24px, 3.5vh, 56px); padding-bottom: clamp(24px, 3.5vh, 56px); }   /* the card fills one screen under the header */
+.ic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--r-lg); overflow: hidden;
+  background: #fff; box-shadow: 0 30px 60px -40px rgba(0, 44, 33, .35); }
+
+/* Left: benefits */
+.ic__side { position: relative; background: #021a10; color: #fff; padding: 40px 48px 0; display: flex; flex-direction: column; overflow: hidden; }
+.ic__h { font: 600 clamp(28px, 3.2vw, 40px)/1.1 var(--f-head); letter-spacing: -.02em; }
+.ic__list { margin-top: 40px; display: flex; flex-direction: column; gap: 22px; }
+.ic__list li { display: flex; align-items: center; gap: 14px; font-size: var(--fs-body-l); line-height: 1.4; color: rgba(255, 255, 255, .92); }
+.ic__list svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--mint); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.burst { display: block; width: 100%; max-width: 520px; margin: auto auto 0; padding-top: 32px; overflow: visible; }
+.burst line { stroke-width: 26; stroke-linecap: round; fill: none; }
+.burst circle { stroke-width: 9; fill: none; }
+.burst__ray { transform-box: view-box; transform-origin: 50% 100%; }
+
+/* Right: the request */
+.ic__main { padding: 36px 48px 28px; display: flex; flex-direction: column; }
+.ic__title { margin-top: 12px; font: 600 clamp(34px, 3.6vw, 48px)/1.05 var(--f-head); letter-spacing: -.03em; color: var(--ink); }
+.ic__intro { margin-top: 14px; font-size: var(--fs-body); line-height: 1.6; color: var(--g-600); }
+.form { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.fl { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--g-600); }
+.fl--wide { grid-column: 1 / -1; }
+.in { background: #fff; border: 1px solid #cfd5d1; border-radius: var(--r-sm); color: var(--ink); height: 44px; padding: 0 14px; font-size: 15px; outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease; }
+.in:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(11, 116, 67, .14); }
+.in::placeholder { color: var(--g-400); }
+.in[aria-invalid] { border-color: #c2412d; }
+.form__err { grid-column: 1 / -1; font-size: 14px; color: #b23a26; }
+.form__actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin-top: 6px; }
+.ic__send { min-height: 48px; border-radius: var(--r-sm); background: var(--forest); border-color: var(--forest); color: #fff; }
+.ic__send:hover { background: var(--green); border-color: var(--green); opacity: 1; }
+.ic__google { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border: 1px solid #bfc6c1; border-radius: var(--r-sm);
+  font-size: 15px; font-weight: 500; color: var(--ink); background: #fff; transition: border-color .2s ease, background .2s ease; }
+.ic__google:hover { border-color: var(--ink); background: #fafbfa; opacity: 1; }
+.ic__google svg { width: 18px; height: 18px; flex: none; }
+.ic__terms { margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--g-500); }
+.ic__terms a { color: var(--g-600); text-decoration: underline; text-underline-offset: 2px; }
+.ic__foot { margin-top: auto; padding-top: 20px; font: 500 14px var(--f-head); letter-spacing: .01em; color: var(--ink); text-align: center; }
+
+/* Sent state */
+.sent { margin-top: 24px; display: flex; align-items: flex-start; gap: 20px; padding: 24px; border-radius: var(--r-md);
+  background: rgba(11, 116, 67, .06); border: 1px solid rgba(11, 116, 67, .3); }
+.sent[hidden] { display: none; }
+.sent__icon { flex: none; width: 52px; height: 52px; }
+.sent__icon svg { width: 100%; height: 100%; fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sent__ring { stroke-dasharray: 145; stroke-dashoffset: 145; animation: sent-draw .6s ease-out .1s forwards; fill: rgba(11, 116, 67, .08); }
+.sent__tick { stroke-width: 3.6; stroke-dasharray: 34; stroke-dashoffset: 34; animation: sent-draw .4s ease-out .6s forwards; }
+@keyframes sent-draw { to { stroke-dashoffset: 0; } }
+.sent__copy { min-width: 0; padding-top: 4px; }
+.sent__t { font: 600 24px var(--f-head); letter-spacing: -.01em; color: var(--ink); }
+.sent__p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--g-600); }
+
+/* The burst fans open when the section comes into view */
+@media (prefers-reduced-motion: no-preference) {
+  .burst__ray { opacity: 0; transform: scale(.6); transition: opacity .6s ease, transform .9s var(--ease); transition-delay: calc(var(--i) * 50ms); }
+  .invite.is-in .burst__ray { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sent__ring, .sent__tick { animation: none; stroke-dashoffset: 0; } }
+
+/* Tablet and phone: panels stack, the form first */
+@media (max-width: 980px) {
+  .ic { grid-template-columns: 1fr; }
+  .ic__main { order: -1; }
+  .ic__side { padding: 36px 28px 0; }
+}
+@media (max-width: 760px) {
+  .ic__main { padding: 32px 22px 28px; }
+  .form, .form__actions { grid-template-columns: 1fr; }
+}
+/* outlined pills, as on the live site: a ground-coloured line inside each wide line */
+.burst .burst__hole { stroke: #021a10; stroke-width: 10; }
+.ic__send { white-space: nowrap; }
+
+/* The wheel: a full ring of outlined pills and rings whose centre sits at the card's bottom edge, so only its top half
+   shows; it turns slowly around its own centre. */
+.burst-box { position: relative; margin: auto -48px 0; height: clamp(200px, 30vh, 280px); }
+.burst { position: absolute; left: 50%; top: 0; width: min(560px, 125%); max-width: none; margin: 0; padding: 0; transform: translateX(-50%); }
+.burst__spin { transform-box: view-box; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .burst__spin { animation: burst-spin 60s linear infinite; }
+}
+@keyframes burst-spin { to { transform: rotate(360deg); } }
+.burst__ray { transform-origin: 50% 50%; }
+.fl__opt { font-weight: 400; color: var(--g-400); }
+.fl__hint { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 400; letter-spacing: 0; color: var(--green); }
+.fl__hint::before { content: ""; flex: none; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z'/%3E%3Cpath d='M8.5 12l2.5 2.5 4.5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z'/%3E%3Cpath d='M8.5 12l2.5 2.5 4.5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* One screen: the header hides on scroll down, so the section is exactly one full screen tall, with the card centred
+   and equal room above and below; nothing of the sections around it shows. On shorter screens the card's inner
+   spacing tightens so the whole card still fits. */
+.invite { scroll-margin-top: 0; }
+.invite__wrap { min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  padding-top: clamp(20px, 3vh, 48px); padding-bottom: clamp(20px, 3vh, 48px); }
+@media (min-width: 981px) and (max-height: 900px) {
+  .ic__side { padding-top: 32px; }
+  .ic__list { margin-top: 28px; gap: 16px; }
+  .ic__main { padding: 26px 44px 20px; }
+  .ic__title { margin-top: 8px; font-size: clamp(30px, 3.2vw, 40px); }
+  .ic__intro { margin-top: 10px; line-height: 1.5; }
+  .form { margin-top: 16px; gap: 10px 14px; }
+  .ic__terms { margin-top: 12px; }
+  .ic__foot { padding-top: 14px; }
+}

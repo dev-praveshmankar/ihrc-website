@@ -1,0 +1,41 @@
+<section id="invite" class="invite" aria-labelledby="invite-h">
+  <div class="wrap invite__grid">
+    <div class="invite__left">
+      <div class="eyebrow eyebrow--mint" data-words>REQUEST AN INVITATION</div>
+      <h2 id="invite-h" class="h-xl" data-words>Ask for a seat.</h2>
+      <p class="sec-intro sec-intro--dark invite__intro">Membership is free and by invitation. Tell us who you are and watch your invitation take shape. Our team reviews every request.</p>
+
+      <form class="form" aria-label="Request an invitation" data-form novalidate>
+        <label class="fl">Full name<input class="in" type="text" name="name" autocomplete="name" placeholder="Your name"></label>
+        <label class="fl">Work email<input class="in" type="email" name="email" autocomplete="email" placeholder="name@company.com"></label>
+        <label class="fl">Designation<input class="in" type="text" name="role" autocomplete="organization-title" placeholder="CHRO"></label>
+        <label class="fl">Company<input class="in" type="text" name="company" autocomplete="organization" placeholder="Company"></label>
+        <label class="fl fl--wide">LinkedIn profile<input class="in" type="url" name="linkedin" placeholder="linkedin.com/in/yourname"></label>
+        <div class="form__err" role="alert" data-form-err hidden>Add your name and work email to send the request.</div>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--mint">Send my request →</button>
+          <span class="form__or">Already a member?</span>
+          <a href="#invite" class="glink" data-google-login><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Log in with Google</a>
+        </div>
+      </form>
+      <div class="sent" data-sent role="status" hidden>
+        <div class="sent__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="sent__ring" cx="26" cy="26" r="23"/><path class="sent__tick" d="M15 27 l7.5 7.5 L37.5 19"/></svg></div>
+        <div class="sent__copy">
+        <div class="sent__t">Request received.</div>
+        <p class="sent__p">Our team reviews every request personally. If there's a seat for you, your invitation will reach your work email.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-col">
+      <!-- Members, in motion (reference: masterclass.com hero): two columns of rounded photos sliding steadily upward, top to bottom of the section,
+           both at the same speed, the second column offset. Each column holds its photos four times (two identical halves, each long enough to fill the gallery) so the loop is seamless.
+           Member photos only: onboarded members receiving their IHRC hampers.
+           The previous floating-circles visual is kept in css/backup/invite-orbit.css. -->
+      <div class="reel" aria-hidden="true">
+        <div class="reel__col"><div class="reel__track"><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" style="object-position:50% 30%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-3.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-5.jpg" alt="" style="object-position:50% 70%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" style="object-position:50% 30%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-3.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-5.jpg" alt="" style="object-position:50% 70%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" style="object-position:50% 30%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-3.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-5.jpg" alt="" style="object-position:50% 70%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" style="object-position:50% 30%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-3.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card"><img src="assets/images/invite/invite-member-hamper-5.jpg" alt="" style="object-position:50% 70%" loading="lazy"></span></div></div>
+        <div class="reel__col reel__col--b"><div class="reel__track"><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-2.webp" alt="" style="object-position:50% 35%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-4.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-6.jpg" alt="" style="object-position:50% 50%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-7.jpg" alt="" style="object-position:50% 95%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-2.webp" alt="" style="object-position:50% 35%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-4.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-6.jpg" alt="" style="object-position:50% 50%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-7.jpg" alt="" style="object-position:50% 95%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-2.webp" alt="" style="object-position:50% 35%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-4.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-6.jpg" alt="" style="object-position:50% 50%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-7.jpg" alt="" style="object-position:50% 95%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-2.webp" alt="" style="object-position:50% 35%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-4.webp" alt="" style="object-position:50% 40%" loading="lazy"></span><span class="reel__card reel__card--wide"><img src="assets/images/invite/invite-member-hamper-6.jpg" alt="" style="object-position:50% 50%" loading="lazy"></span><span class="reel__card reel__card--land"><img src="assets/images/invite/invite-member-hamper-7.jpg" alt="" style="object-position:50% 95%" loading="lazy"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>

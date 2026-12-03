@@ -1,0 +1,68 @@
+/* BACKUP, not loaded. The open-envelope Conclave 2027 invitation from the inside hero (until 1 Dec 2026).
+   Markup (was in index.html, inside .inside__grid):
+           <!-- Conclave 2027 as an invitation in an envelope: the paper card slides out as you scroll (js/sections/door.js). -->
+           <aside class="event env" aria-label="Upcoming event" data-env>
+             <div class="env__back" aria-hidden="true"></div>
+             <div class="env__flap" aria-hidden="true"></div>
+             <div class="env__card">
+               <div class="event__top"><span class="eyebrow eyebrow--green eyebrow--sm">OUR FLAGSHIP EVENT</span><span class="tag">REGISTRATIONS OPENING SOON</span></div>
+               <div class="event__title">India HR Conclave 2027</div>
+               <div class="event__meta">Invite-only event</div>
+               <div class="event__rule"></div>
+               <p class="event__text">HR leaders and decision-makers come together to question familiar approaches, exchange experiences and explore fresh perspectives on employee financial well-being.</p>
+             </div>
+             <div class="env__front" aria-hidden="true"></div>
+             <span class="env__chip env__chip--a" aria-hidden="true">Invite-only</span>
+             <span class="env__chip env__chip--b" aria-hidden="true">Closed-door</span>
+             <a class="env__cta" href="#">See the conclave →</a>
+           </aside>
+   Scroll pull (was in js/sections/door.js):
+     // Conclave 2027 invitation: the paper card slides down into its envelope over the first ~280px of scroll.
+     const env = $('[data-env]', scene);
+     if (env && !prefersReducedMotion()) {
+       gsap.fromTo(env, { '--pull': 0 }, { '--pull': 1, ease: 'none',
+         scrollTrigger: { trigger: $('.inside', scene), start: 'top top', end: '+=280', scrub: 0.4, invalidateOnRefresh: true } });
+     }
+*/
+.event { flex: 0 1 460px; }
+
+/* Conclave 2027 as an invitation in an envelope (reference: an envelope with a card pulled out, kept straight).
+   Back + open flap behind, the paper card, then the front pocket over the card's lower half. --pull (0 -> 1) is set
+   on scroll by js/sections/door.js and slides the card up out of the pocket. */
+/* Grain on the envelope's green paper (reference: dusty film texture), kept faint: fine light specks over the gradient. */
+.env { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .675 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --pull: 0; position: relative; height: 540px; align-self: center;   /* centred beside the text column */
+ 
+  clip-path: inset(-260px -60px calc(var(--pull) * 115px) -60px); }   /* clip at the envelope's bottom edge (it rises on scroll), so the card never shows below it */
+.tag { background: var(--mint); color: var(--ink); padding: 5px 10px; font-size: 11px; letter-spacing: .16em; font-weight: 600; }
+.env__back { position: absolute; left: 0; right: 0; bottom: 0; height: 290px; border-radius: 3px 3px 16px 16px;   /* square top: the flap meets it flush */
+  background: var(--grain), linear-gradient(180deg, #003c2a, #002c21); box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .55); }
+.env__flap { position: absolute; left: 0; right: 0; bottom: 288px; height: 205px; background: var(--grain), linear-gradient(0deg, #002c21 0%, #003c2a 35%, #0b5a3a 100%);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%); }   /* open flap: tall enough that its two edges read clearly beside the card */
+.env__card { position: absolute; left: 7%; right: 7%; bottom: 26px; padding: 26px 26px 120px; border-radius: 10px;
+  background: #f7f8f6; color: var(--ink); box-shadow: 0 -6px 24px -10px rgba(0, 0, 0, .35), inset 0 1px 0 #fff;
+  translate: 0 calc(-92px + var(--pull) * 115px);   /* at rest the whole invitation shows; on scroll the card moves down while the envelope rises to meet it */
+  animation: env-in .9s cubic-bezier(.2, .7, .2, 1) .25s both; }
+@keyframes env-in { from { transform: translateY(90px); } to { transform: none; } }
+.env__front { position: absolute; left: 0; right: 0; bottom: 0; height: 236px; border-radius: 0 0 16px 16px; pointer-events: none;
+  background: var(--grain), linear-gradient(180deg, #0b5a3a 0%, #003c2a 60%, #002c21 100%);
+  clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -8px 14px rgba(0, 0, 0, .35)); }
+.env__front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, .06), transparent 45%); }
+.env .event__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.env .event__title { margin-top: 16px; font: 600 30px/1.12 var(--f-head); letter-spacing: -.02em; color: var(--ink); }
+.env .event__meta { margin-top: 6px; font-size: 13px; letter-spacing: .08em; color: var(--g-500); }
+.env .event__rule { height: 1px; background: var(--line-light); margin: 16px 0; }
+.env .event__text { font-size: 15px; line-height: 1.6; color: var(--g-600); }
+.env__chip { position: absolute; z-index: 4; padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .55); }
+/* The envelope (back, flap, pocket, tags, link) rises as the card goes down, so the two meet in the middle
+   and the whole piece stays centred beside the text. */
+.env { --rise: calc(var(--pull) * -115px); }
+.env__back, .env__flap, .env__front, .env__chip { translate: 0 var(--rise); }
+.env__chip--a { left: -14px; bottom: 150px; background: var(--mint); color: var(--ink); rotate: -4deg; }
+.env__chip--b { right: -12px; bottom: 96px; background: #fff; color: var(--forest); rotate: 3deg; }
+.env__cta { position: absolute; z-index: 4; left: 50%; bottom: 40px; translate: -50% var(--rise); white-space: nowrap;
+  font-size: 15px; font-weight: 500; color: #fff; padding-bottom: 3px; border-bottom: 1px solid var(--mint); }
+.env__cta:hover { color: var(--mint); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .env { --pull: 0 !important; } .env__card { animation: none; } }

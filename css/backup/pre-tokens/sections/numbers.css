@@ -1,0 +1,15 @@
+/* NUMBERS */
+.numbers { background: var(--ink); color: #fff; }
+.numbers .wrap { padding-top: 96px; padding-bottom: 96px; }   /* same as the logo strip below */
+.numbers__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.numbers__grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line-dark); }   /* boxed cells */
+.num { padding: 32px 28px 28px; border-left: 1px solid var(--line-dark); }
+.num:first-child { border-left: 0; }
+.num__v { font: 600 80px/1 var(--f-head); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.num__l { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--g-200); max-width: 240px; }
+.num__bar { margin-top: 22px; max-width: 180px; }
+.num__bar i { display: block; height: 2px; background: var(--mint); width: 0; }
+
+/* Light diagonal hatch band under the boxed numbers, closed by the same border. */
+.numbers__hatch { height: 56px; border: 1px solid var(--line-dark); border-top: 0;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .07) 0 1px, transparent 1px 9px); }

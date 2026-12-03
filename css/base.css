@@ -14,45 +14,38 @@ section[id] { scroll-margin-top: 0; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 5%; }
 .accent { color: var(--beige); }   /* dark grounds only: never beige text on white */
-.hl { background: var(--beige-light); padding: 0 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.hl--sm { padding: 0 8px; }
-.hl--md { padding: 0 10px; }
-.eyebrow { font-size: 13px; letter-spacing: .22em; font-weight: 500; }
+/* Key words in a headline: a thick Mint bar under the lower part of the letters (reference: revmate.co), drawn as a
+   background band so it follows the text onto a second line. Size and offset scale with the font size. */
+.hl { --ul: var(--mint); background: linear-gradient(var(--ul), var(--ul)) left bottom .06em / 100% .105em no-repeat;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.eyebrow { font-size: var(--fs-label); letter-spacing: .22em; font-weight: 500; }
 .eyebrow--sm { font-size: 12px; letter-spacing: .2em; }
 .eyebrow--green { color: var(--green); }
 .eyebrow--mint { color: var(--mint); }
-.h-xl { margin-top: 20px; font: 600 64px/1.04 var(--f-head); letter-spacing: -.04em; }
+.h-xl { margin-top: 20px; font: 600 var(--fs-h2)/1.04 var(--f-head); letter-spacing: -.04em; }
 .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
-.sec-intro { font-size: 18px; line-height: 1.6; max-width: 480px; font-weight: 300; }
+.sec-intro { font-size: var(--fs-body-l); line-height: 1.6; max-width: 480px; font-weight: 300; }
 .eyebrow__sep { margin: 0 .6em; opacity: .5; }
 .sec-intro--dark { color: var(--g-300); }
 
-.btn { display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; font-size: 16px; font-weight: 500; border: 1px solid transparent; cursor: pointer; }
-.btn--mint { background: var(--mint); color: var(--ink); border-color: var(--mint); }
-.btn--dark { background: var(--ink); color: #fff; padding: 0 28px; }
-.btn--ghost-dark { border-color: var(--g-700); color: #fff; }
-.btn--ghost-light { border-color: var(--ink); color: var(--ink); padding: 0 28px; }
+/* Buttons, from the brand book (page 14): 56px tall, Medium weight, sharp corners, no shadows, gradients or glows.
+   On dark grounds the primary is Beige with black text and the secondary a hairline outline in white;
+   on light grounds the primary is solid Black and the secondary a black outline. One primary per view.
+   Class names are kept from before: --mint = primary on dark (now Beige), --dark = primary on light,
+   --ghost-dark / --ghost-light = secondary on dark / light. The old depth style is kept in css/buttons-depth.css. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 28px; font-size: 16px; font-weight: 500;
+  border: 1px solid transparent; border-radius: 0; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.btn:hover { opacity: 1; }   /* cancel the global link fade; each style sets its own hover */
+.btn--mint, .head__cta { background: var(--beige); color: var(--ink); border-color: var(--beige); }
+.btn--mint:hover, .head__cta:hover { background: #f0dfb3; border-color: #f0dfb3; opacity: 1; }
+.btn--dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn--dark:hover { background: var(--forest); border-color: var(--forest); }
+.btn--ghost-dark { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .28); }
+.btn--ghost-dark:hover { border-color: #fff; }
+.btn--ghost-light { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn--ghost-light:hover { background: var(--ink); color: #fff; }
+.head__cta { border: 1px solid var(--beige); border-radius: 0; transition: background-color .2s ease, border-color .2s ease; }
 
-/* Pill buttons with depth: a bright inner highlight along the top, a darker inner shade along the bottom,
-   a light-to-base gradient, a thin ring in the button's own colour, and a soft drop shadow. Colours are ours. */
-.btn, .head__cta { border-radius: 30px; transition: box-shadow .25s ease, transform .25s ease, filter .25s ease; }
-.btn--mint, .head__cta {
-  background: linear-gradient(180deg, #A4EBC9 0%, var(--mint) 55%, #5CC795 100%);
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.95), inset 0 3px 6px rgba(255,255,255,.55), inset 0 -3px 6px rgba(11,116,67,.35),
-              0 0 0 1px #4FB384, 0 6px 14px -4px rgba(0,0,0,.45); }
-.btn--dark {
-  background: linear-gradient(180deg, #2C302E 0%, #121212 60%, #0A0C0B 100%);
-  box-shadow: inset 0 1px 4px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.6), 0 0 2px 1px #121212, 0 6px 14px -4px rgba(0,0,0,.5); }
-.btn--ghost-dark {
-  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 60%);
-  box-shadow: inset 0 1px 3px rgba(255,255,255,.55), inset 0 -2px 5px rgba(0,0,0,.5), 0 4px 10px -4px rgba(0,0,0,.6); }
-.btn--ghost-light {
-  background: linear-gradient(180deg, #fff, #ECEDEA);
-  box-shadow: inset 0 1px 2px rgba(255,255,255,1), inset 0 -3px 5px rgba(10,12,11,.12), 0 4px 10px -4px rgba(10,12,11,.3); }
-.btn:hover, .head__cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
-.btn:active, .head__cta:active { transform: translateY(1px); }
-
-/* Brand: buttons are 56px tall, Inter Medium, sharp corners, no shadows or glows. */
 
 
 /* ---------- accessibility helpers ---------- */
@@ -68,3 +61,6 @@ section[id] { scroll-margin-top: 0; }
   mask-image: linear-gradient(90deg, #000 0, #000 10%, rgba(0, 0, 0, .22) 26%, rgba(0, 0, 0, .22) 74%, #000 90%, #000 100%); }
 .has-pattern { position: relative; }
 .has-pattern > .wrap { position: relative; z-index: 1; }
+
+/* A line break on desktop only; on tablets and phones the text wraps naturally. */
+@media (max-width: 980px) { .br-wide { display: none; } }

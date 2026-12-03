@@ -5,7 +5,9 @@
    <canvas data-pattern="wide" data-anchor="top|bottom">  the wide pattern hangs from the top (or rises from the bottom)
    <canvas data-pattern="tall" data-anchor="sides">       the tall pattern runs down both side edges (right one mirrored)
    Optional: data-pitch="18" (px between squares, i.e. the zoom), data-alpha="1" (overall strength),
-   data-tone="light" (grey squares for white sections; default is Mint for dark sections).
+   data-tone="light" (grey squares for white sections), data-tone="white" (white squares on the light grey sections),
+   data-tone="grey" (mid-grey squares, at most 10% strong);
+   default is Mint for dark sections.
 
    Motion: as the section scrolls through the screen the squares grow in, in a wave that starts at the anchored
    edge, the pattern drifts slightly (parallax) and each square shimmers gently. It only animates while visible;
@@ -15,8 +17,8 @@ import { $$ } from '../lib/dom.js';
 
 // per Illustrator shade st0/st1/st2. On dark sections the squares are Mint; on light ones (data-tone="light")
 // they are the original greys, drawn as ink at low strength.
-const TONES = { dark: [0.05, 0.13, 0.15], light: [0.015, 0.07, 0.08] };
-const COLORS = { dark: '118, 221, 172', light: '10, 12, 11' };
+const TONES = { dark: [0.05, 0.13, 0.15], light: [0.015, 0.07, 0.08], white: [0.35, 0.8, 0.95], grey: [0.04, 0.085, 0.1] };   // grey: the strongest squares at 10%
+const COLORS = { dark: '118, 221, 172', light: '10, 12, 11', white: '255, 255, 255', grey: '133, 140, 136' };
 let dataPromise = null;
 const loadData = () => (dataPromise ||= fetch('assets/data/pattern.json').then((r) => r.json()));
 const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -34,7 +36,7 @@ function setup(canvas, pat, still) {
   const ctx = canvas.getContext('2d');
   const anchor = canvas.dataset.anchor || 'top';
   const strength = +(canvas.dataset.alpha || 1);
-  const tone = canvas.dataset.tone === 'light' ? 'light' : 'dark', TONE = TONES[tone], COLOR = COLORS[tone];
+  const tone = TONES[canvas.dataset.tone] ? canvas.dataset.tone : 'dark', TONE = TONES[tone], COLOR = COLORS[tone];
   const section = canvas.parentElement;
   let W = 0, H = 0, dpr = 1, k = 1, progress = 0.5, visible = false, raf = 0;
 

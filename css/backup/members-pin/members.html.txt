@@ -1,0 +1,20 @@
+<!-- ============ WHAT MEMBERS GET: pinned, cards stack on scroll, the room changes ============ -->
+<section id="members" class="members" aria-labelledby="members-h">
+  <div class="pin" data-pin>
+    <div class="pin-view" data-pin-view>
+      <!-- Brand square pattern, as in the hero, in grey at 10% on the light grey ground. -->
+      <div class="pin-grid">
+        <div class="pin-left">
+          <div class="eyebrow eyebrow--green">MEMBER BENEFITS</div><!-- no data-words: the scrubbed word reveal mis-times inside the pinned scene, hiding the heading when scrolling back up -->
+          <h2 id="members-h" class="members-h">More than just <span class="hl">a network</span></h2>
+          <div class="pin-stage" data-stack></div>
+        </div>
+        <aside class="pin-side" aria-label="The room, changing with each reason">
+          <div class="pin-side__head"><span class="pin-side__no"><span data-pin-no>01</span> / 04</span></div>
+          <svg class="room" viewBox="0 0 560 480" role="img" data-room></svg>
+          <div class="segs" data-segs></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

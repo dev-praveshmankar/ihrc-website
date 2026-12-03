@@ -1,0 +1,182 @@
+/* Scene 1, the opening. Stage 0 closed (the white hero), 1 opening, 2 inside (the welcome).
+   Clicking "Be a part of the community" or the photo circle, or the first scroll down, grows the small photo circle
+   in the hero until it fills the screen, then the photo fades away onto the welcome (the scroll is caught, so the page
+   doesn't move until you're inside). Inside, scrolling up while already at the top plays it backwards; coming back up
+   to the top from further down returns to the hero too.
+   Earlier versions: css/backup/hero-split.js.txt (page splits open), css/backup/door-scene.js.txt (3D door). */
+import { gsap, ScrollTrigger, EASE, EASE_DOOR, prefersReducedMotion } from '../lib/motion.js';
+import { $, $$ } from '../lib/dom.js';
+
+const OPEN_S = 1.0;   // seconds for the circle to grow to full screen
+
+export function initDoor() {
+  const scene = $('.door-scene');
+  const outside = $('.outside', scene);
+  const insideHeading = $('.inside-h', scene);
+  insideHeading.setAttribute('tabindex', '-1');
+  let stage = 0, wentDown = false, insideAt = 0, irisTl = null, irisEl = null;
+
+  // Swapping between the hero and the welcome changes the page height, so triggers below are re-measured.
+  const setStage = (s) => {
+    const swapped = (s === 2) !== (stage === 2);
+    stage = s;
+    scene.dataset.stage = String(s);
+    if (swapped) setTimeout(() => ScrollTrigger.refresh(), 50);   // not rAF: it can be skipped in a background tab
+  };
+
+  function riseHero() {
+    if (prefersReducedMotion()) return;
+    gsap.from('[data-rise]', { y: 24, opacity: 0, duration: 0.9, ease: EASE, stagger: 0.15 });
+  }
+  function riseInside() {
+    if (prefersReducedMotion()) return;
+    // opacity, not autoAlpha: the heading must stay focusable while it fades in.
+    gsap.from('[data-rise-in]', { y: 20, opacity: 0, duration: 0.6, ease: EASE, stagger: 0.08 });
+  }
+
+  /* Scroll hold. While the hero opens (and for a moment after), scrolling is paused, so a visitor who scrolled to
+     open it lands on the welcome instead of scrolling straight past it into the next section. */
+  const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Spacebar']);
+  const block = (e) => { if (e.type !== 'keydown' || SCROLL_KEYS.has(e.key)) e.preventDefault(); };
+  let held = false, holdTimer = null;
+  function holdScroll() {
+    if (held) return;
+    held = true;
+    window.addEventListener('wheel', block, { passive: false });
+    window.addEventListener('touchmove', block, { passive: false });
+    window.addEventListener('keydown', block);
+  }
+  function releaseScroll(delay = 0) {
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      held = false;
+      window.removeEventListener('wheel', block);
+      window.removeEventListener('touchmove', block);
+      window.removeEventListener('keydown', block);
+    }, delay);
+  }
+
+  /* The iris: a fixed full-screen copy of the peek photo, clipped to a circle that starts exactly over the peek
+     circle and grows past the corners of the screen (or shrinks back into it when closing). */
+  const peek = $('[data-peek]', scene);
+  const peekImg = peek && $('img', peek);
+  function buildIris() {
+    dropIris();
+    gsap.getTweensOf('[data-rise]').forEach((t) => t.progress(1));   // the hero's fade-in may still be running: finish it
+    const r = peek.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    irisEl = document.createElement('div');
+    irisEl.className = 'iris';
+    irisEl.setAttribute('aria-hidden', 'true');
+    irisEl.style.backgroundImage = `url("${peekImg.currentSrc || peekImg.src}")`;
+    irisEl.style.setProperty('--cx', `${cx}px`);
+    irisEl.style.setProperty('--cy', `${cy}px`);
+    document.body.appendChild(irisEl);
+    // Radius that reaches the farthest corner of the screen from the circle's centre.
+    const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 8;
+    return { from: r.width / 2, to: far };
+  }
+  function dropIris() {
+    if (irisTl) { irisTl.kill(); irisTl = null; }
+    if (irisEl) { irisEl.parentNode.removeChild(irisEl); irisEl = null; }
+  }
+
+  function open(fromClick) {
+    if (stage) return;
+    setStage(1);
+    holdScroll();
+    const finish = () => {
+      dropIris();
+      insideAt = Date.now();
+      if (fromClick) insideHeading.focus({ preventScroll: true });
+      releaseScroll(700);              // a short pause so trackpad momentum can't carry past the welcome
+    };
+    if (prefersReducedMotion() || !peek) { setStage(2); window.scrollTo(0, 0); finish(); return; }
+    // The circle grows until the photo fills the screen; behind it the page swaps to the welcome; then the photo fades.
+    const { from, to } = buildIris();
+    irisTl = gsap.timeline({ onComplete: finish })
+      .fromTo(irisEl, { '--r': `${from}px` }, { '--r': `${to}px`, duration: OPEN_S, ease: EASE_DOOR })
+      .add(() => { setStage(2); window.scrollTo(0, 0); riseInside(); })
+      .to(irisEl, { opacity: 0, duration: 0.45, ease: 'power1.out' });
+    // Failsafe: if the animation is ever paused (e.g. the tab was hidden), finish it so scrolling is never stuck.
+    const tl = irisTl;
+    setTimeout(() => { if (irisTl === tl) tl.progress(1); }, 2600);
+  }
+
+  function close() {
+    if (stage !== 2) return;
+    releaseScroll();
+    wentDown = false;
+    if (prefersReducedMotion() || !peek) { setStage(0); window.scrollTo(0, 0); return; }
+    // Reverse: the photo fades in over the welcome, the page swaps back to the hero, and the circle shrinks into the peek.
+    setStage(0); window.scrollTo(0, 0);
+    const { from, to } = buildIris();
+    setStage(2);
+    gsap.set(irisEl, { '--r': `${to}px`, opacity: 0 });
+    irisTl = gsap.timeline({ onComplete: dropIris })
+      .to(irisEl, { opacity: 1, duration: 0.3, ease: 'power1.in' })
+      .add(() => { setStage(0); window.scrollTo(0, 0); })
+      .to(irisEl, { '--r': `${from}px`, duration: OPEN_S * 0.8, ease: EASE_DOOR });
+    const tl = irisTl;
+    setTimeout(() => { if (irisTl === tl) tl.progress(1); }, 2400);
+  }
+
+  $$('[data-open-door]').forEach((b) => b.addEventListener('click', () => open(true)));
+
+  /* Scroll intent opens the hero. While it is shut, the first scroll down (wheel, trackpad, swipe up, or the
+     arrow / page / space keys) is caught before the page moves and opens it instead, so the next section never
+     peeks in under the hero. */
+  const DOWN_KEYS = new Set(['ArrowDown', 'PageDown', ' ', 'Spacebar']);
+  let touchY = null;
+  const atHero = () => stage === 0 && window.scrollY < 140;
+  window.addEventListener('wheel', (e) => { if (atHero() && e.deltaY > 2) { e.preventDefault(); open(false); } }, { passive: false });
+  window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (touchY === null || !atHero()) return;
+    if (touchY - e.touches[0].clientY > 12) { e.preventDefault(); touchY = null; open(false); }   // finger moving up = scrolling down
+  }, { passive: false });
+  window.addEventListener('keydown', (e) => {
+    if (!atHero() || !DOWN_KEYS.has(e.key) || e.target.closest('input, textarea, select, button, a, [contenteditable]')) return;
+    e.preventDefault(); open(false);
+  });
+
+  /* Scroll up at the top of the welcome goes back to the hero: an upward wheel / trackpad move, a swipe down,
+     or ArrowUp / PageUp / Home while the page is already at the top. Ignored for a moment after opening, so the
+     end of the opening scroll can't bounce straight back out. */
+  const UP_KEYS = new Set(['ArrowUp', 'PageUp', 'Home']);
+  const atInsideTop = () => stage === 2 && !irisEl && window.scrollY < 4 && Date.now() - insideAt > 900;
+  window.addEventListener('wheel', (e) => { if (atInsideTop() && e.deltaY < -2) { e.preventDefault(); close(); } }, { passive: false });
+  let touchUpY = null;
+  window.addEventListener('touchstart', (e) => { touchUpY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (touchUpY === null || !atInsideTop()) return;
+    if (e.touches[0].clientY - touchUpY > 40) { touchUpY = null; close(); }   // finger moving down = scrolling up
+  }, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (!atInsideTop() || !UP_KEYS.has(e.key) || e.target.closest('input, textarea, select, [contenteditable]')) return;
+    e.preventDefault(); close();
+  });
+
+  // Fallback for any other way of scrolling down (scrollbar drag, a nav link): open once past 140px.
+  // Coming back to the very top from further down returns to the hero.
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onUpdate(self) {
+      const y = self.scroll();
+      if (!stage) { if (y > 140 && y < 900) open(false); return; }
+      if (stage === 2 && !irisEl) {
+        if (y > 260) wentDown = true;
+        if (y < 12 && wentDown) { wentDown = false; setStage(0); riseHero(); }
+      }
+    }
+  });
+
+  // The hero glow fades and drifts up as you scroll away from the top.
+  const glow = $('[data-hero-glow]', scene);
+  if (glow && !prefersReducedMotion()) {
+    gsap.to(glow, { opacity: 0, yPercent: -12, ease: 'none',
+      scrollTrigger: { trigger: outside, start: 'top top', end: '+=320', scrub: true } });
+  }
+
+  riseHero();
+}

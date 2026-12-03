@@ -1,0 +1,183 @@
+/* BACKUP, not loaded: "A seat at the table" (tried for the Ask for a seat section, not taken forward).
+   Markup, then CSS; the table was drawn by buildTable() in the JS copied at the end. */
+/*
+    <div class="ticket-col">
+      <!-- A seat at the table: a round table of peers seen from above, one seat left empty and reserved for the visitor.
+           The place card in front fills in as they type; each detail lights a line from their seat to the others
+           (js/sections/invite.js builds the seats). -->
+      <div class="seat" data-seat>
+        <svg class="seat__svg" viewBox="0 0 480 440" role="img" aria-label="A round table of HR leaders with one empty seat reserved for you" data-table></svg>
+        <div class="ticket place" data-place>
+          <div class="place__fold" aria-hidden="true"></div>
+          <div class="place__k">RESERVED FOR</div>
+          <div class="ticket__name" data-card-name>Your name</div>
+          <div class="ticket__line" data-card-line>Designation, Company</div>
+          <div class="ticket__picks" data-card-picks hidden><span class="ticket__picks-l">ON YOUR TABLE</span></div>
+          <div class="meter"><div class="meter__bar"><i data-meter></i></div><span data-meter-text>0 of 5 details</span></div>
+          <div class="place__foot">
+            <span class="badge__brand"><img src="assets/images/global/ihrc-mark.svg" alt="" width="20" height="20">Seat Nº <span data-card-no>3001</span></span>
+            <span class="badge__meta">Status: <strong data-card-status>Draft</strong></span>
+          </div>
+          <div class="stamp" aria-hidden="true" data-stamp hidden>UNDER REVIEW</div>
+        </div>
+      </div>
+    </div>
+*/
+
+/* A seat at the table: a round table of peers seen from above (forest green, the IHRC mark in the middle), seats as
+   brand squares. One seat at the front is empty, outlined in Beige and reserved for the visitor. Each detail they
+   add lights a line from their seat to another; on sending, their seat fills and the whole table connects.
+   The place card sits in front of the empty seat and fills in as they type. Seats are built by js/sections/invite.js. */
+.seat { position: relative; width: 460px; max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+.seat__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.table__top { fill: var(--forest); stroke: rgba(118, 221, 172, .22); stroke-width: 1.5; }
+.table__ring { fill: none; stroke: rgba(118, 221, 172, .12); stroke-width: 1; }
+.table__mark { opacity: .9; }
+.peer__seat { fill: var(--mint); }
+.peer__label { font: 500 10px var(--f-body); letter-spacing: .14em; fill: var(--g-400); }
+.link { fill: none; stroke: var(--beige); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset .7s cubic-bezier(.2, .7, .2, 1), opacity .3s ease; }
+.link.is-on { stroke-dashoffset: 0; opacity: .7; }
+.you__seat { fill: none; stroke: var(--beige); stroke-width: 2; stroke-dasharray: 5 4; transition: fill .4s ease, stroke-dasharray .4s ease; }
+.you__pulse { fill: none; stroke: var(--beige); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; animation: you-pulse 2.6s ease-out infinite; }
+@keyframes you-pulse { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.you__label { font: 600 10px var(--f-body); letter-spacing: .16em; fill: var(--beige); text-anchor: middle; }
+.seat.is-sent .you__seat { fill: var(--beige); stroke-dasharray: 0; }
+.seat.is-sent .you__pulse { animation: none; }
+@media (prefers-reduced-motion: reduce) { .you__pulse { animation: none; } .link { transition: none; } }
+
+/* The place card: a folded tent card in warm paper, in front of the empty seat. */
+.place { position: relative; z-index: 2; width: 320px; max-width: 100%; margin-top: -54px; padding: 22px 24px 18px; border-radius: 6px;
+  background: #efe9da; color: var(--forest); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .8); }
+.place__fold { position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, rgba(0, 44, 33, .14), rgba(0, 44, 33, 0)); }   /* the crease along the top of a tent card */
+.place__k { font-size: 10px; letter-spacing: .24em; font-weight: 600; color: #5e7a6e; }
+.ticket__name { margin-top: 8px; font: 600 32px/1.04 var(--f-head); letter-spacing: -.03em; color: var(--forest); min-height: 34px; word-break: break-word; }
+.ticket__line { margin-top: 6px; font-size: 13px; color: #3c5a4e; min-height: 18px; word-break: break-word; }
+.ticket__picks { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ticket__picks[hidden] { display: none; }
+.ticket__picks-l { font-size: 10px; letter-spacing: .2em; color: #5e7a6e; margin-right: 2px; }
+.ticket__chip { background: var(--forest); color: var(--mint); padding: 4px 9px; font-size: 11px; letter-spacing: .05em; border-radius: 4px; }
+.meter { margin-top: 16px; display: flex; align-items: center; gap: 10px; }
+.meter__bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(0, 44, 33, .12); overflow: hidden; }
+.meter__bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width .4s ease; }
+.meter span { font-size: 11px; letter-spacing: .06em; color: #5e7a6e; white-space: nowrap; }
+.place__foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(0, 44, 33, .14); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.badge__brand { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--f-head); color: var(--forest); }
+.badge__brand img { width: 20px; height: 20px; }
+.badge__meta { font-size: 11px; color: #5e7a6e; }
+.badge__meta strong { color: var(--forest); font-weight: 600; }
+.stamp { position: absolute; right: 16px; top: -14px; border: 2px solid var(--green); color: var(--green); padding: 5px 9px; border-radius: 4px;
+  font: 700 11px var(--f-sub); letter-spacing: .14em; transform: rotate(-10deg); background: rgba(239, 233, 218, .9); }
+.stamp[hidden] { display: none; }
+
+/* JS (js/sections/invite.js at the time):
+/* Ask for a seat. Beside the form, a round table of peers with one empty seat reserved for the visitor.
+   The place card in front of it fills in as you type; its seat number is seeded from the name; status goes
+   Draft -> Ready to send -> Under review. Each detail added lights a line from the visitor's seat to a peer;
+   on sending, the seat fills and the whole table connects. Name and a valid work email are required.
+   Picked "Off the record" topics arrive through the "ihrc:picks" event. * /
+import { gsap, EASE, prefersReducedMotion } from '../lib/motion.js';
+import { $ } from '../lib/dom.js';
+
+const EMAIL = /\S+@\S+\.\S+/;
+const NS = 'http://www.w3.org/2000/svg';
+// Who is already at the table (roles only, never names). The empty seat for the visitor sits at the front.
+const PEERS = ['CHRO', 'FOUNDER', 'CXO', 'HR HEAD', 'CPO', 'VP PEOPLE', 'CEO', 'HR DIRECTOR', 'CFO'];
+
+// Round table seen from above: 10 seats evenly around it, the visitor's at the bottom (front).
+function buildTable(svg) {
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); parent.appendChild(n); return n; };
+  const cx = 240, cy = 200, R = 120, SR = 168, S = 30, n = PEERS.length + 1;
+  el('circle', { class: 'table__top', cx, cy, r: R }, svg);
+  el('circle', { class: 'table__ring', cx, cy, r: R - 18 }, svg);
+  el('image', { class: 'table__mark', href: 'assets/images/global/ihrc-mark.svg', x: cx - 26, y: cy - 26, width: 52, height: 52 }, svg);
+  const seats = [];
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI / 2 + (i * 2 * Math.PI) / n;   // i = 0 is straight down: the visitor's seat
+    seats.push({ x: cx + SR * Math.cos(a), y: cy + SR * Math.sin(a), a });
+  }
+  const you = seats[0];
+  // Lines from the visitor's seat to each peer, nearest first, drawn behind the seats.
+  const order = seats.slice(1).map((p, k) => ({ p, k, d: Math.hypot(p.x - you.x, p.y - you.y) })).sort((a, b) => a.d - b.d);
+  const links = order.map(({ p }) => el('path', { class: 'link', d: `M${you.x} ${you.y} L${p.x} ${p.y}`, pathLength: 1 }, svg));
+  seats.slice(1).forEach((p, k) => {
+    el('rect', { class: 'peer__seat', x: p.x - S / 2, y: p.y - S / 2, width: S, height: S, transform: `rotate(${(p.a * 180) / Math.PI - 90} ${p.x} ${p.y})` }, svg);
+    // Label just outside the seat, anchored away from the table so side labels never run into their seat.
+    const c = Math.cos(p.a), anchor = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle', off = anchor === 'middle' ? 34 : 26;
+    const lx = cx + (SR + off) * c, ly = cy + (SR + off) * Math.sin(p.a) + 3.5;
+    el('text', { class: 'peer__label', x: lx, y: ly, 'text-anchor': anchor }, svg).textContent = PEERS[k];
+  });
+  el('rect', { class: 'you__pulse', x: you.x - S / 2, y: you.y - S / 2, width: S, height: S }, svg);
+  el('rect', { class: 'you__seat', x: you.x - S / 2, y: you.y - S / 2, width: S, height: S }, svg);
+  el('text', { class: 'you__label', x: you.x + 46, y: you.y + 4 }, svg).textContent = 'YOU';
+  return links;
+}
+
+export function initInvite() {
+  const form = $('[data-form]'), err = $('[data-form-err]'), sentEl = $('[data-sent]');
+  const cName = $('[data-card-name]'), cLine = $('[data-card-line]'), cNo = $('[data-card-no]'), cStatus = $('[data-card-status]');
+  const meter = $('[data-meter]'), meterText = $('[data-meter-text]'), stamp = $('[data-stamp]'), picksBox = $('[data-card-picks]');
+  const seat = $('[data-seat]'), links = buildTable($('[data-table]'));
+  let sent = false, pickedTags = [];
+  const val = (n) => form.elements[n].value || '';
+
+  function render() {
+    const name = val('name'), email = val('email'), role = val('role'), company = val('company'), linkedin = val('linkedin');
+    const emailOk = EMAIL.test(email);
+    const filled = [name.trim(), emailOk ? 'y' : '', role.trim(), company.trim(), linkedin.trim()].filter(Boolean).length;
+    let seed = 0;
+    for (let i = 0; i < name.length; i++) seed = (seed * 31 + name.charCodeAt(i)) % 9000;
+    cName.textContent = name || 'Your name';
+    cLine.textContent = role && company ? `${role}, ${company}` : (role || company || 'Designation, Company');
+    cNo.textContent = String(3001 + seed);
+    cStatus.textContent = sent ? 'Under review' : (name.trim() && emailOk ? 'Ready to send' : 'Draft');
+    meter.style.width = `${sent ? 100 : filled * 20}%`;
+    meterText.textContent = sent ? 'Sent' : `${filled} of 5 details`;
+    // Two lines per detail (nearest peers first); everyone once the request is sent.
+    const lit = sent ? links.length : Math.min(links.length, filled * 2);
+    links.forEach((l, i) => { l.classList.toggle('is-on', i < lit); l.style.transitionDelay = `${(i % 2) * 120}ms`; });
+    seat.classList.toggle('is-sent', sent);
+  }
+
+  document.addEventListener('ihrc:picks', (e) => {
+    const was = pickedTags.length;
+    pickedTags = e.detail.tags;
+    picksBox.querySelectorAll('.ticket__chip').forEach((c) => c.remove());
+    pickedTags.forEach((t) => { const s = document.createElement('span'); s.className = 'ticket__chip'; s.textContent = t; picksBox.appendChild(s); });
+    picksBox.hidden = pickedTags.length === 0;
+    if (!was && pickedTags.length && !prefersReducedMotion()) gsap.from(picksBox, { y: 12, opacity: 0, duration: 0.5, ease: 'power1.out' });
+  });
+
+  form.addEventListener('input', (e) => {
+    if (e.target.name === 'name' || e.target.name === 'email') { err.hidden = true; e.target.removeAttribute('aria-invalid'); }
+    render();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameOk = !!val('name').trim(), emailOk = EMAIL.test(val('email'));
+    form.elements.name.toggleAttribute('aria-invalid', !nameOk);
+    form.elements.email.toggleAttribute('aria-invalid', !emailOk);
+    if (!nameOk || !emailOk) { err.hidden = false; (nameOk ? form.elements.email : form.elements.name).focus(); return; }
+    // TODO(dev): POST the request to the membership API, including pickedTags.
+    sent = true;
+    form.hidden = true;
+    sentEl.hidden = false;
+    stamp.hidden = false;
+    render();
+    sentEl.setAttribute('tabindex', '-1');
+    sentEl.focus();
+    if (!prefersReducedMotion()) {
+      gsap.from(sentEl, { y: 24, opacity: 0, duration: 0.9, ease: EASE });
+      gsap.timeline()
+        .fromTo(stamp, { rotation: -14, scale: 2.2, autoAlpha: 0 }, { scale: 0.92, autoAlpha: 1, duration: 0.42, ease: EASE })
+        .to(stamp, { scale: 1, duration: 0.28, ease: 'power1.out' });
+    } else {
+      gsap.set(stamp, { rotation: -14 });
+    }
+  });
+
+  render();
+}
+*/

@@ -1,0 +1,78 @@
+/* BACKUP, not loaded: the lanyard ID badge. Reserved for the India HR Conclave 2027 registration page (it reads as
+   an event pass), not for community sign-up, where "A seat at the table" replaced it on the homepage.
+   To use it: copy the markup below into the Conclave registration layout and this CSS into that page's stylesheet.
+   It filled in from the form via the data-card-* hooks in js/sections/invite.js.
+
+    <div class="ticket-col">
+      <!-- The invitation as a lanyard ID badge: it fills in as you type (js/sections/invite.js) and sways gently. -->
+      <div class="badge" data-badge>
+        <div class="badge__strap" aria-hidden="true"></div>
+        <svg class="badge__clip" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4 L35 44 a6 6 0 0 1 -5.6 8 H9.6 a6 6 0 0 1 -5.6 -8 Z"/></svg>
+        <div class="badge__back" aria-hidden="true"></div>
+        <div class="ticket">
+          <div class="badge__art">
+            <svg class="badge__rays" viewBox="0 0 340 220" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g class="badge__mk badge__mk--1"><g transform="rotate(0.00 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(22.50 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(45.00 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(67.50 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(90.00 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(112.50 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(135.00 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(157.50 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(180.00 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(202.50 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(225.00 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(247.50 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(270.00 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(292.50 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(315.00 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g><g transform="rotate(337.50 170 34)"><rect x="196.0" y="27.0" width="66.0" height="14.0" rx="7.0"/><circle cx="278.0" cy="34" r="9.0"/></g></g><g class="badge__mk badge__mk--2"><g transform="rotate(11.25 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(33.75 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(56.25 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(78.75 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(101.25 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(123.75 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(146.25 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(168.75 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(191.25 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(213.75 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(236.25 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(258.75 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(281.25 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(303.75 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(326.25 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g><g transform="rotate(348.75 170 34)"><rect x="298.0" y="27.0" width="68.0" height="14.0" rx="7.0"/><circle cx="382.0" cy="34" r="9.0"/></g></g><g class="badge__mk badge__mk--3"><g transform="rotate(5.60 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(16.85 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(28.10 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(39.35 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(50.60 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(61.85 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(73.10 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(84.35 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(95.60 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(106.85 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(118.10 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(129.35 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(140.60 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(151.85 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(163.10 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(174.35 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(185.60 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(196.85 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(208.10 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(219.35 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(230.60 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(241.85 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(253.10 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(264.35 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(275.60 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(286.85 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(298.10 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(309.35 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(320.60 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(331.85 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(343.10 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g><g transform="rotate(354.35 170 34)"><rect x="402.0" y="28.0" width="58.0" height="12.0" rx="6.0"/><circle cx="474.0" cy="34" r="8.0"/></g></g></svg>
+            <span class="badge__hole" aria-hidden="true"></span>
+            <span class="badge__no">Nº <span data-card-no>3001</span></span>
+          </div>
+          <div class="badge__body">
+            <div class="ticket__line" data-card-line>Designation, Company</div>
+            <div class="ticket__name" data-card-name>Your name</div>
+            <div class="ticket__picks" data-card-picks hidden><span class="ticket__picks-l">ON YOUR TABLE</span></div>
+            <div class="meter"><div class="meter__bar"><i data-meter></i></div><span data-meter-text>0 of 5 details</span></div>
+            <div class="badge__foot">
+              <span class="badge__brand"><img src="assets/images/global/ihrc-mark.svg" alt="" width="22" height="22">India HR Community</span>
+              <span class="badge__meta">Status: <strong data-card-status>Draft</strong><br>Membership fee ₹0</span>
+            </div>
+          </div>
+          <div class="stamp" aria-hidden="true" data-stamp hidden>UNDER REVIEW</div>
+        </div>
+      </div>
+    </div>
+*/
+
+/* The invitation as a lanyard ID badge (reference: conference badges). It hangs from a strap and clip, sways
+   gently, and fills in as the visitor types. Green sunburst top (echoes the IHRC mark), warm paper body. */
+.badge { --bw: 360px; position: relative; width: var(--bw); max-width: 100%; padding-top: 150px; transform-origin: 50% 0;
+  animation: badge-sway 6s ease-in-out infinite; }
+@keyframes badge-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@media (prefers-reduced-motion: reduce) { .badge { animation: none; } }
+.badge__strap { position: absolute; left: 50%; top: -128px; width: 34px; height: 262px; margin-left: -17px; z-index: 1;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .09) 0 1px, transparent 1px 4px),
+              linear-gradient(90deg, #075f37 0%, #0b7443 30%, #129256 55%, #0b7443 80%, #075f37 100%);
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .7); }
+.badge__clip { position: absolute; left: 50%; top: 118px; width: 40px; height: 56px; margin-left: -20px; z-index: 3;
+  fill: none; stroke: #c9cfcc; stroke-width: 3.5; stroke-linejoin: round; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .6)); }
+.badge__back { position: absolute; left: 14px; right: -14px; top: 166px; bottom: -12px; z-index: 0; border-radius: 14px;   /* a second badge peeking behind */
+  background: linear-gradient(180deg, #3fb985 0 40%, #e3dccb 40%); transform: rotate(4deg); opacity: .55; }
+
+.ticket { position: relative; z-index: 2; overflow: hidden; border-radius: 14px; background: #efe9da; color: var(--forest);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.badge__art { position: relative; height: 200px; background: radial-gradient(120% 90% at 50% 0%, #0f8a50 0%, #0b7443 55%, #075f37 100%); }
+.badge__rays { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #8fe3b8; stroke-width: 2.6; }   /* the IHRC mark, scaled up around the punch hole */
+.badge__mk--1 { opacity: .95; }
+.badge__mk--2 { opacity: .55; }
+.badge__mk--3 { opacity: .28; }
+.badge__hole { position: absolute; left: 50%; top: 24px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 4px #0b7443, 0 0 0 6px rgba(143, 227, 184, .7), inset 0 2px 3px rgba(0, 0, 0, .8); }
+.badge__no { position: absolute; right: 18px; bottom: 14px; font-size: 11px; letter-spacing: .18em; color: #d4f5e3; }
+
+.badge__body { padding: 22px 26px 22px; }
+.ticket__line { font-size: 13px; color: #3c5a4e; min-height: 18px; word-break: break-word; }
+.ticket__name { margin-top: 6px; font: 600 38px/1.02 var(--f-head); letter-spacing: -.03em; color: var(--forest); min-height: 40px; word-break: break-word; }
+.ticket__picks { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ticket__picks[hidden] { display: none; }
+.ticket__picks-l { font-size: 10px; letter-spacing: .2em; color: #5e7a6e; margin-right: 2px; }
+.ticket__chip { background: var(--forest); color: var(--mint); padding: 4px 9px; font-size: 11px; letter-spacing: .05em; border-radius: 4px; }
+.meter { margin-top: 18px; display: flex; align-items: center; gap: 10px; }
+.meter__bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(0, 44, 33, .12); overflow: hidden; }
+.meter__bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width .4s ease; }
+.meter span { font-size: 11px; letter-spacing: .06em; color: #5e7a6e; white-space: nowrap; }
+.badge__foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(0, 44, 33, .14); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.badge__brand { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--f-head); color: var(--forest); }
+.badge__brand img { width: 22px; height: 22px; }
+.badge__meta { font-size: 11px; line-height: 1.35; color: #5e7a6e; text-align: right; }
+.badge__meta strong { color: var(--forest); font-weight: 600; }
+.stamp { position: absolute; right: 40px; top: 206px; border: 3px solid var(--green); color: var(--green); padding: 6px 10px; border-radius: 4px;
+  font: 700 13px var(--f-sub); letter-spacing: .14em; transform: rotate(-14deg); background: rgba(239, 233, 218, .85); }
+.stamp[hidden] { display: none; }

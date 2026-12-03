@@ -1,0 +1,319 @@
+/* WHAT MEMBERS GET
+   Default: a plain list of cards (tablet, mobile, reduced motion).
+   .members.is-pinned (added by js/sections/members.js on desktop): the pinned stacking scene with the room panel. */
+.members { background: var(--paper); }
+.pin-view { position: relative; }   /* holds the white square pattern (canvas.pattern) behind the content */
+.pin-view > .pin-grid { position: relative; z-index: 1; }
+.pin-grid { max-width: var(--max); margin: 0 auto; padding: 88px 5% 88px; display: flex; flex-direction: column; gap: 48px; }
+.is-pinned .pin-view { height: min(100vh, 860px); min-height: 700px; overflow: hidden; }
+.is-pinned .pin-grid { height: 100%; padding: 48px 5% 32px; flex-direction: row; align-items: center; }   /* content centred in the pinned view */
+/* Same breathing room as the other sections (--section-y, 128px) above and below the pinned scene, so it doesn't sit
+   tight against the logos above and Conversations below. */
+.members.is-pinned { padding: calc(var(--section-y) - 48px) 0 calc(var(--section-y) - 32px); }
+.pin-left { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.members-h { margin-top: 14px; font: 600 var(--fs-h2-compact)/1.05 var(--f-head); letter-spacing: -.035em; }
+.members-h .hl { white-space: nowrap; }   /* "a network" stays together on one line */
+.pin-stage { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+.is-pinned .pin-stage { position: relative; height: 532px; display: block; }   /* height set by js to 168px + the tallest card */
+.pcard { padding: 12px 44px 56px;   /* 12px above the number row; peeking cards show this + the 44px row = 56px */ border: 1px solid var(--bd); background: var(--bg); color: var(--fg); }
+.is-pinned .pcard { position: absolute; left: 0; right: 0; top: 168px;   /* as tall as its own text */ transform-origin: 50% 0; will-change: transform; }
+.pcard--0 { --bg: #0a0c0b; --fg: #fff; --sub: #b4bab6; --line: #2e3430; --dot: #76ddac; --ib: #1c211e; --bd: #0a0c0b; }
+.pcard--1 { --bg: #0b7443; --fg: #fff; --sub: #e3f1e9; --line: #2e8a5d; --dot: #76ddac; --ib: #0a0c0b; --bd: #0b7443; }
+.pcard--2 { --bg: #76ddac; --fg: #0a0c0b; --sub: #16301f; --line: #55be8c; --dot: #0a0c0b; --ib: #0a0c0b; --bd: #76ddac; }
+.pcard--3 { --bg: #fff; --fg: #0a0c0b; --sub: #3a403c; --line: #d6d9d7; --dot: #0b7443; --ib: #0a0c0b; --bd: #fff; }   /* no visible border: the border matches the white card */
+/* Halftone grain over each card (reference: dotted print texture), at 35%. The texture is dark dots on white, so on the
+   coloured cards it is inverted and screened (lighter dots, as in the reference); on the white card it multiplies
+   (soft grey dots). It sits behind the card's content. */
+.pcard { position: relative; isolation: isolate; }
+.pcard::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .25;   /* cards 01-03 (was .35) */
+  background: url("../../assets/images/global/texture-halftone.webp") center / cover;
+  filter: invert(1); mix-blend-mode: screen; }
+.pcard--3::after { filter: none; mix-blend-mode: multiply; opacity: .15; }   /* lighter on the white card: dots read stronger on white */
+.pcard__tab { height: 44px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
+.pcard__no { font: 600 22px var(--f-sub); letter-spacing: -.02em; }
+.pcard__ico { width: 32px; height: 32px; flex: none; margin-left: auto; display: flex; align-items: center; justify-content: center; background: var(--ib); }
+.pcard__ico svg { width: 20px; height: 20px; fill: none; stroke: #76ddac; stroke-width: 2.4; stroke-linecap: square; }
+.pcard__t { margin-top: 18px; font: 600 var(--fs-h3)/1.12 var(--f-sub); letter-spacing: -.025em; }
+.pcard__ul { margin-top: 32px; border-top: 1px solid var(--line); }
+.pcard__ul li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--sub); }
+.pcard__ul li::before { content: ""; width: 8px; height: 8px; flex: none; background: var(--dot); }
+/* Narrower laptops: the card's text column is tight, so the side padding drops back, letting bullets wrap less. */
+@media (max-width: 1200px) { .pcard { padding: 12px 28px 40px; } }
+
+.pin-side { display: none; }
+.is-pinned .pin-side { flex: 1 1 0; min-width: 0; background: var(--ink); color: #fff; border-top: 4px solid var(--mint); padding: 24px 32px 14px; display: flex; flex-direction: column; }
+.pin-side__head { display: flex; justify-content: flex-end; align-items: baseline; gap: 16px; }   /* only the 01 / 04 counter, top right */
+.pin-side__no { font-size: 12px; letter-spacing: .18em; color: var(--mint); }
+.room { flex: 1 1 0; min-height: 0; width: 100%; display: block; margin: 8px 0; }
+/* The panel no longer fills the full pinned height: it runs from the top of the section label to the bottom of the
+   card stack (the room is a fixed 484px tall), so both columns start and end level; both are centred in the view. */
+.is-pinned .pin-side { align-self: center; }
+.is-pinned .room { flex: 1 1 0; min-height: 0; height: auto; }   /* fills the panel, whose height js matches to the left column */
+.room .node:hover { stroke: var(--mint) !important; stroke-width: 3px !important; }
+.segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.seg { height: 44px; padding: 0; background: none; border: 0; cursor: pointer; display: flex; align-items: center; }
+.seg span { display: block; width: 100%; height: 4px; background: var(--edge); transition: background-color .3s ease; }
+.seg.is-on span { background: var(--mint); }
+
+
+/* Dark panel background (reference: the dark blue cards): deep Forest-to-ink gradient, a soft Mint glow behind the
+   middle, faint concentric arcs and a hairline edge, rounded corners. Replaces the flat black with the Mint top bar. */
+.is-pinned .pin-side { border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; overflow: hidden;
+  background:
+    radial-gradient(55% 40% at 50% 48%, rgba(118, 221, 172, .14), rgba(118, 221, 172, 0) 70%),
+    linear-gradient(180deg, #072a20 0%, #06140f 55%, #0a0c0b 100%); }
+.is-pinned .pin-side::before { content: ""; position: absolute; left: 50%; top: 48%; width: 150%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0) 0 59px, rgba(255, 255, 255, .05) 60px 61px);
+  -webkit-mask-image: radial-gradient(circle, #000 0 30%, transparent 62%); mask-image: radial-gradient(circle, #000 0 30%, transparent 62%); }
+.is-pinned .pin-side > :not(.cx):not(.ba) { position: relative; }   /* content above the arcs */
+
+/* Step 01 animation (js/sections/connect-anim.js): sits over the room area of the dark panel. Four avatars with
+   spinning rings orbit as a cluster, spread out, and each opens into a light profile card (2x2 grid). */
+.is-pinned .pin-side { position: relative; }
+.room { transition: opacity .35s ease; }
+.room.is-hidden { opacity: 0; }
+.cx { position: absolute; left: 32px; right: 32px; top: 64px; bottom: 76px; display: none; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto;
+  align-content: center; gap: 14px; pointer-events: none; }
+.cx.is-on { display: grid; }
+.cx__card { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 16px 14px; min-height: 128px; }
+/* dark glass card with a hairline edge (reference) */
+.cx__bg { position: absolute; inset: 0; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .09);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); box-shadow: 0 18px 34px -22px rgba(0, 0, 0, .8); }
+/* icon chip: a round tile with a light gradient of its tone, a hairline edge and a white line icon */
+.cx__av { position: relative; z-index: 1; flex: none; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .16); background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .22), rgba(255, 255, 255, .02) 70%), var(--chip);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 18px -8px rgba(0, 0, 0, .7); will-change: transform; }
+.cx__av--mint { --chip: linear-gradient(145deg, rgba(118, 221, 172, .55), rgba(11, 116, 67, .35)); }
+.cx__av--beige { --chip: linear-gradient(145deg, rgba(232, 210, 153, .55), rgba(150, 120, 60, .3)); }
+.cx__av--green { --chip: linear-gradient(145deg, rgba(4, 157, 94, .6), rgba(0, 60, 42, .5)); }
+.cx__av--white { --chip: linear-gradient(145deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .06)); }
+.cx__ico { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cx__ring { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); fill: none; stroke: var(--mint); stroke-width: 2;
+  stroke-dasharray: 28 72; stroke-linecap: round; opacity: .9; animation: cx-spin 2.4s linear infinite; }
+.cx__card--1 .cx__ring { stroke: var(--beige); animation-duration: 3s; animation-direction: reverse; }
+.cx__card--2 .cx__ring { stroke-dasharray: 18 82; animation-duration: 2s; }
+.cx__card--3 .cx__ring { stroke: #fff; animation-duration: 2.8s; animation-direction: reverse; }
+@keyframes cx-spin { to { transform: rotate(360deg); } }
+.cx__body { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; flex: 1; color: #fff; }
+.cx__name { font: 600 14px/1.25 var(--f-sub); }
+.cx__line { display: block; width: 100%; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .12); }
+.cx__line--short { width: 62%; }
+/* outlined tag button (reference: CONSTRUIR / INTEGRAR tags) */
+.cx__btn { margin-top: 6px; padding: 3px 8px; border: 1px solid var(--mint); border-radius: 4px; font: 500 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .08em; color: var(--mint); }
+.cx.is-still .cx__ring { display: none; }
+@media (prefers-reduced-motion: reduce) { .cx__ring { animation: none; } }
+
+/* Steps 02-04 animations (js/sections/benefit-anims.js): same language as step 01 - glass cards, gradient icon chips,
+   outlined monospace tags - but a different scene per card: 02 webinar + takeaways + research, 03 article published +
+   reactions + featured badge, 04 expert session + team wellbeing gauge + team lighting up. */
+.ba { position: absolute; left: 32px; right: 32px; top: 64px; bottom: 76px; display: none; flex-direction: column; justify-content: center; gap: 14px; color: #fff; pointer-events: none; }
+.ba.is-on { display: flex; }
+.ba-glass { border-radius: 12px; border: 1px solid rgba(255, 255, 255, .09); background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); box-shadow: 0 18px 34px -22px rgba(0, 0, 0, .8); }
+.ba-chip { --s: 40px; flex: none; width: var(--s); height: var(--s); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, .16);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .22), rgba(255, 255, 255, .02) 70%), var(--chip, linear-gradient(145deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .06)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 18px -8px rgba(0, 0, 0, .7); }
+.ba-chip--sm { --s: 28px; }
+.ba-chip--lg { --s: 56px; }
+.ba-chip--mint { --chip: linear-gradient(145deg, rgba(118, 221, 172, .55), rgba(11, 116, 67, .35)); }
+.ba-chip--beige { --chip: linear-gradient(145deg, rgba(232, 210, 153, .55), rgba(150, 120, 60, .3)); }
+.ba-chip--green { --chip: linear-gradient(145deg, rgba(4, 157, 94, .6), rgba(0, 60, 42, .5)); }
+.ba-chip svg { width: 46%; height: 46%; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ba-tag { flex: none; padding: 3px 8px; border: 1px solid var(--mint); border-radius: 4px; font: 500 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; color: var(--mint); white-space: nowrap; }
+.ba-lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.ba-lines i { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .14); }
+.ba-lines i.s { width: 60%; background: rgba(255, 255, 255, .08); }
+
+/* 02 Learn */
+.lr-win { overflow: hidden; }
+.lr-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.lr-bar > i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+.lr-bar .ba-tag { margin-left: auto; }
+.lr-screen { position: relative; height: 150px; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(60% 70% at 50% 45%, rgba(118, 221, 172, .18), rgba(0, 0, 0, 0) 70%), linear-gradient(160deg, rgba(4, 157, 94, .22), rgba(0, 0, 0, .25)); }
+.lr-live { position: absolute; top: 10px; left: 12px; padding: 2px 7px; border-radius: 4px; background: var(--beige); color: #0a0c0b; font: 600 10px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .08em; }
+.lr-host { position: absolute; left: 12px; bottom: 12px; width: 44%; display: flex; align-items: center; gap: 8px; }
+.lr-prog { height: 4px; background: rgba(255, 255, 255, .08); }
+.lr-prog span { display: block; height: 100%; background: var(--mint); transform-origin: 0 50%; }
+.lr-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; }
+.lr-takes { display: flex; flex-direction: column; gap: 8px; }
+.lr-take { display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
+.lr-take > span:first-child { display: inline-flex; }
+.lr-res { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+.lr-bars { flex: 1; width: 100%; min-height: 80px; display: flex; align-items: flex-end; gap: 6px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.lr-bars i { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--mint), rgba(11, 116, 67, .5)); }
+
+/* 03 Grow */
+.gr-wrap { padding-right: 40px; }
+.gr-doc { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+.gr-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.gr-title { display: block; height: 12px; width: 74%; border-radius: 4px; background: rgba(255, 255, 255, .5); }
+.gr-ln { display: block; height: 6px; width: 100%; border-radius: 3px; background: rgba(255, 255, 255, .13); }
+.gr-foot { display: flex; justify-content: flex-end; margin-top: 6px; }
+.gr-pub { padding: 6px 14px; border: 1px solid var(--mint); border-radius: 6px; font: 600 11px/1.3 ui-monospace, Menlo, monospace; letter-spacing: .1em; color: var(--mint); }
+.gr-badge { position: absolute; top: -22px; right: -26px; display: inline-flex; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5)); }
+.gr-feat { position: absolute; left: 18px; bottom: -11px; background: #08241b; }
+.gr-reacts { display: flex; gap: 10px; margin-top: 10px; }
+.gr-react { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 8px; font: 600 16px/1 var(--f-sub); }
+.gr-react svg { width: 18px; height: 18px; fill: none; stroke: var(--mint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 04 Thrive */
+.th-session { display: flex; align-items: center; gap: 12px; padding: 14px; }
+.th-s-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.th-s-title { font: 600 14px/1.3 var(--f-sub); }
+.th-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.th-gauge { position: relative; width: 78%; max-width: 300px; margin: 6px auto 0; }
+.th-gauge svg { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; }
+.th-track { stroke: rgba(255, 255, 255, .1); stroke-width: 12; }
+.th-arc { stroke: var(--mint); stroke-width: 12; stroke-dasharray: 100; stroke-dashoffset: 100; filter: drop-shadow(0 0 8px rgba(118, 221, 172, .45)); }
+.th-val { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: 600 44px/1 var(--f-head); letter-spacing: -.03em; }
+.th-val span { font-size: 22px; color: var(--mint); margin-left: 2px; }
+.th-up { position: absolute; right: -6px; bottom: 0; display: inline-flex; }
+.th-label { align-self: center; font: 500 10px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .12em; color: rgba(255, 255, 255, .55); }
+.th-team { display: grid; grid-template-columns: repeat(5, auto); justify-content: center; gap: 10px 14px; }
+.th-p { position: relative; display: inline-flex; }
+.th-p > .ba-chip { opacity: .45; }
+.th-lit { position: absolute; inset: 0; display: inline-flex; opacity: 0; }
+
+/* ===== LIGHT PANEL (reference: white page, no dark box; concentric rings with dots behind white cards; counter top
+   right, progress bars below). Overrides the dark panel above and re-skins the step animations for white; IHRC colours. ===== */
+.is-pinned .pin-side { background: none; border: 0; border-radius: 0; overflow: visible; color: var(--ink); }
+.is-pinned .pin-side::before { width: 118%; top: 50%; -webkit-mask-image: none; mask-image: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%230b7443' stroke-opacity='.13'%3E%3Ccircle cx='300' cy='300' r='290'/%3E%3Ccircle cx='300' cy='300' r='230'/%3E%3Ccircle cx='300' cy='300' r='170'/%3E%3C/g%3E%3Cg fill='%230b7443' fill-opacity='.55'%3E%3Ccircle cx='300' cy='10' r='4.5'/%3E%3Ccircle cx='10' cy='300' r='4.5'/%3E%3Ccircle cx='590' cy='300' r='4.5'/%3E%3Ccircle cx='300' cy='530' r='4.5'/%3E%3Ccircle cx='137' cy='137' r='3.5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat,
+    radial-gradient(circle, rgba(118, 221, 172, .16), rgba(118, 221, 172, 0) 55%); }
+.pin-side__no { color: var(--green); }
+.is-pinned .seg span { background: var(--g-100); }
+.is-pinned .seg.is-on span { background: var(--green); }
+
+/* cards: white, hairline mint edge, soft shadow; dark text */
+.cx__bg, .ba-glass { background: #fff; border: 1px solid rgba(11, 116, 67, .16); box-shadow: var(--shadow-2); }
+.cx__card--0 .cx__bg { border-color: rgba(11, 116, 67, .35); }
+.cx__body, .ba { color: var(--ink); }
+.cx__line, .ba-lines i { background: rgba(10, 12, 11, .09); }
+.ba-lines i.s { background: rgba(10, 12, 11, .05); }
+.cx__btn, .ba-tag { border-color: var(--green); color: var(--green); }
+.cx__ring { stroke: var(--green); }
+.cx__card--3 .cx__ring { stroke: var(--g-400); }
+
+/* icon chips: light tints with dark icons */
+.cx__av, .ba-chip { border-color: rgba(10, 12, 11, .06); background: var(--chip); box-shadow: 0 6px 14px -8px rgba(0, 44, 33, .35); }
+.cx__av--mint, .ba-chip--mint { --chip: linear-gradient(145deg, #c9f1dd, #9fe3c1); }
+.cx__av--beige, .ba-chip--beige { --chip: linear-gradient(145deg, #f4e9cb, #e8d299); }
+.cx__av--green, .ba-chip--green { --chip: linear-gradient(145deg, #bfe6d2, #8fd2b0); }
+.cx__av--white, .ba-chip { --chip: linear-gradient(145deg, #eef0ee, #d5d9d6); }
+.cx__ico, .ba-chip svg { stroke: var(--forest); }
+.ba-chip svg path[fill] { fill: var(--forest); }
+
+/* 02 Learn */
+.lr-bar { border-bottom-color: rgba(10, 12, 11, .07); }
+.lr-bar > i { background: var(--g-100); }
+.lr-screen { background: radial-gradient(60% 70% at 50% 45%, rgba(118, 221, 172, .35), rgba(118, 221, 172, 0) 70%), linear-gradient(160deg, #eef8f2, #f7f8f7); }
+.lr-prog { background: rgba(10, 12, 11, .06); }
+.lr-prog span { background: var(--green); }
+.lr-bars { border-bottom-color: rgba(10, 12, 11, .12); }
+.lr-bars i { background: linear-gradient(180deg, var(--mint), var(--green)); }
+/* 03 Grow */
+.gr-title { background: rgba(10, 12, 11, .55); }
+.gr-ln { background: rgba(10, 12, 11, .08); }
+.gr-pub { border-color: var(--green); color: var(--green); }
+.gr-feat { background: #fff; }
+.gr-react svg { stroke: var(--green); }
+.gr-badge { filter: drop-shadow(0 10px 16px rgba(0, 44, 33, .25)); }
+/* 04 Thrive */
+.th-track { stroke: rgba(10, 12, 11, .07); }
+.th-arc { stroke: var(--green); filter: drop-shadow(0 0 8px rgba(118, 221, 172, .6)); }
+.th-val span { color: var(--green); }
+.th-label { color: var(--g-500); }
+.th-p > .ba-chip { opacity: .7; }
+
+/* Smaller right-side scene, so the rings and cards stay clear of the cards on the left */
+.is-pinned .pin-side::before { width: 92%; }
+.cx, .ba { left: 64px; right: 48px; top: 88px; bottom: 96px; }
+.ba { gap: 10px; }
+.lr-screen { height: 120px; }
+.th-gauge { width: 62%; max-width: 240px; }
+.th-val { font-size: 36px; }
+
+/* Two quiet orbit rings (outer and inner), each carrying one small dot that travels round slowly; soft glow inside */
+.is-pinned .pin-side::before, .is-pinned .pin-side::after { content: ""; position: absolute; left: 50%; top: 50%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  -webkit-mask-image: none; mask-image: none; border: 1px solid rgba(11, 116, 67, .07);
+  background: radial-gradient(circle at 50% 0, rgba(11, 116, 67, .45) 0 3px, rgba(11, 116, 67, 0) 4px); animation: ms-orbit 48s linear infinite; }
+.is-pinned .pin-side::before { width: 88%; }
+.is-pinned .pin-side::after { width: 58%; animation-duration: 32s; animation-direction: reverse;
+  background: radial-gradient(circle at 50% 0, rgba(118, 221, 172, .9) 0 2.5px, rgba(118, 221, 172, 0) 3.5px), radial-gradient(circle, rgba(118, 221, 172, .14), rgba(118, 221, 172, 0) 62%); }
+@keyframes ms-orbit { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .is-pinned .pin-side::before, .is-pinned .pin-side::after { animation: none; } }
+
+/* Progress: a hairline track per step that fills smoothly with the scroll (--f set by js/sections/members.js) */
+.is-pinned .segs { gap: 10px; }
+.is-pinned .seg { height: 28px; }
+.is-pinned .seg span, .is-pinned .seg.is-on span { position: relative; height: 2px; border-radius: 2px; overflow: hidden; background: rgba(10, 12, 11, .08); }
+.seg span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--green); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
+
+/* Real text in place of skeleton lines */
+.cx__meta { font-size: 12px; line-height: 1.4; color: var(--g-500); }
+.ba-txt { flex: 1; min-width: 0; font: 500 13px/1.3 var(--f-sub); color: var(--ink); }
+.ba-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ba-who b { font: 600 12px/1.3 var(--f-sub); color: var(--ink); }
+.ba-who small { font-size: 11px; line-height: 1.3; color: var(--g-500); }
+.lr-title { margin-left: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 12px/1.3 var(--f-sub); color: var(--g-600); }
+.lr-host { width: auto; right: 12px; }
+.gr-title, .gr-ln { height: auto; width: auto; background: none; border-radius: 0; }
+.gr-title { margin-top: 2px; font: 600 18px/1.25 var(--f-sub); letter-spacing: -.01em; color: var(--ink); }
+.gr-ln { font-size: 13px; line-height: 1.5; color: var(--g-600); }
+.gr-head .ba-who { margin-right: 4px; }
+.gr-ln + .gr-ln { margin-top: -8px; }
+
+/* Progress as a border on top of each card: a 3px line that fills left to right with the scroll (--f from
+   js/sections/members.js). Replaces the separate bars under the right-hand panel. */
+.is-pinned .pcard::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px; z-index: 2; pointer-events: none;
+  background: linear-gradient(var(--mint), var(--mint)) 0 0 / calc(var(--f, 0) * 100%) 100% no-repeat, rgba(255, 255, 255, .14); }
+.is-pinned .pcard--2::before { background: linear-gradient(var(--forest), var(--forest)) 0 0 / calc(var(--f, 0) * 100%) 100% no-repeat, rgba(0, 44, 33, .14); }
+.is-pinned .pcard--3::before { background: linear-gradient(var(--green), var(--green)) 0 0 / calc(var(--f, 0) * 100%) 100% no-repeat, rgba(10, 12, 11, .08); }
+.is-pinned .segs { visibility: hidden; }
+
+/* Equal-height cards (min-height set by js/sections/members.js): heading stays at the top, the list sits at the bottom */
+.is-pinned .pcard { display: flex; flex-direction: column; }
+.is-pinned .pcard__ul { margin-top: auto; }
+.is-pinned .pcard__t { margin-bottom: 32px; }
+
+/* 03 Grow: the portal flow in the shared card style (glass cards, gradient chips, outlined mono tags) */
+.ba--grow { gap: 10px; }
+.gq-compose, .gq-card { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.gq-row { display: flex; align-items: center; gap: 12px; }
+.gq-row .ba-who b { font-size: 13px; }
+.gq-input { min-height: 36px; padding: 9px 12px; border-radius: var(--r-sm); background: rgba(10, 12, 11, .035); border: 1px solid rgba(10, 12, 11, .06); font: 500 13px/1.35 var(--f-sub); color: var(--ink); }
+.gq-caret { display: inline-block; width: 1px; height: 14px; margin-left: 1px; vertical-align: -2px; background: var(--green); animation: gq-blink 1s steps(1) infinite; }
+@keyframes gq-blink { 50% { opacity: 0; } }
+.gq-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--g-500); }
+.gq-foot b { font-weight: 500; }
+.gq-post { padding: 5px 14px; }
+.gq-q { font: 600 14px/1.35 var(--f-sub); color: var(--ink); }
+.gq-tags { display: flex; gap: 6px; }
+.gq-acts { display: flex; align-items: center; gap: 18px; padding: 8px 0; border-top: 1px solid rgba(10, 12, 11, .07); border-bottom: 1px solid rgba(10, 12, 11, .07); font-size: 12px; color: var(--g-600); }
+.gq-acts > span:not(.ba-tag) { display: inline-flex; align-items: center; gap: 6px; }
+.gq-acts b { font-weight: 600; color: var(--ink); }
+.gq-acts svg { width: 15px; height: 15px; fill: none; stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gq-pts { margin-left: auto; }
+.gq-reply { display: flex; align-items: center; gap: 10px; }
+.gq-reply .ba-who small { white-space: normal; line-height: 1.4; }
+
+/* 04 Thrive: an expert-led financial wellbeing session for the team, then its practical insights */
+.ba--thrive { gap: 10px; }
+.ss-session { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.ss-row { display: flex; align-items: center; gap: 12px; }
+.ss-row .ba-who b { font-size: 14px; }
+.ss-team { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(10, 12, 11, .07); }
+.ss-avs { display: flex; }
+.ss-avs > span { display: inline-flex; margin-left: -8px; }
+.ss-avs > span:first-child { margin-left: 0; }
+.ss-avs .ba-chip { border: 2px solid #fff; }
+.ss-count { font-size: 12px; color: var(--g-600); }
+.ss-count b { font: 600 14px/1 var(--f-sub); color: var(--ink); }
+.ss-label { margin-top: 4px; font: 500 10px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .12em; color: var(--g-500); }
+.ss-tip { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.ss-tip .ba-txt { font-size: 13px; }
+
+/* Wider content on desktop: less side padding so the cards and the panel get more width */
+.is-pinned .pin-grid { max-width: 1480px; padding-left: 3%; padding-right: 3%; }

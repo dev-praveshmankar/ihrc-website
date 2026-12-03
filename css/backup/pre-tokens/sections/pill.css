@@ -1,0 +1,8 @@
+/* PILL */
+.pill { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 14px; padding: 5px 5px 5px 16px; background: var(--ink); color: #fff; border: 1px solid var(--g-700); font-size: 14px; white-space: nowrap; transform: translateY(160%); opacity: 0; pointer-events: none; }
+.pill.is-on { pointer-events: auto; }
+.pill:hover { opacity: 1; }
+.pill__dot { width: 8px; height: 8px; flex: none; background: var(--mint); }
+.pill__cta { background: var(--beige); color: var(--ink); padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; transition: background-color .2s ease; }   /* brand primary on dark (see .btn--mint in css/base.css) */
+.pill:hover .pill__cta { background: #f0dfb3; }
+

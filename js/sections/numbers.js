@@ -1,4 +1,5 @@
-/* Numbers count up over 2.4s with a bar under each; they reset when the section leaves and count again on return. */
+/* Numbers count up over 2.4s with a bar under each, once, the first time the grid comes into view. After that they
+   stay at their final values (no reset), so scrolling back up never shows 0. */
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/motion.js';
 import { $, $$ } from '../lib/dom.js';
 
@@ -12,9 +13,8 @@ export function initNumbers() {
   };
   if (prefersReducedMotion()) { state.t = 1; paint(); return; }
 
-  let tween = null;
-  const run = () => { if (tween) tween.kill(); state.t = 0; tween = gsap.to(state, { t: 1, duration: 2.4, ease: 'power2.out', onUpdate: paint }); };
-  const reset = () => { if (tween) tween.kill(); state.t = 0; paint(); };
-  ScrollTrigger.create({ trigger: grid, start: 'top 75%', end: 'bottom top', onEnter: run, onEnterBack: run, onLeave: reset, onLeaveBack: reset });
+  const run = () => gsap.to(state, { t: 1, duration: 2.4, ease: 'power2.out', onUpdate: paint });
+  // once: counts the first time the grid reaches 75% down the screen (or if the page opens already past it)
+  ScrollTrigger.create({ trigger: grid, start: 'top 75%', once: true, onEnter: run });
   paint();
 }

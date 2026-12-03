@@ -1,0 +1,114 @@
+/* SCENE 1: the hero (.outside) and, below it in normal page flow, the welcome (.inside).
+   A white hero: the copy centred, then a row of community photos bleeding off both edges (reference: hadi.de careers). */
+.door-scene { position: relative; overflow: hidden; }
+
+.outside { position: relative; background: #fff; color: var(--ink); padding-bottom: 0; }   /* the welcome below sets the gap (64px), same as its bottom */
+.outside__inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 72px 5% 48px; display: flex; justify-content: center; text-align: center; }
+/* Live green glow (reference: tibdigital.com): soft light from the top centre of the hero. Three blurred blobs drift
+   and breathe slowly so the light never sits still; it fades out as you scroll (js/sections/door.js). */
+.hero-glow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero-glow span { translate: var(--mx, 0px) var(--my, 0px); }   /* follows the cursor a little (js/sections/glow.js) */
+.hero-glow span { position: absolute; border-radius: 50%; filter: blur(50px) brightness(calc(1 + .1 * var(--hl, 0)));   /* +10% while the cursor is over the hero */
+  will-change: transform, opacity; }
+.hero-glow__a { left: 50%; top: -38%; width: min(1500px, 115%); height: 78%; margin-left: max(-750px, -57.5%);
+  background: radial-gradient(closest-side, rgba(4, 157, 94, .5), rgba(11, 116, 67, .27) 50%, rgba(0, 44, 33, 0) 100%);
+  animation: glow-a 11s ease-in-out infinite alternate; }
+.hero-glow__b { left: 22%; top: -26%; width: 46%; height: 56%;
+  background: radial-gradient(closest-side, rgba(118, 221, 172, .21), rgba(118, 221, 172, 0));
+  animation: glow-b 14s ease-in-out infinite alternate; }
+.hero-glow__c { left: 52%; top: -20%; width: 44%; height: 62%;
+  background: radial-gradient(closest-side, rgba(4, 157, 94, .26), rgba(0, 60, 42, 0));
+  animation: glow-c 17s ease-in-out infinite alternate; }
+@keyframes glow-a { 0% { transform: translateX(-3%) scale(1); opacity: .85; } 50% { transform: translateX(2%) scale(1.06); opacity: 1; } 100% { transform: translateX(4%) scale(.97); opacity: .9; } }
+@keyframes glow-b { 0% { transform: translate(0, 0) scale(1); opacity: .7; } 100% { transform: translate(18%, 6%) scale(1.15); opacity: 1; } }
+@keyframes glow-c { 0% { transform: translate(0, 0) scale(1.05); opacity: 1; } 100% { transform: translate(-16%, 4%) scale(.92); opacity: .65; } }
+@media (prefers-reduced-motion: reduce) { .hero-glow span { animation: none; } }
+.outside__copy { width: 100%; max-width: 900px; min-width: 0; position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.hero-h { font: 600 var(--fs-display)/1.04 var(--f-head); letter-spacing: -.035em; max-width: 880px; text-wrap: balance; }
+.outside .hero-h .accent { color: var(--green); }   /* beige never on white: the key phrase is Green here */
+/* Tagline pill (reference: treeunfe.com.br): a badge with a sparkle, then the second line as plain text. */
+.hero-pill { margin-top: 28px; display: inline-flex; align-items: center; gap: 14px; padding: 5px 14px 5px 5px; border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+.hero-pill__badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 7px;
+  font-size: 13px; font-weight: 600; letter-spacing: .1em; color: #fff;
+  background: linear-gradient(100deg, #0b7443 0%, #049d5e 60%, #3fb985 100%);
+  box-shadow: inset 0 0 0 1px rgba(118, 221, 172, .55), inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 14px -6px rgba(4, 157, 94, .7); }
+.hero-pill__badge svg { width: 15px; height: 15px; fill: #c9f5df; }
+.hero-pill__text { font-size: 16px; color: var(--g-100); }
+@media (max-width: 760px) { .hero-pill { flex-wrap: wrap; gap: 10px; } }
+.hero-lede { margin-top: 24px; font-size: var(--fs-body-l); line-height: 1.6; color: var(--g-600); max-width: 720px; font-weight: 300; text-wrap: balance; }
+.hero-ctas { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.outside .hero-ctas .btn--mint { background: var(--ink); border-color: var(--ink); color: #fff; }   /* primary on white = Black (brand book p.14) */
+.outside .hero-ctas .btn--mint:hover { background: var(--forest); border-color: var(--forest); }
+/* "Scroll down" cue under the button: opens the door like the button and the door do. The arrow bobs gently. */
+.scroll-cue { margin-top: 20px; display: inline-flex; text-decoration: none; align-items: center; gap: 10px; padding: 0; min-height: 44px; background: none; border: 0; cursor: pointer;
+  font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--g-500); transition: color .2s ease; }
+.scroll-cue:hover { color: var(--ink); }
+.scroll-cue svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; animation: cue-bob 1.8s ease-in-out infinite; }
+@keyframes cue-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
+/* The photo collage: five columns in one centred row, wider than the screen so the outer photos are cut by the edges.
+   Sizes are in vw so the whole row scales with the screen; the side columns hold two stacked photos, the outer ones
+   sit lower, the middle photo is the largest. 12px corners, a very light shade so the photos sit back a little. */
+.cl { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; gap: 1.4vw; width: 100%; overflow: hidden; }
+.cl__col { flex: none; display: flex; flex-direction: column; gap: 1.4vw; width: 17vw; }
+.cl__col--main { width: 40vw; }
+.cl__col--edge { width: 20vw; margin-top: 7vw; }
+.cl__tile { position: relative; display: block; border-radius: var(--r-md); overflow: hidden; background: var(--g-100); aspect-ratio: 1 / 1; }
+.cl__col--main .cl__tile { aspect-ratio: 4 / 3.3; }
+.cl__col--edge .cl__tile { aspect-ratio: 3 / 4.4; }
+.cl__tile img { width: 100%; height: 100%; object-fit: cover; }
+.cl__tile::after { content: ""; position: absolute; inset: 0; background: rgba(10, 12, 11, .06); pointer-events: none; }
+
+.inside__p { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }   /* extra room before the button */
+
+
+.split__half--l::after { left: calc(50% - 40px); background: linear-gradient(90deg, rgba(10, 12, 11, 0), rgba(10, 12, 11, .12)); }
+.split__half--r::after { left: 50%; background: linear-gradient(90deg, rgba(10, 12, 11, .12), rgba(10, 12, 11, 0)); }
+
+.inside { background: #fff; scroll-margin-top: 72px; }   /* "Scroll down" lands below the sticky header */
+.inside__inner { max-width: var(--max); margin: 0 auto; padding: calc(var(--section-y) - 36px) 5% var(--section-y); }   /* 60px + the ~36px the middle photo sits above the strip edge = 96px of visible space, same as the bottom */
+.inside__heading .eyebrow { display: block; margin-bottom: 22px; }   /* "You're inside | Welcome to" leads straight into the heading */
+.inside-h { margin-top: 20px; font: 600 var(--fs-display)/1.04 var(--f-head);   /* desktop: same size as the other section headings (.h-xl) */
+  letter-spacing: -.045em; max-width: 1160px; }
+.inside__grid { margin-top: 0;   /* equal space above and below the content */ display: flex; flex-wrap: wrap; gap: 44px; align-items: stretch; justify-content: space-between; }
+.inside__left { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding-top: 18px; }   /* centred against the envelope beside it (the offset matches the card peeking above the envelope) */   /* heading, paragraph, buttons beside the event card */
+.inside__left .inside-h { margin-top: 0; }
+.inside__heading { min-width: 0; margin-bottom: 32px; }   /* extra room between the heading and the paragraph */
+.inside__p { font-size: var(--fs-lead); line-height: 1.5; color: var(--g-600); max-width: 600px; font-weight: 300; }
+/* While the Conclave envelope is hidden, the copy uses the full width of the section. */
+.inside__grid:has(> .env[hidden]) .inside__p { max-width: 46em; text-wrap: balance; }   /* about 1100px at 24px, lines balanced: each paragraph wraps naturally into two even lines, no forced breaks */
+.row-ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.event { flex: 0 1 460px; }
+
+/* Conclave 2027 as a sealed envelope (the open-envelope version is in css/backup/conclave-envelope-open.css).
+   Forest paper with faint grain, the flap closed over the top half and held by a Beige seal with the IHRC mark;
+   a short line and the link sit on the lower half. The whole envelope links to the Conclave page.
+   On hover the flap lifts a little and the link turns Beige. */
+.env { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .675 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  position: relative; display: block; height: 350px; align-self: center; color: #fff; perspective: 900px;
+  animation: env-in .9s cubic-bezier(.2, .7, .2, 1) .25s both; }
+@keyframes env-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.env:hover { opacity: 1; }   /* cancel the global link fade */
+.tag { background: var(--mint); color: var(--ink); padding: 5px 10px; font-size: 11px; letter-spacing: .16em; font-weight: 600; }
+.env__body { position: absolute; inset: 0; border-radius: var(--r-lg); background: var(--grain), linear-gradient(180deg, #0b5a3a 0%, #003c2a 55%, #002c21 100%);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .55); }
+.env__flap { position: absolute; left: 0; right: 0; top: 0; height: 150px; border-radius: var(--r-lg) var(--r-lg) 0 0; transform-origin: 50% 0;
+  background: var(--grain), linear-gradient(180deg, #0f6b45 0%, #0b5a3a 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.env__flap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, .08), transparent 50%); }
+.env__seal { position: absolute; left: 50%; top: 150px; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; z-index: 2;
+  display: flex; align-items: center; justify-content: center; background: var(--beige);
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .5), inset 0 0 0 3px rgba(0, 44, 33, .12); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.env__seal img { width: 30px; height: 30px; }
+.env__text { position: absolute; left: 24px; right: 24px; bottom: 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.env__eyebrow { font-size: 11px; letter-spacing: .2em; font-weight: 500; color: var(--mint); }
+.env__title { font: 600 26px/1.15 var(--f-head); letter-spacing: -.02em; }
+.env__meta { font-size: 13px; color: rgba(255, 255, 255, .72); }
+.env__cta { margin-top: 8px; font-size: 15px; font-weight: 500; padding-bottom: 3px; border-bottom: 1px solid var(--beige); transition: color .2s ease; }
+.env:hover .env__flap, .env:focus-visible .env__flap { transform: rotateX(18deg); }
+.env:hover .env__seal, .env:focus-visible .env__seal { transform: translateY(-4px); }
+.env:hover .env__cta, .env:focus-visible .env__cta { color: var(--beige); }
+@media (prefers-reduced-motion: reduce) { .env { animation: none; } .env__flap, .env__seal { transition: none; } }
+

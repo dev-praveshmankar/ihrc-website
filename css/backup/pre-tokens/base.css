@@ -1,0 +1,66 @@
+/* Reset, layout helpers, type and buttons shared by all sections. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* Smooth scrolling for in-page links is done in js/main.js, not with scroll-behavior here: the CSS version breaks ScrollTrigger's measurements. */
+body { margin: 0; background: var(--ink); color: var(--ink); font: 400 16px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: .85; }
+img { display: block; }
+button, input { font-family: inherit; }
+h1, h2, h3, p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+section[id] { scroll-margin-top: 0; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 5%; }
+.accent { color: var(--beige); }   /* dark grounds only: never beige text on white */
+/* Key words in a headline: a thick Mint bar under the lower part of the letters (reference: revmate.co), drawn as a
+   background band so it follows the text onto a second line. Size and offset scale with the font size. */
+.hl { --ul: var(--mint); background: linear-gradient(var(--ul), var(--ul)) left bottom .06em / 100% .105em no-repeat;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.eyebrow { font-size: 13px; letter-spacing: .22em; font-weight: 500; }
+.eyebrow--sm { font-size: 12px; letter-spacing: .2em; }
+.eyebrow--green { color: var(--green); }
+.eyebrow--mint { color: var(--mint); }
+.h-xl { margin-top: 20px; font: 600 64px/1.04 var(--f-head); letter-spacing: -.04em; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.sec-intro { font-size: 18px; line-height: 1.6; max-width: 480px; font-weight: 300; }
+.eyebrow__sep { margin: 0 .6em; opacity: .5; }
+.sec-intro--dark { color: var(--g-300); }
+
+/* Buttons, from the brand book (page 14): 56px tall, Medium weight, sharp corners, no shadows, gradients or glows.
+   On dark grounds the primary is Beige with black text and the secondary a hairline outline in white;
+   on light grounds the primary is solid Black and the secondary a black outline. One primary per view.
+   Class names are kept from before: --mint = primary on dark (now Beige), --dark = primary on light,
+   --ghost-dark / --ghost-light = secondary on dark / light. The old depth style is kept in css/buttons-depth.css. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 28px; font-size: 16px; font-weight: 500;
+  border: 1px solid transparent; border-radius: 0; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.btn:hover { opacity: 1; }   /* cancel the global link fade; each style sets its own hover */
+.btn--mint, .head__cta { background: var(--beige); color: var(--ink); border-color: var(--beige); }
+.btn--mint:hover, .head__cta:hover { background: #f0dfb3; border-color: #f0dfb3; opacity: 1; }
+.btn--dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn--dark:hover { background: var(--forest); border-color: var(--forest); }
+.btn--ghost-dark { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .28); }
+.btn--ghost-dark:hover { border-color: #fff; }
+.btn--ghost-light { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn--ghost-light:hover { background: var(--ink); color: #fff; }
+.head__cta { border: 1px solid var(--beige); border-radius: 0; transition: background-color .2s ease, border-color .2s ease; }
+
+
+
+/* ---------- accessibility helpers ---------- */
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--mint); color: var(--ink); padding: 12px 18px; font-weight: 500; }
+.skip-link:focus { top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Brand square pattern, drawn by js/sections/pattern.js. Sits behind the section's content. */
+.pattern { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.pattern--back { z-index: -1; }
+.pattern[data-anchor="sides"] {   /* strongest at the side edges, faint behind the content in the middle */
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 10%, rgba(0, 0, 0, .22) 26%, rgba(0, 0, 0, .22) 74%, #000 90%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 10%, rgba(0, 0, 0, .22) 26%, rgba(0, 0, 0, .22) 74%, #000 90%, #000 100%); }
+.has-pattern { position: relative; }
+.has-pattern > .wrap { position: relative; z-index: 1; }
+
+/* A line break on desktop only; on tablets and phones the text wraps naturally. */
+@media (max-width: 980px) { .br-wide { display: none; } }

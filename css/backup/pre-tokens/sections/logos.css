@@ -1,0 +1,14 @@
+/* LOGOS */
+.logos { background: #fff; border-bottom: 1px solid #e6e8e6; padding: 96px 0; }   /* same as the numbers section above */
+.logos__title { max-width: var(--max); margin: 0 auto; padding: 0 5%; font-size: 12px; letter-spacing: .22em; color: var(--g-500); font-weight: 500; text-align: center; }
+.marquee { margin-top: 32px; overflow: hidden; width: 100%;
+  /* Soft fade at the left and right edges instead of a hard cut */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+.track { display: flex; align-items: stretch; width: max-content; border-block: 1px solid #e6e8e6; }
+.logo-cell { flex: none; width: 210px; height: 104px; padding: 0 24px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e6e8e6; position: relative; }
+.logo-cell::before { content: ""; position: absolute; inset: 0; background: var(--paper); opacity: 0; transition: opacity .25s ease; }   /* grey hover fill, fills the bordered cell */
+.logo-cell:hover::before { opacity: 1; }
+.logo-cell img { position: relative; width: calc(var(--w) * .8px); max-width: 100%; height: auto; transition: transform .35s cubic-bezier(.2,.7,.2,1); }   /* --w per logo, see LOGOS in js/data/content.js */
+.logo-cell:hover img { transform: scale(1.2); }
+

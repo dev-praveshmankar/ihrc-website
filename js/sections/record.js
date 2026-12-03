@@ -1,31 +1,28 @@
-/* Off the record. A grid of cards mixing community questions, community opinions and Conclave quotes
-   (see FILES in js/data/content.js). Hover or focus reveals the hidden topic word. The last row of cards
+/* Conversations. A grid of discussion cards (see CONVERSATIONS in js/data/content.js): the platform at the top left,
+   the topic with one highlighted word, and the speaker (photo, name, designation) at the bottom. The last row of cards
    fades out toward the bottom, like a list that continues. */
 import { gsap, ScrollTrigger, MQ } from '../lib/motion.js';
 import { $ } from '../lib/dom.js';
-import { FILES, FILE_TYPES, FILE_SOURCE } from '../data/content.js';
+import { CONVERSATIONS, SPEAKER_PHOTOS, speakerSrc } from '../data/content.js';
 
 const SHOW = 6; // cards on the page: two rows of three on desktop, the second row fading out
-
-const ICONS = {
-  question: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/>',
-  opinion: '<path d="M4 5h16v11H9l-5 4z"/>',
-  quote: '<path d="M10 7H6v5h4v-1c0 2-1 3.5-3 4M18 7h-4v5h4v-1c0 2-1 3.5-3 4"/>'
-};
 
 export function initRecord() {
   const box = $('[data-files]');
 
-  const cards = FILES.slice(0, SHOW).map((f) => {
+  const cards = CONVERSATIONS.slice(0, SHOW).map((f) => {
     const a = document.createElement('article');
-    a.className = `file file--${f.type}`;
-    a.innerHTML = `<div class="file__type"><svg class="file__ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[f.type]}</svg><span></span></div><p class="file__q"></p><div class="file__meta"><span></span><span>SPEAKER <span aria-hidden="true">████</span><span class="sr-only">name withheld</span></span></div>`;
-    $('.file__type span', a).textContent = FILE_TYPES[f.type];
-    const q = $('.file__q', a), quoted = f.type === 'quote';
-    q.append((quoted ? '\u201C' : '') + f.a);
+    a.className = 'file';
+    const photo = SPEAKER_PHOTOS[f.who];
+    a.innerHTML = `<div class="file__type"><span></span></div><p class="file__q"></p>
+      <div class="file__who">${photo ? `<img src="${speakerSrc(photo)}" alt="" loading="lazy">` : '<span class="file__av" aria-hidden="true"></span>'}<span><span class="file__name"></span><span class="file__role"></span></span></div>`;
+    $('.file__type span', a).textContent = f.platform;
+    const q = $('.file__q', a);
+    q.append(f.a);
     const x = document.createElement('span'); x.className = 'x'; x.textContent = f.x; q.append(x);
-    q.append(f.b + (quoted ? '\u201D' : ''));
-    $('.file__meta > span', a).textContent = `${FILE_SOURCE[f.type]}: ${f.where}`;
+    q.append(f.b);
+    $('.file__name', a).textContent = f.who;
+    $('.file__role', a).textContent = f.role;
     box.appendChild(a);
     return a;
   });

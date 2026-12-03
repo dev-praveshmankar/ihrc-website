@@ -1,0 +1,29 @@
+<!-- Split-door hero removed on 3 Dec 2026 (video welcome is now the hero). Sat inside section#top before .inside. -->
+  <div class="outside" data-glow-area>
+    <div class="doors">
+      <div class="dr dr--l">
+        <div class="hero-glow" aria-hidden="true" data-hero-glow><span class="hero-glow__a"></span><span class="hero-glow__b"></span><span class="hero-glow__c"></span></div>
+        <div class="dr__in">
+          <h1 class="hero-h" data-rise>A community for HR leaders for a <span class="accent">financially healthier workforce</span></h1>
+          <p class="hero-lede" data-rise>The India HR Community is a space for India's HR leaders to connect, learn and exchange ideas on the challenges shaping today's workplaces, as employee wellbeing goes beyond the workplace. Financial stress affects how people live, work and make decisions.</p>
+          <div class="hero-ctas" data-rise>
+            <a class="btn btn--mint" href="#invite">Be a part of the community</a>
+          </div>
+          <a class="scroll-cue" href="#welcome" data-rise>Scroll down <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </div>
+      </div>
+      <div class="dr dr--r">
+        <div class="hero-glow hero-glow--r" aria-hidden="true"><span class="hero-glow__a"></span><span class="hero-glow__b"></span><span class="hero-glow__c"></span></div>
+        <div class="dr__in">
+          <!-- The hook: the community's own figure (same as the Why section): more than 70% of employees feel stressed at work due to financial concerns. -->
+          <figure class="hk" data-rise>
+            <div class="hk__num">70<span class="hk__pc">%+</span></div>
+            <p class="hk__t">of employees report feeling stressed at work due to financial concerns</p>
+            <div class="hk__bar" aria-hidden="true"><i data-hk-bar></i></div>
+          </figure>
+        </div>
+      </div>
+      <span class="dr__seal" aria-hidden="true"><img src="assets/images/global/ihrc-mark.svg" alt=""></span>
+    </div>
+  </div>
+

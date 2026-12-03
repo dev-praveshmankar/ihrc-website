@@ -26,6 +26,35 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-door: cubic-bezier(.7, 0, .2, 1);
   --max: 1320px;
-  --section-y: 128px;    /* section padding, top and bottom */
+  /* Spacing: one section per screen ("one fold") where possible, so section padding shrinks on shorter screens. */
+  --section-y: clamp(64px, 11vh, 96px);   /* section padding, top and bottom (96px on a normal laptop) */
+
+  /* Radius: one scale for everything */
+  --r-xs: 4px;      /* tags, highlighted words */
+  --r-sm: 8px;      /* pills, small controls */
+  --r-md: 12px;     /* cards, photos, video frames */
+  --r-lg: 16px;     /* large panels */
+  --r-pill: 999px;
+
+  /* Surfaces: three elevation levels */
+  --shadow-1: 0 6px 14px -8px rgba(0, 44, 33, .35);       /* small raised chips */
+  --shadow-2: 0 18px 40px -26px rgba(0, 44, 33, .35);     /* cards on light grounds */
+  --shadow-3: 0 40px 80px -30px rgba(0, 0, 0, .8);        /* media on dark grounds */
+
+  /* Type scale (headings scale down a little on short screens, to keep a section on one screen) */
+  --fs-display: clamp(48px, 7.4vh, 64px);   /* hero and welcome headings */
+  --fs-h2: clamp(44px, 7.4vh, 64px);        /* section headings */
+  --fs-h2-compact: 44px;                    /* headings inside pinned scenes (Member benefits) */
+  --fs-h3: 32px;                            /* card titles */
+  --fs-lead: 22px;                          /* lead paragraph under a page-level heading */
+  --fs-body-l: 18px;                        /* section intros and paragraphs */
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-label: 13px;                         /* eyebrows, captions */
+
+  /* Accents by role (60/30/10 rule): one accent per section */
+  --accent-on-light: var(--green);
+  --accent-on-dark: var(--mint);
+  --accent-special: var(--beige);           /* CTAs and special moments only */
   --measure: 600px;      /* max paragraph width */
 }

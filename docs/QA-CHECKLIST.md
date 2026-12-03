@@ -31,7 +31,7 @@ Before each round, run `qa/a11y.html` at both widths. It must report 0 violation
 | What members get | Learn shows rings, Grow moves a seat to the centre, Thrive draws a pulse; the 4 bars jump to each step | ☐ | n/a |
 | What members get | Shows four readable cards, one after another | n/a | ☐ |
 | Off the record | Hover or Tab reveals the hidden word; "+ On my table too" toggles; the CTA counts the picks | ☐ | ☐ |
-| Gatherings | The reel drags with the mouse; arrows step it; clicking a frame swaps the story; touch-swipe works on mobile | ☐ | ☐ |
+| Gatherings | Three event cards in a row; hover zooms the photo and shows the audience line; each card opens YouTube in a new tab; cards swipe sideways on mobile | ☐ | ☐ |
 | Who's behind / Teams | Beat cells tint and photos zoom on hover | ☐ | n/a |
 | Ask for a seat | The card updates as you type; the number changes with the name; the status changes | ☐ | ☐ |
 | Ask for a seat | Sending without a name or email shows the error and focuses the field | ☐ | ☐ |

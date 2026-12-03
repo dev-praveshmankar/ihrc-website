@@ -1,0 +1,190 @@
+/* Scene 1, the opening. Stage 0 closed (the white hero), 1 opening, 2 inside (the welcome).
+   Clicking "Be a part of the community" or "Scroll down", or the first scroll down, splits the hero down the middle:
+   two copies of it, clipped to the left and right halves, slide apart while the welcome shows behind them
+   (the scroll is caught, so the page doesn't move until you're inside).
+   Inside, scrolling up while already at the top closes the two halves back together; coming back up to the top
+   from further down returns to the hero too. The earlier 3D door is in css/backup/door-scene.js.txt. */
+import { gsap, ScrollTrigger, EASE, EASE_DOOR, prefersReducedMotion } from '../lib/motion.js';
+import { $, $$ } from '../lib/dom.js';
+
+const SPLIT_S = 1.0;   // seconds for the halves to slide apart (or back together)
+
+export function initDoor() {
+  const scene = $('.door-scene');
+  const outside = $('.outside', scene);
+  const insideHeading = $('.inside-h', scene);
+  insideHeading.setAttribute('tabindex', '-1');
+  let stage = 0, wentDown = false, insideAt = 0, splitTl = null, splitEl = null;
+
+  // Swapping between the hero and the welcome changes the page height, so triggers below are re-measured.
+  const setStage = (s) => {
+    const swapped = (s === 2) !== (stage === 2);
+    stage = s;
+    scene.dataset.stage = String(s);
+    if (swapped) setTimeout(() => ScrollTrigger.refresh(), 50);   // not rAF: it can be skipped in a background tab
+  };
+
+  function riseHero() {
+    if (prefersReducedMotion()) return;
+    gsap.from('[data-rise]', { y: 24, opacity: 0, duration: 0.9, ease: EASE, stagger: 0.15 });
+  }
+  function riseInside() {
+    if (prefersReducedMotion()) return;
+    // opacity, not autoAlpha: the heading must stay focusable while it fades in.
+    gsap.from('[data-rise-in]', { y: 20, opacity: 0, duration: 0.6, ease: EASE, stagger: 0.08 });
+  }
+
+  /* Scroll hold. While the hero opens (and for a moment after), scrolling is paused, so a visitor who scrolled to
+     open it lands on the welcome instead of scrolling straight past it into the next section. */
+  const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Spacebar']);
+  const block = (e) => { if (e.type !== 'keydown' || SCROLL_KEYS.has(e.key)) e.preventDefault(); };
+  let held = false, holdTimer = null;
+  function holdScroll() {
+    if (held) return;
+    held = true;
+    window.addEventListener('wheel', block, { passive: false });
+    window.addEventListener('touchmove', block, { passive: false });
+    window.addEventListener('keydown', block);
+  }
+  function releaseScroll(delay = 0) {
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      held = false;
+      window.removeEventListener('wheel', block);
+      window.removeEventListener('touchmove', block);
+      window.removeEventListener('keydown', block);
+    }, delay);
+  }
+
+  /* The two halves: fixed over the screen, each holding a copy of the hero as it looks right now (canvases are
+     copied pixel for pixel, since cloning a canvas leaves it blank). */
+  function buildSplit() {
+    removeSplit();
+    gsap.getTweensOf('[data-rise]').forEach((t) => t.progress(1));   // the hero's fade-in may still be running: finish it first
+    const top = outside.getBoundingClientRect().top;
+    splitEl = document.createElement('div');
+    splitEl.className = 'split';
+    splitEl.setAttribute('aria-hidden', 'true');
+    const halves = ['l', 'r'].map((side) => {
+      const half = document.createElement('div');
+      half.className = `split__half split__half--${side}`;
+      const copy = outside.cloneNode(true);
+      copy.removeAttribute('data-glow-area');
+      copy.style.top = `${top}px`;
+      copy.querySelectorAll('[data-open-door]').forEach((b) => { b.removeAttribute('data-open-door'); b.tabIndex = -1; });
+      copy.querySelectorAll('[data-rise]').forEach((el) => { el.removeAttribute('data-rise'); el.style.opacity = '1'; el.style.transform = 'none'; });
+      const from = $$('canvas', outside), to = $$('canvas', copy);
+      // A canvas hidden with the hero can be 0x0 (e.g. while closing): skip it.
+      to.forEach((c, i) => { const src = from[i]; if (!src || !src.width || !src.height) return; c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0); });
+      half.appendChild(copy);
+      splitEl.appendChild(half);
+      return half;
+    });
+    document.body.appendChild(splitEl);
+    return halves;
+  }
+  function removeSplit() {
+    if (splitTl) { splitTl.kill(); splitTl = null; }
+    if (splitEl) { splitEl.remove(); splitEl = null; }
+  }
+
+  function open(fromClick) {
+    if (stage) return;
+    setStage(1);
+    holdScroll();
+    const finish = () => {
+      removeSplit();
+      insideAt = Date.now();
+      if (fromClick) insideHeading.focus({ preventScroll: true });
+      releaseScroll(700);              // a short pause so trackpad momentum can't carry past the welcome
+    };
+    if (prefersReducedMotion()) { setStage(2); window.scrollTo(0, 0); finish(); return; }
+    const [l, r] = buildSplit();       // copy the hero first, then swap to the welcome underneath it
+    setStage(2);
+    window.scrollTo(0, 0);
+    riseInside();
+    splitTl = gsap.timeline({ onComplete: finish })
+      .to(l, { xPercent: -52, duration: SPLIT_S, ease: EASE_DOOR }, 0)
+      .to(r, { xPercent: 52, duration: SPLIT_S, ease: EASE_DOOR }, 0);
+    // Failsafe: if the animation is ever paused (e.g. the tab was hidden), finish it so scrolling is never stuck.
+    const tl = splitTl;
+    setTimeout(() => { if (splitTl === tl) tl.progress(1); }, 2200);
+  }
+
+  function close() {
+    if (stage !== 2) return;
+    releaseScroll();
+    wentDown = false;
+    const done = () => { removeSplit(); setStage(0); window.scrollTo(0, 0); };
+    if (prefersReducedMotion()) { done(); return; }
+    // The halves slide back in from the sides and meet in the middle, then the hero takes over again.
+    setStage(0); window.scrollTo(0, 0);
+    const [l, r] = buildSplit();
+    setStage(2);
+    gsap.set(l, { xPercent: -52 }); gsap.set(r, { xPercent: 52 });
+    splitTl = gsap.timeline({ onComplete: done })
+      .to(l, { xPercent: 0, duration: SPLIT_S * 0.85, ease: EASE_DOOR }, 0)
+      .to(r, { xPercent: 0, duration: SPLIT_S * 0.85, ease: EASE_DOOR }, 0);
+    const tl = splitTl;
+    setTimeout(() => { if (splitTl === tl) tl.progress(1); }, 2000);
+  }
+
+  $$('[data-open-door]').forEach((b) => b.addEventListener('click', () => open(true)));
+
+  /* Scroll intent opens the hero. While it is shut, the first scroll down (wheel, trackpad, swipe up, or the
+     arrow / page / space keys) is caught before the page moves and opens it instead, so the next section never
+     peeks in under the hero. */
+  const DOWN_KEYS = new Set(['ArrowDown', 'PageDown', ' ', 'Spacebar']);
+  let touchY = null;
+  const atHero = () => stage === 0 && window.scrollY < 140;
+  window.addEventListener('wheel', (e) => { if (atHero() && e.deltaY > 2) { e.preventDefault(); open(false); } }, { passive: false });
+  window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (touchY === null || !atHero()) return;
+    if (touchY - e.touches[0].clientY > 12) { e.preventDefault(); touchY = null; open(false); }   // finger moving up = scrolling down
+  }, { passive: false });
+  window.addEventListener('keydown', (e) => {
+    if (!atHero() || !DOWN_KEYS.has(e.key) || e.target.closest('input, textarea, select, button, a, [contenteditable]')) return;
+    e.preventDefault(); open(false);
+  });
+
+  /* Scroll up at the top of the welcome goes back to the hero: an upward wheel / trackpad move, a swipe down,
+     or ArrowUp / PageUp / Home while the page is already at the top. Ignored for a moment after opening, so the
+     end of the opening scroll can't bounce straight back out. */
+  const UP_KEYS = new Set(['ArrowUp', 'PageUp', 'Home']);
+  const atInsideTop = () => stage === 2 && !splitEl && window.scrollY < 4 && Date.now() - insideAt > 900;
+  window.addEventListener('wheel', (e) => { if (atInsideTop() && e.deltaY < -2) { e.preventDefault(); close(); } }, { passive: false });
+  let touchUpY = null;
+  window.addEventListener('touchstart', (e) => { touchUpY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (touchUpY === null || !atInsideTop()) return;
+    if (e.touches[0].clientY - touchUpY > 40) { touchUpY = null; close(); }   // finger moving down = scrolling up
+  }, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (!atInsideTop() || !UP_KEYS.has(e.key) || e.target.closest('input, textarea, select, [contenteditable]')) return;
+    e.preventDefault(); close();
+  });
+
+  // Fallback for any other way of scrolling down (scrollbar drag, a nav link): open once past 140px.
+  // Coming back to the very top from further down returns to the hero.
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onUpdate(self) {
+      const y = self.scroll();
+      if (!stage) { if (y > 140 && y < 900) open(false); return; }
+      if (stage === 2 && !splitEl) {
+        if (y > 260) wentDown = true;
+        if (y < 12 && wentDown) { wentDown = false; setStage(0); riseHero(); }
+      }
+    }
+  });
+
+  // The hero glow fades and drifts up as you scroll away from the top.
+  const glow = $('[data-hero-glow]', scene);
+  if (glow && !prefersReducedMotion()) {
+    gsap.to(glow, { opacity: 0, yPercent: -12, ease: 'none',
+      scrollTrigger: { trigger: outside, start: 'top top', end: '+=320', scrub: true } });
+  }
+
+  riseHero();
+}

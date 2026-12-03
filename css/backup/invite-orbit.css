@@ -1,0 +1,48 @@
+/* BACKUP, not loaded. The floating-circles ("orbit") visual from the "Ask for a seat" section, replaced on 1 Dec 2026
+   by the sliding photo columns. Markup (was in index.html, inside .ticket-col):
+      <!-- The community, floating (reference: a ring of members around one message). Concentric rings, past speakers in
+           gradient-ringed circles drifting gently around them, and a centrepiece in the middle (design to follow).
+           The lanyard ID badge that used to sit here is kept for the Conclave page: css/backup/conclave-badge.css. -->
+      <div class="orbit" aria-hidden="true">
+        <span class="orbit__ring orbit__ring--1"></span>
+        <span class="orbit__ring orbit__ring--2"></span>
+        <span class="orbit__ring orbit__ring--3"></span>
+        <span class="orbit__p orbit__p--a" style="--x:8%; --y:36%; --s:17%; --d:7.0s; --dx:6px; --dy:-9px"><img src="assets/images/gatherings/speakers/speaker-ramann.jpg" alt="" width="200" height="200" loading="lazy"></span>
+        <span class="orbit__p orbit__p--b" style="--x:22%; --y:72%; --s:19%; --d:8.5s; --dx:-5px; --dy:-8px"><img src="assets/images/gatherings/speakers/speaker-saraswatula.jpg" alt="" width="200" height="200" loading="lazy"></span>
+        <span class="orbit__p orbit__p--c" style="--x:76%; --y:31%; --s:18%; --d:7.5s; --dx:-7px; --dy:8px"><img src="assets/images/gatherings/speakers/speaker-jha.jpg" alt="" width="200" height="200" loading="lazy"></span>
+        <span class="orbit__p orbit__p--d" style="--x:68%; --y:6%; --s:13%; --d:9.0s; --dx:5px; --dy:7px"><img src="assets/images/gatherings/speakers/speaker-sinha.jpg" alt="" width="200" height="200" loading="lazy"></span>
+        <span class="orbit__p orbit__p--b" style="--x:24%; --y:7%; --s:12%; --d:8.0s; --dx:-6px; --dy:6px"><img src="assets/images/gatherings/speakers/speaker-jain.jpg" alt="" width="200" height="200" loading="lazy"></span>
+        <span class="orbit__p orbit__p--a" style="--x:66%; --y:72%; --s:14%; --d:9.5s; --dx:6px; --dy:-7px"><img src="assets/images/gatherings/speakers/speaker-hussain.jpg" alt="" width="200" height="200" loading="lazy"></span>
+        <div class="orbit__center"><img src="assets/images/global/ihrc-mark.svg" alt="" width="64" height="64"><span>Centre design to come</span></div>
+      </div>
+*/
+/* The community, floating. A square stage with three concentric rings (soft forest-to-clear gradient fills, hairline
+   mint edges), past speakers in circles framed by a gradient ring drifting slowly on their own paths, and a centrepiece.
+   Positions and sizes are percentages of the stage, so it scales down cleanly; each person has its own drift
+   (--dx/--dy, --d) so they never move in step. Motion stops for reduced-motion users. */
+.orbit { position: relative; width: 520px; max-width: 100%; aspect-ratio: 1; }
+.orbit__ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%);
+  border: 1px solid rgba(118, 221, 172, .16);
+  background: radial-gradient(circle, rgba(0, 60, 42, .5) 0%, rgba(0, 60, 42, .18) 55%, rgba(0, 60, 42, 0) 72%); }
+.orbit__ring--1 { width: 100%; height: 100%; border-color: rgba(118, 221, 172, .08); }
+.orbit__ring--2 { width: 74%; height: 74%; border-color: rgba(118, 221, 172, .13); }
+.orbit__ring--3 { width: 48%; height: 48%; border-color: rgba(118, 221, 172, .2); }
+
+/* A person: photo in a circle, framed by a 4px gradient ring in a brand tone, with a soft drop under it. */
+.orbit__p { position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; border-radius: 50%; padding: 4px;
+  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .8); animation: orbit-float var(--d) ease-in-out infinite alternate; }
+.orbit__p img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); }
+.orbit__p--a { background: linear-gradient(140deg, var(--mint), var(--green)); }
+.orbit__p--b { background: linear-gradient(140deg, var(--beige), #b9934a); }
+.orbit__p--c { background: linear-gradient(140deg, #9be7c4, var(--forest-2)); }
+.orbit__p--d { background: linear-gradient(140deg, var(--green-data), var(--beige)); }
+@keyframes orbit-float { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
+
+/* Centrepiece placeholder: the IHRC mark in a glass circle. To be replaced with the shared design. */
+.orbit__center { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+  background: rgba(255, 255, 255, .05); border: 1px dashed rgba(232, 210, 153, .35);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.orbit__center img { width: 34%; height: auto; }
+.orbit__center span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--g-400); }
+@media (prefers-reduced-motion: reduce) { .orbit__p { animation: none; } }

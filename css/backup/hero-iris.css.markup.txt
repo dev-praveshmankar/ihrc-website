@@ -1,0 +1,4 @@
+        <button type="button" class="peek" data-open-door data-rise aria-label="Step inside">
+          <span class="peek__circle" data-peek><img src="assets/images/invite/invite-member-hamper-1.webp" alt="" width="96" height="96"></span>
+          <span class="scroll-cue" aria-hidden="true">Scroll down <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+        </button>
