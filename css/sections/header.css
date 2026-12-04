@@ -15,3 +15,5 @@
 .menu.is-open { display: block; }
 .menu a { display: block; padding: 14px 0; border-bottom: 1px solid var(--cell-2); color: var(--g-100); font-size: 16px; }
 @media (min-width: 1201px) { .menu { display: none !important; } }
+.menu a[hidden] { display: none; }   /* links to sections that are hidden for now stay out of the menu */
+:root .head__cta { border-radius: var(--r-xs); }   /* header "Log In / Sign Up": 4px corners */

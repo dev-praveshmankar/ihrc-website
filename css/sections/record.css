@@ -46,7 +46,7 @@
 .file { translate: 0 var(--drop, 0px); rotate: var(--tilt, 0deg); scale: var(--sink, 1); }
 .record .wrap { padding-bottom: calc(var(--section-y) + 40px); }   /* + the 40px the next section overlaps */
 .record__foot { position: relative; z-index: 2; translate: 0 var(--drop, 0px); }   /* the button sinks with the cards */
-.record + .gath { position: relative; z-index: 3; margin-top: -40px; border-radius: 40px 40px 0 0; }
+.record + .gath { position: relative; z-index: 3; margin-top: -40px; border-radius: 0; }   /* review 4 Dec: sections have square corners */
 
 .record__foot { margin-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .record__foot .btn { padding: 0 32px; }
@@ -71,3 +71,41 @@
 .file__q::before { opacity: .5; }   /* quote mark at half strength */
 .record .sec-intro p { color: rgba(255, 255, 255, .82); }   /* readable on the dark green */
 
+/* Heading and intro centred */
+.record .sec-head { align-items: center; text-align: center; }
+/* Sharp corners */
+.file { border-radius: 0; }
+/* Quote mark in beige, full strength */
+.file__q::before { background: var(--beige); opacity: 1; }
+
+/* Background (reference: India HR Conclave 2025 keynote banner): a soft green glow across the middle of the Forest
+   ground, darker at the corners, and a dotted wave in Mint rising from the bottom right. */
+.record { background:
+  radial-gradient(ellipse 55% 45% at 50% 30%, color-mix(in srgb, var(--green) 45%, transparent), transparent 70%),
+  radial-gradient(ellipse 80% 70% at 50% 40%, var(--forest-2), var(--forest) 75%); }
+.record::after { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 62%; pointer-events: none;
+  background: url("../../assets/images/global/pattern-dot-wave.svg") right bottom / cover no-repeat; opacity: .25;
+  /* sits behind the cards: full strength from the button down, fading out upward through the faded last row */
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 170px, transparent 460px);
+          mask-image: linear-gradient(to top, #000 0, #000 170px, transparent 460px); }
+
+/* Faded last row hides the dots: instead of turning see-through, each card fades into solid Forest, so the dotted
+   wave stays behind it. The ground's glow is pulled up so the lower part of the section is plain Forest to match. */
+.record { background:
+  radial-gradient(ellipse 55% 40% at 50% 26%, color-mix(in srgb, var(--green) 45%, transparent), transparent 70%),
+  radial-gradient(ellipse 80% 55% at 50% 30%, var(--forest-2), var(--forest) 70%); }
+.file.is-fading { -webkit-mask-image: none; mask-image: none; }
+.file.is-fading::after { content: ""; position: absolute; z-index: 2; inset: -1px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 44, 33, 0) 0, rgba(0, 44, 33, .45) 35%, var(--forest) 85%); }
+.file.is-fading::before { box-shadow: none; }
+
+/* Review 4 Dec: cards build themselves as they come into view (class set by js/sections/record.js) */
+.files--anim .file__type { transform: translateY(-110%); transition: transform .6s var(--ease) var(--d, 0ms); }
+.files--anim .file__q::before { opacity: 0; transform: scale(.6); transform-origin: 0 50%; transition: opacity .5s ease calc(var(--d, 0ms) + 150ms), transform .6s var(--ease) calc(var(--d, 0ms) + 150ms); }
+.files--anim .file__q { opacity: 0; transform: translateY(14px); transition: opacity .6s ease calc(var(--d, 0ms) + 220ms), transform .7s var(--ease) calc(var(--d, 0ms) + 220ms); }
+.files--anim .x { background: linear-gradient(var(--mint), var(--mint)) 0 0 / 0% 100% no-repeat; transition: background-size .7s var(--ease) calc(var(--d, 0ms) + 650ms), color .35s ease; }
+.files--anim .file__who { opacity: 0; transform: translateY(10px); transition: opacity .6s ease calc(var(--d, 0ms) + 500ms), transform .7s var(--ease) calc(var(--d, 0ms) + 500ms); }
+.files--anim .file.is-in .file__type, .files--anim .file.is-in .file__q, .files--anim .file.is-in .file__who { transform: none; opacity: 1; }
+.files--anim .file.is-in .file__q::before { opacity: 1; transform: none; }
+.files--anim .file.is-in .x { background-size: 100% 100%; }
+:root .file { border-radius: var(--r-xs); }   /* conversation cards: 4px corners (the card surface inherits it) */

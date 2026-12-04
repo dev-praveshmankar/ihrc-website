@@ -13,6 +13,7 @@
   --mint: #76ddac;       /* Mint: light green for buttons, active bars, focus ring */
   /* 10% accent */
   --beige: #e8d299;      /* Beige: numbers, icons, lines. Never as text on white. */
+  --beige-deep: #9c7c2c; /* Beige for text on white: 3.9:1, passes AA for large text (the big numbers) */
   --beige-light: #e7d3ad; /* Light beige: the highlight marker behind headline words on white */
 
   --g-100: #d5d9d6; --g-200: #b4bab6; --g-300: #9aa19d; --g-400: #858c88;

@@ -1,9 +1,12 @@
 /* Entry point. One module per section, in page order. */
 import { ScrollTrigger, prefersReducedMotion } from './lib/motion.js';
+import { initSmoothScroll, smoothScrollTo } from './lib/smooth.js';
 import { initHeader } from './sections/header.js';
 import { initDoor } from './sections/door.js';
 import { initNumbers } from './sections/numbers.js';
 import { initLogos } from './sections/logos.js';
+import { initUpcoming } from './sections/upcoming.js';
+import { initRegister } from './sections/register.js';
 import { initMembers } from './sections/members.js';
 import { initRecord } from './sections/record.js';
 import { initGatherings } from './sections/gatherings.js';
@@ -20,6 +23,8 @@ initHeader();
 initDoor();
 initNumbers();
 initLogos();
+initRegister();
+initUpcoming();
 initMembers();
 initRecord();
 initGatherings();
@@ -55,6 +60,8 @@ document.addEventListener('click', (e) => {
   const target = document.getElementById(a.getAttribute('href').slice(1));
   if (!target) return;
   e.preventDefault();
-  target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  smoothScrollTo(target);
   history.pushState(null, '', a.getAttribute('href'));
 });
+
+initSmoothScroll();   // slow, eased wheel scrolling (js/lib/smooth.js)

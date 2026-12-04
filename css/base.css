@@ -14,15 +14,17 @@ section[id] { scroll-margin-top: 0; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 5%; }
 .accent { color: var(--beige); }   /* dark grounds only: never beige text on white */
-/* Key words in a headline: a thick Mint bar under the lower part of the letters (reference: revmate.co), drawn as a
-   background band so it follows the text onto a second line. Size and offset scale with the font size. */
-.hl { --ul: var(--mint); background: linear-gradient(var(--ul), var(--ul)) left bottom .06em / 100% .105em no-repeat;
-  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* Key words in a headline: a solid light-beige highlight block behind the words, dark text on top (reference: the
+   "HR Heads & Business Executives" highlight). Clone keeps the block and its side padding on every line it wraps to. */
+.hl { color: var(--ink); padding: 0 .14em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  /* The band covers the letters only (from just above the tall letters to just below the descenders), not the font's
+     full line box, so it never runs into the line above or below. Measured on Outfit: ascent 1em, letters .75em high. */
+  background: linear-gradient(var(--beige-light), var(--beige-light)) 0 .22em / 100% .98em no-repeat; }
 .eyebrow { font-size: var(--fs-label); letter-spacing: .22em; font-weight: 500; }
 .eyebrow--sm { font-size: 12px; letter-spacing: .2em; }
 .eyebrow--green { color: var(--green); }
 .eyebrow--mint { color: var(--mint); }
-.h-xl { margin-top: 20px; font: 600 var(--fs-h2)/1.04 var(--f-head); letter-spacing: -.04em; }
+.h-xl { margin-top: 20px; font: 500 var(--fs-h2)/1.04 var(--f-head); letter-spacing: -.04em; }
 .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
 .sec-intro { font-size: var(--fs-body-l); line-height: 1.6; max-width: 480px; font-weight: 300; }
 .eyebrow__sep { margin: 0 .6em; opacity: .5; }

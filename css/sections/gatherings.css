@@ -34,9 +34,9 @@
 .ev__top { position: absolute; top: 20px; left: 20px; right: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
 /* The event name in a small solid pill at the top left (reference: the "New" tag on masterclass.com cards). */
 .ev__tag { margin-bottom: 4px; padding: 5px 11px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 600; letter-spacing: .12em; line-height: 1.4; text-shadow: none; }
-.ev__year { font: 600 44px/1 var(--f-head); letter-spacing: -.03em; }
+.ev__year { font: 500 44px/1 var(--f-head); letter-spacing: -.03em; }
 .ev__bot { position: absolute; left: 20px; right: 20px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
-.ev__title { font: 600 22px/1.15 var(--f-head); letter-spacing: -.02em; }
+.ev__title { font: 500 22px/1.15 var(--f-head); letter-spacing: -.02em; }
 .ev__meta { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 /* Pills appear on hover/focus. The fade sits on each pill itself, never on .ev__meta: fading a parent of a
    backdrop-filter makes the blur pop in late, while fading the blurred element itself keeps the blur from frame one. */
@@ -80,3 +80,34 @@
 /* Heading on top, intro under it (all sections share this) */
 .gath .sec-head { display: flex; flex-direction: column; align-items: flex-start; row-gap: 24px; }
 .gath__hint { max-width: 760px; padding-top: 0; }
+/* Heading and intro centred */
+.gath .sec-head { align-items: center; text-align: center; }
+/* Sharp corners */
+.ev { border-radius: 0; }
+
+/* Year at the bottom left. On hover/focus it lifts up and the event name pill fades in under it, in the space it left
+   (the pill is laid over the bottom of .ev__bot, so at rest the year sits right at the bottom). Touch: always lifted. */
+.ev__bot { --lift: 36px; }   /* pill height (about 25px) + a 10px gap */
+.ev__year { transition: transform .4s var(--ease); }
+.ev__bot .ev__tag { position: absolute; left: 0; bottom: 0; margin: 0; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .4s var(--ease); }
+.ev:hover .ev__year, .ev:focus-visible .ev__year { transform: translateY(calc(-1 * var(--lift))); }
+.ev:hover .ev__bot .ev__tag, .ev:focus-visible .ev__bot .ev__tag { opacity: 1; transform: none; transition-delay: .06s; }
+@media (hover: none) { .ev__year { transform: translateY(calc(-1 * var(--lift))); } .ev__bot .ev__tag { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ev__year, .ev__bot .ev__tag { transition: none; } }
+/* Year as outline type: a thin white stroke, no fill */
+.ev__year { color: rgba(255, 255, 255, .22); -webkit-text-stroke: 1.2px #fff; text-shadow: none; }   /* outline with a low-opacity fill */
+
+/* Review 4 Dec: a play button in the centre of each video thumbnail, in place of the pointer tooltip */
+.ev__tip { display: none !important; }
+.ev__play { position: absolute; left: 50%; top: 50%; z-index: 3; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .6);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; transition: transform .35s var(--ease), background-color .25s ease; }
+.ev__play svg { width: 26px; height: 26px; margin-left: 3px; fill: currentColor; }
+.ev:hover .ev__play, .ev:focus-visible .ev__play { transform: scale(1.1); background: #fff; color: var(--forest); }
+@media (max-width: 760px) { .ev__play { width: 56px; height: 56px; margin: -28px 0 0 -28px; } .ev__play svg { width: 20px; height: 20px; } }
+/* 30% smaller play button (72 -> 50px) */
+.ev__play { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
+.ev__play svg { width: 18px; height: 18px; margin-left: 2px; }
+@media (max-width: 760px) { .ev__play { width: 44px; height: 44px; margin: -22px 0 0 -22px; } .ev__play svg { width: 16px; height: 16px; } }
+.ev__year { color: rgba(255, 255, 255, .55); -webkit-text-stroke: 0; }   /* solid year at low opacity, no outline */
+:root .gath .ev { border-radius: var(--r-xs); overflow: hidden; }   /* event cards: 4px corners */

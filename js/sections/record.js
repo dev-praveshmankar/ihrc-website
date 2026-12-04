@@ -1,7 +1,7 @@
 /* Conversations. A grid of discussion cards (see CONVERSATIONS in js/data/content.js): the platform at the top left,
    the topic with one highlighted word, and the speaker (photo, name, designation) at the bottom. The last row of cards
    fades out toward the bottom, like a list that continues. */
-import { gsap, ScrollTrigger, MQ } from '../lib/motion.js';
+import { gsap, ScrollTrigger, MQ, prefersReducedMotion } from '../lib/motion.js';
 import { $ } from '../lib/dom.js';
 import { CONVERSATIONS, SPEAKER_PHOTOS, speakerSrc } from '../data/content.js';
 
@@ -90,4 +90,16 @@ export function initRecord() {
     });
     return () => { st.kill(); [...cards, foot].forEach((c) => ['--drop', '--tilt', '--sink'].forEach((v) => c.style.removeProperty(v))); };
   });
+
+  /* Review 4 Dec: each card builds itself when it comes into view: the platform tab drops in, the quote mark and the
+     question rise, the highlight band sweeps across the key word, then the speaker appears. Cards in a row follow
+     one after another. Reduced motion: shown as they are. */
+  if (!prefersReducedMotion() && 'IntersectionObserver' in window) {
+    box.classList.add('files--anim');
+    cards.forEach((c, i) => c.style.setProperty('--d', `${(i % 3) * 140}ms`));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { threshold: 0.35 });
+    cards.forEach((c) => io.observe(c));
+  }
 }

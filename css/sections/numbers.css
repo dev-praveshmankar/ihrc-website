@@ -10,7 +10,7 @@
 .num__l { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--g-600); max-width: 240px; }
 .num__bar { margin-top: 22px; max-width: 180px; }
 .num__bar i { display: block; height: 2px; background: var(--green-data); width: 0; }
-.numbers .accent { color: var(--green); }   /* the + and M+ in Green deep (Beige is never text on white) */
+.numbers .accent { color: var(--beige-deep); }   /* the + and M+ in a deeper Beige: passes AA (3.9:1) on white */
 
 /* Light diagonal hatch band under the boxed numbers, closed by the same border. */
 .numbers__hatch { height: 56px; border: 1px solid var(--line-dark); border-top: 0;

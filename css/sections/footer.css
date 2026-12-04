@@ -25,3 +25,5 @@
 .foot__social a:first-child svg { height: 20px; }   /* the YouTube mark is wider than tall */
 .foot__base { margin-top: 56px; padding-top: 20px; border-top: 1px solid; border-image: var(--line-glow) 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #fff; }
 
+.foot__by a { display: inline-flex; transition: opacity .2s ease; } .foot__by a:hover { opacity: .75; }
+.foot__base a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

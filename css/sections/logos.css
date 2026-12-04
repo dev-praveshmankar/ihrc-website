@@ -9,6 +9,6 @@
 .logo-cell { flex: none; width: 210px; height: 104px; padding: 0 24px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: center; border-right: 1px solid #e6e8e6; position: relative; }
 .logo-cell::before { content: ""; position: absolute; inset: 0; background: var(--paper); opacity: 0; transition: opacity .25s ease; }   /* grey hover fill, fills the bordered cell */
 .logo-cell:hover::before { opacity: 1; }
-.logo-cell img { position: relative; width: calc(var(--w) * .8px); max-width: 100%; height: auto; transition: transform .35s cubic-bezier(.2,.7,.2,1); }   /* --w per logo, see LOGOS in js/data/content.js */
+.logo-cell img { position: relative; width: calc(var(--w) * .8px + 8px); max-width: 100%; height: auto; transition: transform .35s cubic-bezier(.2,.7,.2,1); }   /* --w per logo, see LOGOS in js/data/content.js */
 .logo-cell:hover img { transform: scale(1.2); }
 

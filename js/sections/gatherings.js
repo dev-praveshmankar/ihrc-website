@@ -1,6 +1,6 @@
 /* Past gatherings: a row of event cards. Clicking a card plays that event's video in a popup on this page
-   (YouTube embed, privacy-enhanced, loaded only on click). The card is still a real link to YouTube, so
-   Ctrl/Cmd-click or a middle-click opens it in a new tab as usual.
+   (YouTube embed, privacy-enhanced, loaded only on click). Cards with a video are buttons, so the video always
+   plays here and never opens a new tab.
    On scroll the cards rise into place one after another: they start as a staircase (each one lower than the
    one before) and settle level as the row moves up the screen. */
 import { gsap, MQ } from '../lib/motion.js';
@@ -9,8 +9,6 @@ import { EDITIONS, gatheringSrc } from '../data/content.js';
 
 const VIDEOS = 'https://youtube.com/@indiahrcommunity';
 
-// The pills: the figures from the meta (e.g. "500+ founders, HR heads & CXOs", "20+ speakers"), else its first part.
-const pills = (meta) => { const parts = meta.split(/ [·|] /); const figs = parts.filter((x) => /\d+\+/.test(x)); return figs.length ? figs : [parts[0]]; };
 
 /* Video popup: one <dialog> for the whole page. The iframe gets its src only when opened and loses it on close,
    so nothing loads from YouTube until a card is clicked and the video stops when the popup closes.
@@ -52,29 +50,29 @@ export function initGatherings() {
   const row = $('[data-events]');
   player = makePlayer();
 
-  // One card per edition: the event name in a small pill with the year under it at the top left, the theme as the heading at the bottom left,
-  // and the figures in glass pills above the title, shown on hover/focus. A light overlay keeps the white type readable.
+  // One card per edition: the year at the bottom left, with the event name in a small pill under it that shows on hover/focus.
+  // A light overlay keeps the white type readable.
   const cards = EDITIONS.map((e) => {
     const year = (e.label.match(/\d{4}/) || [''])[0];
     const name = e.label.replace(/\s*\d{4}\s*/, '');
-    const a = document.createElement('a');
+    // A card with a video is a button that plays it in the popup on this page; it is no longer a link, so nothing
+    // (a browser, or a host page such as the shared artifact) can send the click off to YouTube in a new tab.
+    // A card without a video stays a link to the channel.
+    const a = document.createElement(e.youtube ? 'button' : 'a');
     a.className = 'ev';
-    a.href = e.youtube ? `https://www.youtube.com/watch?v=${e.youtube}` : VIDEOS;
-    a.target = '_blank'; a.rel = 'noopener';
-    a.setAttribute('aria-label', e.youtube ? `Play video: ${e.watch.replace(/^Watch /, '')}, ${e.title}` : `${e.watch}, ${e.title} (opens YouTube in a new tab)`);
     if (e.youtube) {
+      a.type = 'button';
+      a.setAttribute('aria-label', `Play video: ${e.watch.replace(/^Watch /, '')}, ${e.title}`);
       a.setAttribute('aria-haspopup', 'dialog');
-      a.addEventListener('click', (ev) => {
-        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;   // let new-tab clicks through
-        ev.preventDefault();
-        player.open(e.youtube, `${e.watch.replace(/^Watch /, '')}: ${e.title}`, a);
-      });
+      a.addEventListener('click', () => player.open(e.youtube, `${e.watch.replace(/^Watch /, '')}: ${e.title}`, a));
+    } else {
+      a.href = VIDEOS; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', `${e.watch}, ${e.title} (opens YouTube in a new tab)`);
     }
     a.innerHTML = `<picture class="ev__img"><source media="(max-width: 760px)" srcset="${gatheringSrc(e.file, 'mobile')}"><img src="${gatheringSrc(e.file, 'desktop')}" alt="" style="object-position:${e.pos}" draggable="false" loading="lazy"></picture>
       <span class="ev__shade" aria-hidden="true"></span>
-      <span class="ev__top"><span class="ev__tag">${esc(name)}</span><span class="ev__year">${esc(year)}</span></span>
-      ${e.youtube ? '<span class="ev__tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>Play</span>' : ''}
-      <span class="ev__bot"><span class="ev__meta">${pills(e.meta).map((x) => `<span class="ev__pill">${esc(x)}</span>`).join('')}</span></span>`;
+      ${e.youtube ? '<span class="ev__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>' : ''}
+      <span class="ev__bot"><span class="ev__year">${esc(year)}</span><span class="ev__tag">${esc(name)}</span></span>`;
     row.appendChild(a);
     return a;
   });

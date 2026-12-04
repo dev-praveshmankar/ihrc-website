@@ -32,6 +32,7 @@ css = css_file('css/fonts.css') + '\n' + css_file('css/main.css')
 
 # ---------- HTML ----------
 html = read('index.html')
+html = html.replace('<html lang="en">', '<html lang="en" data-single>', 1)   # one file: no join.html, so the join flow stays in the card
 html = re.sub(r'<link rel="preload"[^>]*>\n?', '', html)
 html = html.replace('<link rel="stylesheet" href="css/fonts.css">\n', '')
 html = html.replace('<link rel="stylesheet" href="css/main.css">', f'<style>\n{css}\n</style>')
@@ -45,6 +46,7 @@ def attr(m):
 for lib in ('gsap.min.js', 'ScrollTrigger.min.js'):
     html = html.replace(f'<script src="assets/vendor/{lib}"></script>', f'<script>\n{read("assets/vendor/" + lib)}\n</script>')
 html = re.sub(r'\b(src|srcset|poster)="([^"]+)"', attr, html)
+html = re.sub(r'(<link rel="(?:icon|apple-touch-icon)" )href="([^"]+)"', lambda m: f'{m.group(1)}href="{data_uri(m.group(2))}"', html)   # favicons
 
 # ---------- JS modules ----------
 mods, order = {}, []
@@ -72,6 +74,7 @@ c = c.replace("({ src: `${IMG}/logos/logo-${file}.svg`, alt, w })", "({ src: A(`
 c = c.replace("export const speakerSrc = (file) => `${IMG}/gatherings/speakers/${file}`;", "export const speakerSrc = (file) => A(`${IMG}/gatherings/speakers/${file}`);")
 c = c.replace("export const gatheringSrc = (file, size) => `${IMG}/gatherings/${size}/${file}`;", "export const gatheringSrc = (file, size) => A(`${IMG}/gatherings/${size}/${file}`);")
 c = re.sub(r"img: (`\$\{IMG\}/[^`]+`)", r"img: A(\1)", c)   # member benefit photos
+c = re.sub(r"photo: (`\$\{IMG\}/[^`]+`)", r"photo: A(\1)", c)   # upcoming event speaker photos
 mods['js/data/content.js'] = c
 p = mods['js/sections/pattern.js']
 mods['js/sections/pattern.js'] = p.replace("fetch('assets/data/pattern.json').then((r) => r.json())", "Promise.resolve(window.__PATTERN__)")

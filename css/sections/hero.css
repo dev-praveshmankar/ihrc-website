@@ -154,13 +154,14 @@
 .inside__media { position: absolute; inset: 0; z-index: -1; }
 .inside__video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .inside__media::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(0, 28, 21, .35) 0%, rgba(0, 28, 21, .45) 45%, rgba(0, 28, 21, .82) 100%); }
-.inside--video .inside__inner { width: 100%; padding-top: 96px; padding-bottom: 72px; }   /* content sits 16px lower */
+  background: linear-gradient(180deg, rgba(0, 28, 21, 0) 0%, rgba(0, 28, 21, .08) 35%, rgba(0, 28, 21, .55) 65%, rgba(0, 28, 21, .9) 100%); }   /* clear at the top so the video shows, dark at the bottom behind the text */
+.inside--video .inside__inner { width: 100%; padding-top: 96px; padding-bottom: 48px; }   /* content sits low on the video */
 .inside--video .inside__grid { justify-content: center; }
 .inside--video .inside__left { flex: 0 1 960px; align-items: center; text-align: center; padding-top: 0; gap: 32px; }
 .inside--video .inside__heading { margin-bottom: 0; }
-.inside--video .inside__heading .eyebrow { margin-bottom: 20px; }
+.inside--video .inside__heading .eyebrow { margin-bottom: 10px; display: inline-block; padding: 7px 14px; background: #fff; color: var(--forest); }   /* white band hugging the text, so it reads over the video */
 .inside--video .inside-h { color: #fff; text-wrap: balance; }
+@media (min-width: 981px) { .inside--video .inside-h { font-size: 54px; } }
 .inside--video .inside-h .hl { color: var(--mint); background: none; }   /* the highlighted words in Mint instead of the band */
 .inside--video .row-ctas { justify-content: center; }
 /* the 981–1200px grid layout doesn't apply here: one centred column */
@@ -170,3 +171,9 @@
 /* Scroll-out (js/sections/door.js): the hero squashes and tilts on the light page colour while the numbers section slides over it. */
 .door-scene { background: #00150f; overflow: hidden; }   /* deeper than --forest (#002c21) */
 #numbers, .logos { position: relative; z-index: 2; }   /* above the pinned hero while it is covered (GSAP wraps the hero in a pin-spacer, so no sibling selector) */
+
+/* "An initiative by 1 Finance" under the hero button (links to the 1 Finance site) */
+.hero-by { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; letter-spacing: .22em; color: rgba(255, 255, 255, .72); transition: opacity .2s ease; }
+.hero-by img { height: 22px; width: auto; }
+.hero-by:hover { opacity: .8; }
+.hero-by:focus-visible { outline: 2px solid var(--mint); outline-offset: 6px; }

@@ -3,7 +3,7 @@
    @import url("buttons-depth.css"); to css/main.css right after base.css. */
 /* Pill buttons with depth: a bright inner highlight along the top, a darker inner shade along the bottom,
    a light-to-base gradient, a thin ring in the button's own colour, and a soft drop shadow. Colours are ours. */
-.btn, .head__cta { border-radius: 30px; transition: box-shadow .25s ease, transform .25s ease, filter .25s ease; }
+.btn, .head__cta { border-radius: 0; transition: box-shadow .25s ease, transform .25s ease, filter .25s ease; }
 .btn--mint, .head__cta {
   background: linear-gradient(180deg, #A4EBC9 0%, var(--mint) 55%, #5CC795 100%);
   box-shadow: inset 0 1px 1px rgba(255,255,255,.95), inset 0 3px 6px rgba(255,255,255,.55), inset 0 -3px 6px rgba(11,116,67,.35),
@@ -20,3 +20,5 @@
 .btn:hover, .head__cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
 .btn:active, .head__cta:active { transform: translateY(1px); }
 
+/* Review 4 Dec: every button has square corners (round icon buttons such as the video play button stay round) */
+:root :is(.btn, .head__cta, .ic__send, .ic__google, .menu-btn, .form button) { border-radius: 0; }   /* :root lifts it above the section styles */

@@ -1,5 +1,6 @@
 /* Join flow, in one card (as on indiahrcommunity.com, without changing page):
-   1. login   - "Continue with Google". The Google account picker is skipped in this prototype: the click goes straight on.
+   1. login   - "Continue with Google". The Google account picker is skipped in this prototype: the click opens join.html
+               (the details page), or goes straight to step 2 in the one-file export.
    2. details - company, designation and a 10-digit phone number, all required, plus an optional LinkedIn profile.
                Submit stays disabled until the required ones are filled.
    3. sent    - application received; the team verifies the member.
@@ -25,13 +26,25 @@ export function initInvite() {
     to.hidden = false;
     if (!prefersReducedMotion()) gsap.fromTo(to, { x: step === 'login' ? -24 : 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: EASE });
     const first = step === 'details' ? form.elements.company : step === 'sent' ? to : $('[data-google-login]', box);
+    if (!first) return;
     if (step === 'sent') to.setAttribute('tabindex', '-1');
     first.focus({ preventScroll: true });
   }
 
+  // After "Continue with Google" the details are collected on their own page (join.html). The homepage's card has the
+  // login pane; join.html has no login pane, so there Back and Done lead back to the homepage. The one-file export
+  // (tools/export-html.py marks <html data-single>) has no second page, so it keeps the whole flow inside the card.
+  const onJoinPage = !$('[data-pane="login"]', box);
+  const single = document.documentElement.hasAttribute('data-single');
+  const google = $('[data-google-login]', box);
   // TODO(dev): run the real Google sign-in here, and move on to details only for a new, unverified account.
-  $('[data-google-login]', box).addEventListener('click', () => go('details'));
-  $('[data-join-back]', box).addEventListener('click', () => go('login'));
+  if (google) google.addEventListener('click', () => { if (single) go('details'); else location.href = 'join.html'; });
+  $('[data-join-back]', box).addEventListener('click', () => { if (onJoinPage) location.href = 'index.html#invite'; else go('login'); });
+  // Done: close the confirmation. In the card: back to its start, with the form cleared. On join.html: back to the homepage.
+  $('[data-join-done]', box).addEventListener('click', () => {
+    if (onJoinPage) { location.href = 'index.html'; return; }
+    form.reset(); submit.disabled = true; go('login');
+  });
 
   // Phone: digits only. Submit unlocks once every field is valid.
   form.addEventListener('input', (e) => {

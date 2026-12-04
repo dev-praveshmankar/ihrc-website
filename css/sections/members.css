@@ -5,7 +5,7 @@
    Earlier versions are kept in css/backup/members-pin/. */
 .members { background: var(--paper); }
 .members .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
-.members__head { max-width: 760px; margin-bottom: 56px; }
+.members__head { max-width: 760px; margin: 0 auto 56px; text-align: center; }   /* eyebrow and heading centred */
 
 .bstack { --card-h: clamp(480px, calc(100svh - 200px), 660px); display: flex; flex-direction: column; gap: 96px;
   position: relative; container-type: inline-size; }   /* cqw: the text column keeps its full-size width while a card widens */
@@ -48,3 +48,52 @@
   .bcard__ul li { font-size: 16px; }
   .bcard__media { aspect-ratio: 16 / 10; }
 }
+
+/* Card text panel: an icon badge for the benefit, the heading, then the points as rows split by hairlines.
+   A soft mint glow rises from the panel's lower-left corner. */
+.bcard__text { background: radial-gradient(120% 90% at 0% 100%, rgba(118, 221, 172, .16), transparent 60%), #fff; gap: 0; }
+.bcard__icon { display: grid; place-items: center; width: 56px; height: 56px; background: var(--forest); }
+.bcard__icon svg { width: 30px; height: 30px; fill: none; stroke: var(--mint); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.bcard__text .bcard__t { margin-top: 28px; }
+.bcard__text .bcard__ul { margin-top: 32px; gap: 0; }
+.bcard__text .bcard__ul li { align-items: center; padding: 15px 0; border-top: 1px solid #e3e9e5; font-size: 17px; color: var(--ink); }
+.bcard__text .bcard__ul li:last-child { border-bottom: 1px solid #e3e9e5; }
+.bcard__text .bcard__ul svg { margin-top: 0; background: var(--forest); stroke: var(--mint); }
+
+/* Review 4 Dec: a subtle background so the section doesn't look empty: a fine dot grid in Forest green that is
+   strongest at the edges and fades out behind the cards. */
+.members { position: relative; isolation: isolate; }
+.members::before { content: ""; display: block; position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; z-index: -1; pointer-events: none;   /* sticky: the dots stay still on screen while the section scrolls */
+  background-image: radial-gradient(circle, rgba(0, 44, 33, .16) 1px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 35%, #000 100%);
+          mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 35%, #000 100%); }
+/* The heading is always shown in full (no word-by-word reveal) and a little larger, so it isn't skipped */
+.members__head .members-h { font-size: clamp(44px, 5vw, 64px); color: var(--ink); }
+.members__head .eyebrow { display: inline-block; margin-bottom: 6px; }
+@media (max-width: 760px) { .members__head .members-h { font-size: 36px; } .members__head { margin-bottom: 32px; } }
+
+/* Review 4 Dec (2): on desktop the title sticks at the top while the cards stack, and the title + card block is
+   centred on the screen. --m is the space above the title (and below the card). The header stays hidden while
+   the stack is on screen (js/sections/header.js), so nothing covers the title when scrolling back up. */
+@media (min-width: 981px) {
+  .members { --title-h: 96px; --stack-gap: 28px; --mcard-h: clamp(420px, calc(100svh - 260px), 620px);
+    --m: max(16px, calc((100svh - var(--title-h) - var(--stack-gap) - var(--mcard-h)) / 2)); }
+  .members__head { position: sticky; top: var(--m); z-index: 2; height: var(--title-h); margin: 0 auto var(--stack-gap);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .members .bstack { --card-h: var(--mcard-h); }
+  .members .bcard { top: calc(var(--m) + var(--title-h) + var(--stack-gap)); }
+  .members .bind__in { top: calc(var(--m) + var(--title-h) + var(--stack-gap) + var(--mcard-h) / 2 - 48px); }
+}
+/* "a network": the beige band fills in from the left as the section arrives (--hl set by js/sections/members.js) */
+.members-h .hl { background-size: calc(var(--hl, 1) * 100%) .98em; }
+/* Fix: the sticky title has to let go at the same moment as the last card, or the card scrolls up under it.
+   The title's margin box is made to end exactly where the stuck card ends (title + gap + card), and the stack is
+   pulled back up by the card height, so the layout is unchanged but both release together. */
+@media (min-width: 981px) {
+  .members__head { margin-bottom: calc(var(--stack-gap) + var(--mcard-h)); }
+  .members .bstack { margin-top: calc(-1 * var(--mcard-h)); }
+}
+/* Eyebrow sits right on top of the heading */
+.members__head .eyebrow { margin-bottom: 0; }
+.members__head .members-h { line-height: 1.05; }
+

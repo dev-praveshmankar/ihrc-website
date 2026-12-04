@@ -118,10 +118,14 @@
   .prog__img { aspect-ratio: 4 / 5; }
   .teams .programs { margin-top: clamp(40px, 8vh, 72px); }   /* air between the text and the photos; still one screen */
 }
-}
 
 /* Section intro paragraphs: one rule for all sections, 80% of the content width (tablet and desktop; phones use the full width) */
 @media (min-width: 761px) {
   .gath__hint, .record .sec-intro, .teams__intro, .teams__body,
   .inside__grid:has(> .env[hidden]) .inside__p { max-width: 80%; }
 }
+
+/* Corners: every button square (review 4 Dec), cards in Upcoming Events 12px (loaded last so it wins over section rules). */
+.btn, .head__cta, .menu-btn, .ic__google, .ic__send { border-radius: 0; }
+.ucard { border-radius: 12px; }
+:root .btn { border-radius: var(--r-xs); }   /* every button-style link: 4px corners */

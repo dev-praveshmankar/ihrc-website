@@ -8,7 +8,7 @@ const IMG = 'assets/images';
    Wide wordmarks come out shorter, compact marks taller. They render at 66.6% of these widths (56.6% on mobile), and never wider than their cell. */
 export const LOGOS = [
   ['amazon', 'Amazon', 95], ['microsoft', 'Microsoft', 122], ['oracle', 'Oracle', 136], ['walmart', 'Walmart', 117], ['havells', 'Havells', 118],
-  ['techmahindra', 'Tech Mahindra', 105], ['syngene', 'Syngene', 111], ['gehealthcare', 'GE HealthCare', 146], ['commbank', 'Commonwealth Bank', 128]
+  ['techmahindra', 'Tech Mahindra', 105], ['syngene', 'Syngene', 111], ['gehealthcare', 'GE HealthCare', 146], ['commbank', 'Commonwealth Bank', 190]
 ].map(([file, alt, w]) => ({ src: `${IMG}/logos/logo-${file}.svg`, alt, w }));
 
 /* Member benefits: one stacked card each (eyebrow name, heading, points) with a photo on the right (img). */
@@ -41,7 +41,7 @@ export const speakerSrc = (file) => `${IMG}/gatherings/speakers/${file}`;
 
 /* youtube: the video ID from the India HR Community channel that plays in the popup when the card is clicked.
    PLACEHOLDER picks until the final highlight videos are chosen: Conclave 2026 = "Event Highlights & Key Moments",
-   Conclave 2025 = "Richa Singh Interview", Mixer = "HR Mixer - Hyderabad, Dec'25". */
+   Conclave 2025 = "Richa Singh Interview", Mixer 2024 = "Mumbai HR Mixer 2024 - Highlights". */
 export const EDITIONS = [
   { file: 'gatherings-conclave-2026.jpg', pos: '50% 14%', youtube: 'bRnUVI8e1-g', label: 'INDIA HR CONCLAVE 2026', title: 'The Human Edge', watch: 'Watch India HR Conclave 2026', meta: '500+ founders, HR heads & CXOs | 20+ speakers',
     intro: 'As AI takes on more tasks, what remains uniquely human? The Human Edge explored the judgement, empathy and trust that shape leadership, employee wellbeing and the future of work.',
@@ -49,8 +49,25 @@ export const EDITIONS = [
   { file: 'gatherings-conclave-2025.jpg', pos: '50% 40%', youtube: 'IX37EZMgW-k', label: 'INDIA HR CONCLAVE 2025', title: 'Empower. Upskill. Grow.', watch: 'Watch India HR Conclave 2025', meta: '4 April 2025 · Courtyard by Marriott, Bengaluru · 200+ leaders',
     intro: 'Over 200 founders, CXOs and leaders came together for a packed day of conversations that mattered. From shaping personal presence and tackling burnout to building more inclusive, growth-focused workplaces.',
     peopleLabel: 'AWARD WINNERS', people: [['Rajesh Pal', 'Thought Leader of the Year · Head HR, American Air Filter'], ['Aparna Sharma', 'Woman Leader of the Year · Author & HR Thought Leader'], ['Gloria Davis', 'Talent Acquisition Leader Award · MBB Labs'], ['Prabhakar Jaiswal', 'Talent Acquisition Leader Award · Syngene International']] },
-  { file: 'gatherings-mixer-2024.jpg', pos: '50% 62%', youtube: 'l2Ps4ROa5Yk', label: 'INDIA HR MIXER 2025', title: 'India HR Mixer', watch: 'Watch India HR Mixer 2025', meta: 'Mumbai',
+  { file: 'gatherings-mixer-2024.jpg', pos: '50% 62%', youtube: '5vAor18fHLY', label: 'INDIA HR MIXER 2024', title: 'India HR Mixer', watch: 'Watch India HR Mixer 2024', meta: 'Mumbai',
     intro: 'A focused circle of HR and business leaders came together to reflect on what truly supports people at work. From financial wellness to evolving employee expectations, the day was rooted in honest dialogue and meaningful exchange.',
     peopleLabel: 'COMPANIES IN THE ROOM', people: [['Zepto', 'HR Mixer 2024'], ['Borosil', 'HR Mixer 2024'], ['Welspun', 'HR Mixer 2024'], ['Lalit Suri', 'HR Mixer 2024'], ['HCLTech', 'HR Mixer 2024']] }
 ];
+/* Upcoming events (js/sections/upcoming.js). The section and the "Upcoming Events" link in the header (with its
+   blinking dot) only appear while this list has at least one event; empty it ([]) to hide both.
+   where: 'online' shows a video icon, 'venue' a location pin. photo: a file in assets/images/events/speakers/.
+   Content from the Figma file IHRC_InDev (Upcoming Events Section). register: the sign-up link (TODO: real link). */
+export const UPCOMING_EVENTS = [
+  { date: 'Friday, Oct 30', time: '4:00 – 5:00 PM', where: 'online', place: 'Google Meet',
+    title: 'Building a Financially Confident Workforce',
+    desc: 'Real conversations on hidden financial stress, rising salaries, employee benefits, and the big question how far should HR go in supporting financial wellbeing.',
+    register: '#',
+    speakers: [
+      { name: 'Sidhant Garg', role: 'Finance Coach & Top LinkedIn Creator', photo: `${IMG}/events/speakers/sidhant-garg.png` },
+      { name: 'Himanshu Gupta', role: 'Performance & Reward Consultant, HSBC', photo: `${IMG}/events/speakers/himanshu-gupta.png` },
+      { name: 'Krishnan J.', role: 'Founder & CEO, EZIT Club', photo: `${IMG}/events/speakers/krishnan-j.png` },
+      { name: 'Darshani Raorane', role: 'Regional Business Head, Aditya Birla Capital', photo: `${IMG}/events/speakers/darshani-raorane.png` }
+    ] }
+];
+
 export const gatheringSrc = (file, size) => `${IMG}/gatherings/${size}/${file}`;

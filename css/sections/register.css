@@ -1,0 +1,56 @@
+/* REGISTER FOR EVENT (dialog; js/sections/register.js). Earlier Figma version: IHRC_Sept_26_Stakeholder-Internal 6711:40003.
+   A white panel on a blurred Forest backdrop: heading and line, the event it is for, then the four fields in two
+   columns and Cancel / Submit. Phones: one column, rising from the bottom as a sheet. Fields reuse .fl/.in (invite.css). */
+.reg { width: min(720px, calc(100% - 48px)); max-width: none; max-height: calc(100% - 48px); margin: auto; padding: 0; border: 0;
+  background: transparent; color: var(--ink); overflow: visible; }
+.reg::backdrop { background: rgba(0, 21, 15, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html.reg-open { overflow: hidden; }
+
+.reg__box { position: relative; max-height: calc(100vh - 48px); overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; border-radius: 12px; box-shadow: var(--shadow-3); }
+.reg__x { position: absolute; top: 20px; right: 20px; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+  border: 1px solid #e6e6e6; border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; transition: border-color .2s ease; }
+.reg__x:hover { border-color: var(--ink); }
+.reg__x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* Head: the heading and line on a soft-white band with the faint cube pattern, like the 1 Finance section */
+.reg__head { position: relative; padding: 32px 88px 24px 32px; background: var(--paper); border-radius: 12px 12px 0 0; overflow: hidden; }
+.reg__head::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05;
+  background: url("../../assets/images/global/pattern-cubes.svg") right center / 320px auto no-repeat; }
+.reg__t { position: relative; font: 500 28px/1.15 var(--f-head); letter-spacing: -.02em; }
+.reg__p { position: relative; margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--g-600); }
+
+/* The event: its date/time/place pill (same as on the card) and title */
+.reg__event { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 32px; border-bottom: 1px solid #ececec; }
+.reg__ev { font: 600 17px/1.4 var(--f-body); letter-spacing: -.2px; }
+
+.reg__pane { padding: 24px 32px 32px; }
+.reg__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.reg__actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+.reg__actions .btn { min-height: 48px; padding: 0 24px; font-size: 15px; }
+.reg__cancel { background: #fff; border: 1px solid #d2d4d6; color: var(--ink); }
+.reg__cancel:hover { border-color: var(--ink); }
+.reg__submit { min-width: 160px; background: var(--forest); border-color: var(--forest); color: #fff; }
+.reg__submit:hover:not(:disabled) { background: var(--green); border-color: var(--green); }
+.reg__submit:disabled { background: var(--g-100); border-color: var(--g-100); color: var(--g-500); cursor: not-allowed; transform: none; filter: none; }
+.reg__submit svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Sent: the same badge as "Application received", then Done */
+.reg__sent { display: flex; flex-direction: column; align-items: center; padding: 40px 32px 36px; outline: none; }
+.reg__sent .sent__done { margin-top: 28px; }
+.reg[data-step="sent"] .reg__event { align-items: center; text-align: center; border-bottom: 0; padding-bottom: 0; }
+
+@media (max-width: 760px) {
+  .reg { width: 100%; max-height: 100%; margin: auto 0 0; }
+  .reg__box { max-height: 92vh; border-radius: 16px 16px 0 0; }
+  .reg__head { padding: 24px 72px 20px 20px; border-radius: 16px 16px 0 0; }
+  .reg__x { top: 16px; right: 16px; }
+  .reg__t { font-size: 24px; }
+  .reg__p { font-size: 14px; }
+  .reg__event { padding: 16px 20px; }
+  .reg__ev { font-size: 16px; }
+  .reg__pane { padding: 20px 20px 24px; }
+  .reg__form { grid-template-columns: 1fr; gap: 16px; }
+  .reg__actions { flex-direction: column-reverse; }
+  .reg__actions .btn { width: 100%; }
+}

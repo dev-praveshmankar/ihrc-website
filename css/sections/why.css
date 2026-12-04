@@ -25,13 +25,10 @@
 .why__logo:hover { opacity: .8; }
 .why__logo:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
 
-/* IHRC mark as a half circle: the burst is centred on the section's right edge, so only its left half shows, faint
-   on the dark ground, behind the copy. It turns slowly, like the wheel in the invite card. */
+/* Isometric cube grid (assets/images/global/pattern-cubes.svg, white lines) over the whole section at very low
+   strength, with a warm beige glow rising from the bottom. Sits behind the content. */
 .why { position: relative; isolation: isolate; overflow: hidden; }
-.why::after { content: ""; position: absolute; z-index: -1; top: 50%; right: 0; width: min(640px, 48vw); aspect-ratio: 1;
-  translate: 50% -50%; opacity: .14; pointer-events: none;
-  background: url("../../assets/images/global/ihrc-mark.svg") center / contain no-repeat; }
-@media (prefers-reduced-motion: no-preference) {
-  .why::after { animation: why-mark-spin 90s linear infinite; }
-}
-@keyframes why-mark-spin { to { rotate: 360deg; } }
+.why::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .03;
+  background: url("../../assets/images/global/pattern-cubes.svg") left top / 62.354px 108px repeat; }
+.why::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(180deg, transparent 35%, rgba(232, 210, 153, .07) 100%); }

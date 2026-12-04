@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>India HR Community · A community for HR leaders</title>
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#002c21">
 <meta name="description" content="India HR Community: a community for HR leaders, founders and CXOs to connect, learn and exchange ideas for a financially healthier workforce.">
 <link rel="preload" href="assets/fonts/outfit-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,23 +22,23 @@
   <nav class="head__nav" aria-label="Main">
     <a href="#top" class="head__logo"><img src="assets/images/global/ihrc-logo-dark.svg" alt="India HR Community" height="53"></a>
     <div class="head__links">
+      <a class="nl nl--live" href="#upcoming" data-upcoming-link hidden><span class="nl__dot" aria-hidden="true"></span>Upcoming events</a><!-- shown only while UPCOMING_EVENTS has an event -->
       <a class="nl" href="#members" data-nav="members">Member benefits</a>
       <a class="nl" href="#record" data-nav="record">Conversations</a>
       <a class="nl" href="#" hidden>Conclave 2027</a><!-- hidden for now: no Conclave 2027 page yet -->
       <a class="nl" href="#gatherings" data-nav="gatherings">Past events</a>
       <a class="nl" href="#">Blogs</a><!-- TODO: link to the blog page -->
-      <a class="nl" href="#invite">Log in</a>
-      <a class="head__cta" href="#invite">Request an invitation</a>
+      <a class="head__cta" href="#invite">Log In / Sign Up</a><!-- live site: https://indiahrcommunity.com/#signup; here it scrolls to the join card -->
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu</button>
     </div>
   </nav>
   <div class="menu" id="menu" data-menu>
+    <a href="#upcoming" data-upcoming-link hidden>Upcoming events</a>
     <a href="#members">Member benefits</a>
     <a href="#record">Conversations</a>
     <a href="#" hidden>Conclave 2027</a><!-- hidden for now -->
     <a href="#gatherings">Past events</a>
     <a href="#">Blogs</a>
-    <a href="#invite">Log in</a>
   </div>
   <div class="head__prog" aria-hidden="true"><i data-prog></i></div>
 </header>
@@ -54,7 +58,7 @@
         <div class="inside__left">
           <div class="inside__heading">
             <span class="eyebrow eyebrow--mint">WELCOME TO INDIA HR COMMUNITY</span>
-            <h1 class="inside-h">Where HR leaders come together<br class="br-wide"> to <span class="hl">shape better workplaces</span></h1>
+            <h1 class="inside-h">Where HR leaders come together to<br class="br-wide"> <span class="hl">shape better workplaces</span></h1>
           </div>
           <div class="row-ctas">
             <a class="btn btn--mint" href="#invite">Join India HR Community</a>
@@ -104,7 +108,7 @@
   <div class="wrap">
     <div class="members__head">
       <div class="eyebrow eyebrow--green">MEMBER BENEFITS</div>
-      <h2 id="members-h" class="h-xl" data-words>More than just <span class="hl">a network</span></h2>
+      <h2 id="members-h" class="h-xl members-h">More than just <span class="hl">a network</span></h2>
     </div>
     <div class="bstack" data-stack></div>
   </div>
@@ -143,6 +147,15 @@
   </div>
 </section>
 
+<!-- ============ UPCOMING EVENTS (Figma: IHRC_InDev, Upcoming Events Section). Hidden until js/sections/upcoming.js finds
+     at least one event in UPCOMING_EVENTS (js/data/content.js) ============ -->
+<section id="upcoming" class="upc" aria-labelledby="upc-h" hidden>
+  <div class="wrap">
+    <h2 id="upc-h" class="h-xl upc__h" data-words>Upcoming events</h2>
+    <div class="upc__list" data-upcoming data-widen></div>
+  </div>
+</section>
+
 <!-- ============ 1 FINANCE: building a financially healthier workforce ============ -->
 <section id="why" class="why" aria-labelledby="why-h">
   <div class="wrap">
@@ -150,15 +163,15 @@
     <div class="why__grid">
       <div class="why__lead">
         <h2 id="why-h" class="h-xl" data-words>Building a financially <span class="accent">healthier workforce</span></h2>
-        <div class="why__stat">
+        <div class="why__stat" data-reveal>
           <div class="why__num">70<span>%</span></div>
           <p class="why__lbl">of employees report feeling stressed at work due to financial concerns.</p>
         </div>
       </div>
       <div class="why__body">
-        <p>Financial stress doesn't stop at the workplace door. It can affect how employees think, work and make decisions.</p>
-        <p>Through India HR Community, 1&nbsp;Finance brings HR leaders together to make financial wellbeing a meaningful part of employee care.</p>
-        <a href="https://1finance.co.in/" target="_blank" rel="noopener" class="why__link">Know more about 1&nbsp;Finance →</a>
+        <p data-reveal>Financial stress doesn't stop at the workplace door. It can affect how employees think, work and make decisions.</p>
+        <p data-reveal>Through India HR Community, 1&nbsp;Finance brings HR leaders together to make financial wellbeing a meaningful part of employee care.</p>
+        <a href="https://1finance.co.in/" target="_blank" rel="noopener" class="why__link" data-reveal>Know more about 1&nbsp;Finance →</a>
       </div>
     </div>
   </div>
@@ -194,14 +207,15 @@
   <div class="wrap invite__wrap">
     <div class="ic">
       <div class="ic__side">
-        <h3 class="ic__h">Your membership benefits</h3>
+        <p class="ic__pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="9.5" r="2.2"/><circle cx="18.5" cy="9.5" r="2.2"/><path d="M6.5 19c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2M2 18.5c0-2.3 1.6-4 3.8-4.2M22 18.5c0-2.3-1.6-4-3.8-4.2"/></svg>India HR Community</p>
+        <h3 class="ic__h">Your membership <span class="ic__hl">benefits</span></h3>
         <ul class="ic__list">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.6 2.7-6 6-6 1.3 0 2.5.4 3.4 1"/><path d="M17.5 13.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.3 1.2.4-2.6-1.9-1.8 2.6-.4z"/></svg>A trusted space with verified members</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12M12 8S10.5 4 8.2 4.3C6.4 4.6 6.6 7.4 8.6 8M12 8s1.5-4 3.8-3.7c1.8.3 1.6 3.1-.4 3.7"/></svg>Earn points for your time &amp; contributions</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.2"/><path d="M6.5 9.5h1M16.5 14.5h1"/></svg>Redeem via UPI, vouchers, lounge access</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M12 11.6l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg>Priority access to conclaves &amp; events</li>
         </ul>
-        <div class="burst-box" aria-hidden="true"><svg class="burst" viewBox="0 0 600 600"><g class="burst__spin"><g class="burst__ray" style="--i:0"><line x1="300.0" y1="200.0" x2="300.0" y2="85.0" stroke="#0b7443"/><line class="burst__hole" x1="300.0" y1="200.0" x2="300.0" y2="85.0"/><circle cx="300.0" cy="38.0" r="17" stroke="#0b7443"/></g><g class="burst__ray" style="--i:1"><line x1="325.9" y1="203.4" x2="355.6" y2="92.3" stroke="#0e7645"/><line class="burst__hole" x1="325.9" y1="203.4" x2="355.6" y2="92.3"/><circle cx="367.8" cy="46.9" r="17" stroke="#0e7645"/></g><g class="burst__ray" style="--i:2"><line x1="350.0" y1="213.4" x2="407.5" y2="113.8" stroke="#157b4b"/><line class="burst__hole" x1="350.0" y1="213.4" x2="407.5" y2="113.8"/><circle cx="431.0" cy="73.1" r="17" stroke="#157b4b"/></g><g class="burst__ray" style="--i:3"><line x1="370.7" y1="229.3" x2="452.0" y2="148.0" stroke="#218454"/><line class="burst__hole" x1="370.7" y1="229.3" x2="452.0" y2="148.0"/><circle cx="485.3" cy="114.7" r="17" stroke="#218454"/></g><g class="burst__ray" style="--i:4"><line x1="386.6" y1="250.0" x2="486.2" y2="192.5" stroke="#309060"/><line class="burst__hole" x1="386.6" y1="250.0" x2="486.2" y2="192.5"/><circle cx="526.9" cy="169.0" r="17" stroke="#309060"/></g><g class="burst__ray" style="--i:5"><line x1="396.6" y1="274.1" x2="507.7" y2="244.4" stroke="#419d6e"/><line class="burst__hole" x1="396.6" y1="274.1" x2="507.7" y2="244.4"/><circle cx="553.1" cy="232.2" r="17" stroke="#419d6e"/></g><g class="burst__ray" style="--i:6"><line x1="400.0" y1="300.0" x2="515.0" y2="300.0" stroke="#54ab7e"/><line class="burst__hole" x1="400.0" y1="300.0" x2="515.0" y2="300.0"/><circle cx="562.0" cy="300.0" r="17" stroke="#54ab7e"/></g><g class="burst__ray" style="--i:7"><line x1="396.6" y1="325.9" x2="507.7" y2="355.6" stroke="#68b98d"/><line class="burst__hole" x1="396.6" y1="325.9" x2="507.7" y2="355.6"/><circle cx="553.1" cy="367.8" r="17" stroke="#68b98d"/></g><g class="burst__ray" style="--i:8"><line x1="386.6" y1="350.0" x2="486.2" y2="407.5" stroke="#79c69b"/><line class="burst__hole" x1="386.6" y1="350.0" x2="486.2" y2="407.5"/><circle cx="526.9" cy="431.0" r="17" stroke="#79c69b"/></g><g class="burst__ray" style="--i:9"><line x1="370.7" y1="370.7" x2="452.0" y2="452.0" stroke="#88d2a7"/><line class="burst__hole" x1="370.7" y1="370.7" x2="452.0" y2="452.0"/><circle cx="485.3" cy="485.3" r="17" stroke="#88d2a7"/></g><g class="burst__ray" style="--i:10"><line x1="350.0" y1="386.6" x2="407.5" y2="486.2" stroke="#94dbb0"/><line class="burst__hole" x1="350.0" y1="386.6" x2="407.5" y2="486.2"/><circle cx="431.0" cy="526.9" r="17" stroke="#94dbb0"/></g><g class="burst__ray" style="--i:11"><line x1="325.9" y1="396.6" x2="355.6" y2="507.7" stroke="#9be0b6"/><line class="burst__hole" x1="325.9" y1="396.6" x2="355.6" y2="507.7"/><circle cx="367.8" cy="553.1" r="17" stroke="#9be0b6"/></g><g class="burst__ray" style="--i:0"><line x1="300.0" y1="400.0" x2="300.0" y2="515.0" stroke="#9ee2b8"/><line class="burst__hole" x1="300.0" y1="400.0" x2="300.0" y2="515.0"/><circle cx="300.0" cy="562.0" r="17" stroke="#9ee2b8"/></g><g class="burst__ray" style="--i:1"><line x1="274.1" y1="396.6" x2="244.4" y2="507.7" stroke="#9be0b6"/><line class="burst__hole" x1="274.1" y1="396.6" x2="244.4" y2="507.7"/><circle cx="232.2" cy="553.1" r="17" stroke="#9be0b6"/></g><g class="burst__ray" style="--i:2"><line x1="250.0" y1="386.6" x2="192.5" y2="486.2" stroke="#94dbb0"/><line class="burst__hole" x1="250.0" y1="386.6" x2="192.5" y2="486.2"/><circle cx="169.0" cy="526.9" r="17" stroke="#94dbb0"/></g><g class="burst__ray" style="--i:3"><line x1="229.3" y1="370.7" x2="148.0" y2="452.0" stroke="#88d2a7"/><line class="burst__hole" x1="229.3" y1="370.7" x2="148.0" y2="452.0"/><circle cx="114.7" cy="485.3" r="17" stroke="#88d2a7"/></g><g class="burst__ray" style="--i:4"><line x1="213.4" y1="350.0" x2="113.8" y2="407.5" stroke="#79c79b"/><line class="burst__hole" x1="213.4" y1="350.0" x2="113.8" y2="407.5"/><circle cx="73.1" cy="431.0" r="17" stroke="#79c79b"/></g><g class="burst__ray" style="--i:5"><line x1="203.4" y1="325.9" x2="92.3" y2="355.6" stroke="#68b98d"/><line class="burst__hole" x1="203.4" y1="325.9" x2="92.3" y2="355.6"/><circle cx="46.9" cy="367.8" r="17" stroke="#68b98d"/></g><g class="burst__ray" style="--i:6"><line x1="200.0" y1="300.0" x2="85.0" y2="300.0" stroke="#55ab7e"/><line class="burst__hole" x1="200.0" y1="300.0" x2="85.0" y2="300.0"/><circle cx="38.0" cy="300.0" r="17" stroke="#55ab7e"/></g><g class="burst__ray" style="--i:7"><line x1="203.4" y1="274.1" x2="92.3" y2="244.4" stroke="#419d6e"/><line class="burst__hole" x1="203.4" y1="274.1" x2="92.3" y2="244.4"/><circle cx="46.9" cy="232.2" r="17" stroke="#419d6e"/></g><g class="burst__ray" style="--i:8"><line x1="213.4" y1="250.0" x2="113.8" y2="192.5" stroke="#309060"/><line class="burst__hole" x1="213.4" y1="250.0" x2="113.8" y2="192.5"/><circle cx="73.1" cy="169.0" r="17" stroke="#309060"/></g><g class="burst__ray" style="--i:9"><line x1="229.3" y1="229.3" x2="148.0" y2="148.0" stroke="#218454"/><line class="burst__hole" x1="229.3" y1="229.3" x2="148.0" y2="148.0"/><circle cx="114.7" cy="114.7" r="17" stroke="#218454"/></g><g class="burst__ray" style="--i:10"><line x1="250.0" y1="213.4" x2="192.5" y2="113.8" stroke="#157b4b"/><line class="burst__hole" x1="250.0" y1="213.4" x2="192.5" y2="113.8"/><circle cx="169.0" cy="73.1" r="17" stroke="#157b4b"/></g><g class="burst__ray" style="--i:11"><line x1="274.1" y1="203.4" x2="244.4" y2="92.3" stroke="#0e7645"/><line class="burst__hole" x1="274.1" y1="203.4" x2="244.4" y2="92.3"/><circle cx="232.2" cy="46.9" r="17" stroke="#0e7645"/></g></g></svg></div>
+        <div class="burst-box" aria-hidden="true"><svg class="burst" viewBox="0 0 600 600"><defs><linearGradient id="burstInk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#c9f2dc" stop-opacity=".85"/></linearGradient><mask id="burstMask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="600"><g class="burst__ray" style="--i:0"><line x1="300.0" y1="200.0" x2="300.0" y2="85.0" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="300.0" y1="200.0" x2="300.0" y2="85.0"/><circle cx="300.0" cy="38.0" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:1"><line x1="325.9" y1="203.4" x2="355.6" y2="92.3" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="325.9" y1="203.4" x2="355.6" y2="92.3"/><circle cx="367.8" cy="46.9" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:2"><line x1="350.0" y1="213.4" x2="407.5" y2="113.8" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="350.0" y1="213.4" x2="407.5" y2="113.8"/><circle cx="431.0" cy="73.1" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:3"><line x1="370.7" y1="229.3" x2="452.0" y2="148.0" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="370.7" y1="229.3" x2="452.0" y2="148.0"/><circle cx="485.3" cy="114.7" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:4"><line x1="386.6" y1="250.0" x2="486.2" y2="192.5" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="386.6" y1="250.0" x2="486.2" y2="192.5"/><circle cx="526.9" cy="169.0" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:5"><line x1="396.6" y1="274.1" x2="507.7" y2="244.4" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="396.6" y1="274.1" x2="507.7" y2="244.4"/><circle cx="553.1" cy="232.2" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:6"><line x1="400.0" y1="300.0" x2="515.0" y2="300.0" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="400.0" y1="300.0" x2="515.0" y2="300.0"/><circle cx="562.0" cy="300.0" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:7"><line x1="396.6" y1="325.9" x2="507.7" y2="355.6" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="396.6" y1="325.9" x2="507.7" y2="355.6"/><circle cx="553.1" cy="367.8" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:8"><line x1="386.6" y1="350.0" x2="486.2" y2="407.5" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="386.6" y1="350.0" x2="486.2" y2="407.5"/><circle cx="526.9" cy="431.0" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:9"><line x1="370.7" y1="370.7" x2="452.0" y2="452.0" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="370.7" y1="370.7" x2="452.0" y2="452.0"/><circle cx="485.3" cy="485.3" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:10"><line x1="350.0" y1="386.6" x2="407.5" y2="486.2" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="350.0" y1="386.6" x2="407.5" y2="486.2"/><circle cx="431.0" cy="526.9" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:11"><line x1="325.9" y1="396.6" x2="355.6" y2="507.7" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="325.9" y1="396.6" x2="355.6" y2="507.7"/><circle cx="367.8" cy="553.1" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:0"><line x1="300.0" y1="400.0" x2="300.0" y2="515.0" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="300.0" y1="400.0" x2="300.0" y2="515.0"/><circle cx="300.0" cy="562.0" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:1"><line x1="274.1" y1="396.6" x2="244.4" y2="507.7" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="274.1" y1="396.6" x2="244.4" y2="507.7"/><circle cx="232.2" cy="553.1" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:2"><line x1="250.0" y1="386.6" x2="192.5" y2="486.2" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="250.0" y1="386.6" x2="192.5" y2="486.2"/><circle cx="169.0" cy="526.9" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:3"><line x1="229.3" y1="370.7" x2="148.0" y2="452.0" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="229.3" y1="370.7" x2="148.0" y2="452.0"/><circle cx="114.7" cy="485.3" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:4"><line x1="213.4" y1="350.0" x2="113.8" y2="407.5" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="213.4" y1="350.0" x2="113.8" y2="407.5"/><circle cx="73.1" cy="431.0" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:5"><line x1="203.4" y1="325.9" x2="92.3" y2="355.6" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="203.4" y1="325.9" x2="92.3" y2="355.6"/><circle cx="46.9" cy="367.8" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:6"><line x1="200.0" y1="300.0" x2="85.0" y2="300.0" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="200.0" y1="300.0" x2="85.0" y2="300.0"/><circle cx="38.0" cy="300.0" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:7"><line x1="203.4" y1="274.1" x2="92.3" y2="244.4" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="203.4" y1="274.1" x2="92.3" y2="244.4"/><circle cx="46.9" cy="232.2" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:8"><line x1="213.4" y1="250.0" x2="113.8" y2="192.5" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="213.4" y1="250.0" x2="113.8" y2="192.5"/><circle cx="73.1" cy="169.0" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:9"><line x1="229.3" y1="229.3" x2="148.0" y2="148.0" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="229.3" y1="229.3" x2="148.0" y2="148.0"/><circle cx="114.7" cy="114.7" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:10"><line x1="250.0" y1="213.4" x2="192.5" y2="113.8" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="250.0" y1="213.4" x2="192.5" y2="113.8"/><circle cx="169.0" cy="73.1" r="17" stroke="#fff"/></g><g class="burst__ray" style="--i:11"><line x1="274.1" y1="203.4" x2="244.4" y2="92.3" stroke="#fff"/><line class="burst__hole" stroke="#000" x1="274.1" y1="203.4" x2="244.4" y2="92.3"/><circle cx="232.2" cy="46.9" r="17" stroke="#fff"/></g></mask></defs><g class="burst__spin"><rect width="600" height="600" fill="url(#burstInk)" mask="url(#burstMask)"/></g></svg></div>
       </div>
       <!-- Right: the join flow, in one card (no page change). data-step on .ic__main switches the pane (no step bar: showing the process could put people off):
            login (Continue with Google) -> details (company, designation, phone) -> sent.
@@ -210,7 +224,9 @@
       <div class="ic__main" data-join data-step="login">
         <div class="pane pane--login" data-pane="login">
           <h2 id="invite-h" class="ic__title ic__title--login">Log in or sign up to join the community</h2>
+          <p class="ic__sub">Get access to exclusive benefits, rewards and events.</p>
           <button type="button" class="ic__google" data-google-login><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button>
+          <p class="ic__foot ic__foot--login"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8.5" rx="1.8"/><path d="M6.8 9V6.6a3.2 3.2 0 0 1 6.4 0V9"/></svg><span>Verified-only community <span aria-hidden="true">·</span> No membership fees</span></p>
         </div>
 
         <div class="pane pane--details" data-pane="details" hidden>
@@ -227,19 +243,50 @@
         </div>
 
         <div class="pane pane--sent" data-pane="sent" data-sent role="status" hidden>
-          <div class="sent__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="sent__ring" cx="26" cy="26" r="23"/><path class="sent__tick" d="M15 27 l7.5 7.5 L37.5 19"/></svg></div>
+          <div class="sent__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><path class="sent__badge" d="M47.76 26.00 Q50.84 32.66 44.84 36.88 Q44.19 44.19 36.88 44.84 Q32.66 50.84 26.00 47.76 Q19.34 50.84 15.12 44.84 Q7.81 44.19 7.16 36.88 Q1.16 32.66 4.24 26.00 Q1.16 19.34 7.16 15.12 Q7.81 7.81 15.12 7.16 Q19.34 1.16 26.00 4.24 Q32.66 1.16 36.88 7.16 Q44.19 7.81 44.84 15.12 Q50.84 19.34 47.76 26.00 Z"/><path class="sent__tick" d="M17 26.5 l6 6 L35.5 20"/></svg></div>
           <div class="sent__t">Application received.</div>
           <p class="sent__p">Our team verifies every member personally. We will let you know on your email once your seat is confirmed.</p>
+          <button type="button" class="btn sent__done" data-join-done>Done</button>
         </div>
 
         <p class="ic__terms" data-terms>By continuing, you agree to our <a href="#">Terms of Membership</a>, <a href="#">Privacy Policy</a> &amp; <a href="#">Community Rules</a>.</p>
-        <p class="ic__foot">Verified-only community <span aria-hidden="true">·</span> No membership fees</p>
       </div>
     </div>
   </div>
 </section>
 
 </main>
+
+<!-- ============ REGISTER FOR EVENT (dialog, opened by an Upcoming event's Register button) ============ -->
+<dialog class="reg" data-reg aria-labelledby="reg-h">
+  <div class="reg__box">
+    <button type="button" class="reg__x" data-reg-close aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    <div class="reg__head">
+      <h2 id="reg-h" class="reg__t">Register for Event</h2>
+      <p class="reg__p">Join HR leaders for meaningful conversations, insights, and peer exchange.</p>
+    </div>
+    <div class="reg__event" data-reg-event></div>
+
+    <div class="reg__pane" data-reg-pane="form">
+      <form class="reg__form" aria-label="Register for Event" data-reg-form novalidate>
+        <label class="fl"><span>Full Name <span class="fl__req" aria-hidden="true">*</span></span><input class="in" type="text" name="name" required aria-required="true" autocomplete="name" placeholder="Priya Sharma"></label>
+        <label class="fl"><span>Company Name <span class="fl__req" aria-hidden="true">*</span></span><input class="in" type="text" name="company" required aria-required="true" autocomplete="organization" placeholder="ABC Technologies Pvt. Ltd."></label>
+        <label class="fl"><span>Phone Number <span class="fl__req" aria-hidden="true">*</span></span>
+          <span class="in in--phone"><span class="in__cc">+91</span><input type="tel" name="phone" required aria-required="true" autocomplete="tel-national" inputmode="numeric" maxlength="10" placeholder="98XXXXXXX10"></span></label>
+        <label class="fl"><span>Email Address <span class="fl__req" aria-hidden="true">*</span></span><input class="in" type="email" name="email" required aria-required="true" autocomplete="email" placeholder="priya.sharma@google.com"></label>
+        <div class="reg__actions">
+          <button type="button" class="btn reg__cancel" data-reg-close>Cancel</button>
+          <button type="submit" class="btn reg__submit" data-reg-submit disabled>Submit <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="reg__pane reg__sent" data-reg-pane="sent" role="status" hidden>
+      <div class="sent__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><path class="sent__badge" d="M47.76 26.00 Q50.84 32.66 44.84 36.88 Q44.19 44.19 36.88 44.84 Q32.66 50.84 26.00 47.76 Q19.34 50.84 15.12 44.84 Q7.81 44.19 7.16 36.88 Q1.16 32.66 4.24 26.00 Q1.16 19.34 7.16 15.12 Q7.81 7.81 15.12 7.16 Q19.34 1.16 26.00 4.24 Q32.66 1.16 36.88 7.16 Q44.19 7.81 44.84 15.12 Q50.84 19.34 47.76 26.00 Z"/><path class="sent__tick" d="M17 26.5 l6 6 L35.5 20"/></svg></div>
+      <button type="button" class="btn sent__done" data-reg-close>Done</button>
+    </div>
+  </div>
+</dialog>
 
 <!-- ============ FLOATING CONCLAVE PILL ============ -->
 <a href="#" class="pill" data-pill tabindex="-1" aria-hidden="true">
@@ -254,9 +301,9 @@
     <div class="foot__grid">
       <div>
         <img src="assets/images/global/ihrc-logo-dark.svg" alt="India HR Community" height="52">
-        <div class="foot__by">An initiative by <img src="assets/images/global/1finance-logo.svg" alt="1 Finance" height="20"></div>
+        <div class="foot__by">An initiative by <a href="https://1finance.co.in/" target="_blank" rel="noopener"><img src="assets/images/global/1finance-logo.svg" alt="1 Finance (opens in a new tab)" height="20"></a></div>
       </div>
-      <div><div class="foot__h">EVENTS</div><ul class="foot__ul"><li hidden><a href="#">HR Conclave 2027</a></li><!-- hidden for now: no Conclave 2027 page yet --><li><a href="#gatherings">HR Conclave 2026</a></li><li><a href="#gatherings">HR Conclave 2025</a></li><li><a href="#gatherings">HR Mixer 2025</a></li></ul></div>
+      <div><div class="foot__h">EVENTS</div><ul class="foot__ul"><li hidden><a href="#">HR Conclave 2027</a></li><!-- hidden for now: no Conclave 2027 page yet --><li><a href="#gatherings">HR Conclave 2026</a></li><li><a href="#gatherings">HR Conclave 2025</a></li><li><a href="#gatherings">HR Mixer 2024</a></li></ul></div>
       <div><div class="foot__h">COMMUNITY</div><ul class="foot__ul"><li><a href="#invite">Request an invitation</a></li><li><a href="#">Community Rules</a></li><li><a href="#">Terms of Membership</a></li></ul></div>
       <div><div class="foot__h">CONTACT</div><ul class="foot__ul"><li><a href="mailto:connect@indiahrcommunity.com">connect@indiahrcommunity.com</a></li><li><a href="tel:+918850358936">+91-8850358936</a></li></ul></div>
       <div><div class="foot__h">FIND US ON</div><div class="foot__social">
@@ -265,7 +312,7 @@
         <a href="https://www.linkedin.com/company/india-hr-community/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="3" fill="#0A66C2"/><path fill="#fff" d="M9.4 13h3.5v11H9.4V13Zm1.75-5.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM14.9 13h3.35v1.5h.05c.47-.88 1.6-1.8 3.3-1.8 3.53 0 4.18 2.32 4.18 5.34V24h-3.5v-5.3c0-1.26-.02-2.9-1.76-2.9-1.77 0-2.04 1.38-2.04 2.8V24h-3.5V13Z"/></svg></a>
       </div></div>
     </div>
-    <div class="foot__base"><span>© 2026 1finance.co.in. All Rights Reserved.</span><span>SEBI RIA Registration No: INA000017523 | 1 Finance Private Limited</span><span><a href="#">Privacy Policy</a> · <a href="#">Community Rules</a></span></div>
+    <div class="foot__base"><span>© 2026 <a href="https://1finance.co.in/" target="_blank" rel="noopener">1finance.co.in</a>. All Rights Reserved.</span><span>SEBI RIA Registration No: INA000017523 | 1 Finance Private Limited</span><span><a href="#">Privacy Policy</a> · <a href="#">Community Rules</a></span></div>
   </div>
 </footer>
 
