@@ -3,7 +3,8 @@
    css/sections/members.css). As the next card slides up over it, the covered card shrinks to 85%; once it is half
    covered it also blurs and fades, so it sinks away behind the new one. Each card also starts 10% narrower and widens to
    full as it rises into place, and a bar indicator on the left marks the current card. Tied to the scroll, reversible.
-   Desktop only. */
+   Review 8 Dec: the stacking (shrink, blur, fade) now runs on phones too (not tablet); the widening and the bar
+   indicator stay desktop only. */
 import { gsap, ScrollTrigger, MQ } from '../lib/motion.js';
 import { $ } from '../lib/dom.js';
 import { REASONS } from '../data/content.js';
@@ -76,6 +77,11 @@ export function initMembers() {
         scrollTrigger: { trigger: card, start: 'top bottom', end: () => `top ${parseFloat(getComputedStyle(card).top)}px`, scrub: true, invalidateOnRefresh: true }
       });
     });
+    return () => gsap.set(cards, { clearProps: 'width' });
+  });
+
+  // desktop and phones (tablet keeps the flat list)
+  gsap.matchMedia().add(`${MQ.motionOk} and (min-width: 981px), ${MQ.motionOk} and (max-width: 760px)`, () => {
     // Each card (but the last) shrinks to 85% while the next one travels from the bottom of the screen to the sticky
     // spot. It stays sharp until the next card has covered half of it; only then does it blur and fade.
     const stickTop = (card) => parseFloat(getComputedStyle(card).top);
@@ -91,6 +97,6 @@ export function initMembers() {
           scrub: true, invalidateOnRefresh: true }
       });
     });
-    return () => gsap.set(cards, { clearProps: 'transform,opacity,filter,width' });
+    return () => gsap.set(cards, { clearProps: 'transform,opacity,filter' });
   });
 }

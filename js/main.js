@@ -3,6 +3,7 @@ import { ScrollTrigger, prefersReducedMotion } from './lib/motion.js';
 import { initSmoothScroll, smoothScrollTo } from './lib/smooth.js';
 import { initHeader } from './sections/header.js';
 import { initDoor } from './sections/door.js';
+import { initSound } from './sections/sound.js';
 import { initNumbers } from './sections/numbers.js';
 import { initLogos } from './sections/logos.js';
 import { initUpcoming } from './sections/upcoming.js';
@@ -21,6 +22,7 @@ import { initWiden } from './sections/widen.js';
 initInvite();      // listens for picks, so it starts before Off the record
 initHeader();
 initDoor();
+initSound();
 initNumbers();
 initLogos();
 initRegister();

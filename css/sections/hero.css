@@ -177,3 +177,17 @@
 .hero-by img { height: 22px; width: auto; }
 .hero-by:hover { opacity: .8; }
 .hero-by:focus-visible { outline: 2px solid var(--mint); outline-offset: 6px; }
+
+/* Review 8 Dec: sound on/off for the background film. A transparent round button (thin white outline, frosted
+   glass) in the film's bottom-right corner; muted by default, the icon shows the current state (js/sections/sound.js). */
+.sound-btn { position: absolute; right: 24px; bottom: 24px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px;
+  padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .2s ease, border-color .2s ease; }
+.sound-btn:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .8); }
+.sound-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.sound-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sound-btn__on { display: none; }
+.sound-btn[aria-pressed="true"] .sound-btn__on { display: block; }
+.sound-btn[aria-pressed="true"] .sound-btn__off { display: none; }
+@media (max-width: 760px) { .sound-btn { right: 16px; bottom: 16px; width: 40px; height: 40px; } .sound-btn svg { width: 18px; height: 18px; } }
+.inside--video .inside__heading .eyebrow { border-radius: var(--r-xs); }   /* Review 9 Dec (artifact comment): the white "Welcome to India HR Community" band gets 4px corners */

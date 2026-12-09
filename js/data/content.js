@@ -8,7 +8,7 @@ const IMG = 'assets/images';
    Wide wordmarks come out shorter, compact marks taller. They render at 66.6% of these widths (56.6% on mobile), and never wider than their cell. */
 export const LOGOS = [
   ['amazon', 'Amazon', 95], ['microsoft', 'Microsoft', 122], ['oracle', 'Oracle', 136], ['walmart', 'Walmart', 117], ['havells', 'Havells', 118],
-  ['techmahindra', 'Tech Mahindra', 105], ['syngene', 'Syngene', 111], ['gehealthcare', 'GE HealthCare', 146], ['commbank', 'Commonwealth Bank', 190]
+  ['techmahindra', 'Tech Mahindra', 105], ['syngene', 'Syngene', 111], ['gehealthcare', 'GE HealthCare', 146], ['commbank', 'Commonwealth Bank', 170]
 ].map(([file, alt, w]) => ({ src: `${IMG}/logos/logo-${file}.svg`, alt, w }));
 
 /* Member benefits: one stacked card each (eyebrow name, heading, points) with a photo on the right (img). */
@@ -71,3 +71,35 @@ export const UPCOMING_EVENTS = [
 ];
 
 export const gatheringSrc = (file, size) => `${IMG}/gatherings/${size}/${file}`;
+
+/* Blogs page (blogs.html): the posts listed on the live https://indiahrcommunity.com/blogs (9 Dec 2026), newest first.
+   Copy and spellings exactly as live. img: the author's photo the live card shows. thumb: the card picture (Review 9 Dec: every post; one without its own gets the next of THUMBS). date: YYYY-MM-DD (for the filters).
+   badge, tags, bio, body (paragraphs): the details page (blog.html), copied from the live post. Review 9 Dec: one details page only,
+   so every card opens blog.html, which shows the first post. live: the post's address on the live site. */
+const BLOG = 'https://indiahrcommunity.com/blog/';
+const CDN = 'https://d3eaaex9d02d1j.cloudfront.net/Website_ihrc/users/';
+const THUMBS = ['blog-thumb-1.webp', 'blog-thumb-2.png', 'blog-thumb-3.png'].map((f) => `${IMG}/blogs/${f}`);   // Review 9 Dec: every post has a picture; posts without their own reuse these in turn
+export const BLOGS = [
+  { title: 'HR Doesn\'t End at Recruitment: Understanding the Employee Lifecycle', name: 'Aditya Pradhan', role: 'Human Capital Associate', company: 'Mahindra Finance',   /* Review 9 Dec: company as given by the user (live site: NA) */ date: '2026-11-16', slug: 'hr-doesn-t-end-at-recruitment-understanding-the-employee-lifecycle', badge: 'Founding Member', tags: ['Talent Acquisition', 'HR Operations'],
+    bio: 'Building people functions, shaping HR foundations and driving talent initiatives. Experienced in Talent Acquisition, HR Operations and HR setup.',
+    body: [
+      'When I began my career in Human Resources, my understanding of the profession was largely centred around recruitment. Sourcing candidates, screening profiles, coordinating interviews, maintaining trackers and facilitating offer closures formed a significant part of my early professional experience.',
+      'Over time, however, my exposure to different dimensions of HR changed the way I looked at the profession.',
+      'HR is about people, not just processes.',
+      'One of my biggest learnings came from employee engagement activities. Even something as simple as planning food arrangements for an employee gathering required us to understand individual preferences and dietary requirements.',
+      'I realized that a decision which might seem minor from an administrative perspective could significantly affect someone\'s experience. Making sure that different dietary preferences were considered taught me to look beyond headcounts and arrangements and think about the individuals behind them.',
+      'Another important learning came from handling employee concerns.',
+      'I understood that an HR professional must listen patiently, remain neutral and approach situations with empathy. An employee approaching HR with a concern is not merely raising an administrative request; they are placing their trust in someone to listen and help them navigate the situation.',
+      'Sometimes, the responsibility involves going beyond the immediate task, understanding the concern and making a genuine effort to find a solution.',
+      'The employee lifecycle does not end with recruitment, nor does the responsibility of HR begin and end with a checklist.',
+      'It extends across onboarding, employee documentation, engagement, employee support, benefits coordination and separation. Each stage requires a different perspective, but the underlying responsibility remains the same: understanding people and ensuring that processes serve them effectively.',
+      'I also believe that people management begins even before someone becomes an employee. A candidate in the recruitment pipeline is already interacting with the organisation through HR. The way we communicate, provide updates and manage expectations can influence that individual\'s perception of the workplace.',
+      'Looking back, my professional journey has taught me that HR is not simply about conducting interviews, maintaining spreadsheets or organizing engagement activities. It is about bringing people and processes together, balancing organsational requirements with individual needs, and approaching every interaction with responsibility.',
+      'Because ultimately, behind every HR process, there is a person. And remembering that makes all the difference.'
+    ], thumb: `${IMG}/blogs/blog-thumb-1.webp`, img: '2311/profile-1794510884848368431.jpg' },
+  { title: 'HRBP role vs Real-time', name: 'anurag kaushik', role: 'Regional Business -HR', company: 'Mahindra Finance', date: '2026-11-03', slug: 'hrbp-role-vs-real-time', thumb: `${IMG}/blogs/blog-thumb-2.png`, img: '2751/profile-1793432169121943967.jpg' },
+  { title: 'HR is Not Just about Policies, Its About People', name: 'SATYAJIT NATH', role: 'Cheif HR Manager', company: 'Shivajyoti Conpro Private Limited', date: '2026-10-28', slug: 'hr-is-not-just-about-policies-its-about-people', thumb: `${IMG}/blogs/blog-thumb-3.png`, img: '2478/profile-1793170504038059433.jpg' },
+  { title: 'Technology and the Future of Work:', name: 'Kaustav Bhowmick', role: 'Corporate HR', company: 'Mallcom India Limited', date: '2026-10-26', slug: 'technology-and-the-future-of-work', img: '1453/profile-1790750904922674521.jpg' },
+  { title: 'Can we be honest about exit interviews for a minute?', name: 'Gururaj G', role: 'AVP HRBP', company: 'Edelweiss Asset Management', date: '2026-09-24', slug: 'can-we-be-honest-about-exit-interviews-for-a-minute', img: '1222/profile-1789655546600243978.jpg' },
+  { title: 'Productivity, Learning and Career Growth', name: 'Anjali Vengurlekar', role: 'Lead HR', company: 'JSW Infrastructure Ltd', date: '2026-09-22', slug: 'productivity-learning-and-career-growth', img: '1123/profile-1789643932349961977.jpg' }
+].map((b, i) => ({ ...b, href: 'blog.html', live: BLOG + b.slug, img: CDN + b.img, thumb: b.thumb || THUMBS[i % THUMBS.length] }));

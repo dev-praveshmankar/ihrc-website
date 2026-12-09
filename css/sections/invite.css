@@ -86,7 +86,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .sent__badge { animation: none; } .sent__tick { animation: none; stroke-dashoffset: 0; } }
 
-/* Tablet and phone: panels stack, the form first */
+/* Tablet and phone: panels stack. Tablet: the form first. Phones (Review 8 Dec): page order, benefits first. */
 @media (max-width: 980px) {
   .ic { grid-template-columns: 1fr; }
   .ic__main { order: -1; }
@@ -181,3 +181,17 @@
 .burst-box { height: clamp(155px, 23.5vh, 215px); }
 :root .ic__google { border-radius: var(--r-xs); }   /* the Google button keeps soft 4px corners */
 :root .ic { border-radius: var(--r-xs); overflow: hidden; }   /* sign-in card: 4px corners on both panels */
+/* Review 8 Dec (trial): on phones the wheel and its box are about 19% smaller (10%, then 10% again) */
+@media (max-width: 760px) {
+  .burst { width: min(392px, 85%); }
+  .burst-box { height: clamp(126px, 19vh, 175px); }
+  .ic__side { padding: 16px 16px 0; }   /* Review 8 Dec: benefits panel padding on phones */
+  .ic__terms { margin-top: 48px; }
+  :root .ic__main .ic__sub { font-size: 12px; }   /* Review 8 Dec: sign-in subline 12px on phones */
+  .ic__list li { font-size: 14px; }   /* Review 8 Dec: benefit points 14px on phones */
+  /* "Verified-only community" and "No membership fees" on two centred lines, without the dot or the lock */
+  .ic__foot--login .ic__foot-txt { display: flex; flex-direction: column; align-items: center; }
+  .ic__foot--login span.ic__foot-dot[aria-hidden], .ic__foot--login svg { display: none; }   /* no dot and no lock: just the two lines, centred */
+}
+@media (max-width: 760px) { .ic__main { order: 0; } }   /* phones: benefits first, the form under them */
+.burst { top: -12px; }   /* Review 8 Dec: the wheel sits a little higher, so more of it shows above the card foot */

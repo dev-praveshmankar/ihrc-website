@@ -1,5 +1,5 @@
 /* PAST GATHERINGS */
-.gath { background: var(--paper); overflow: hidden; overflow: clip; }   /* cards rising from below (js) never draw over the next section */
+.gath { background: #fff; overflow: hidden; overflow: clip; }   /* cards rising from below (js) never draw over the next section */
 .gath > .wrap:first-child { padding-top: var(--section-y); padding-bottom: var(--section-y); }
 .gath__hint { max-width: 640px; font-size: var(--fs-body-l); line-height: 1.6; color: var(--g-600); font-weight: 300; text-wrap: pretty; }   /* same size and width as the other section intros */
 .gath .sec-head { row-gap: 24px; }
@@ -111,3 +111,7 @@
 @media (max-width: 760px) { .ev__play { width: 44px; height: 44px; margin: -22px 0 0 -22px; } .ev__play svg { width: 16px; height: 16px; } }
 .ev__year { color: rgba(255, 255, 255, .55); -webkit-text-stroke: 0; }   /* solid year at low opacity, no outline */
 :root .gath .ev { border-radius: var(--r-xs); overflow: hidden; }   /* event cards: 4px corners */
+/* hover: the year goes to full white */
+.ev__year { transition: transform .4s var(--ease), color .35s ease; }
+.ev:hover .ev__year, .ev:focus-visible .ev__year { color: #fff; }
+@media (max-width: 760px) { .gath__hint { font-size: 16px; } }   /* Review 8 Dec: intro 16px on phones */

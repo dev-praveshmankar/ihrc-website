@@ -39,7 +39,7 @@
 
 /* Head: heading on top, the paragraphs under it (one column, like every section) */
 .teams__head { display: block; }
-.teams__body { padding-top: 0; margin-top: 14px; max-width: 80%; }
+.teams__body { padding-top: 0; margin-top: 14px; max-width: 90%; }
 .teams__intro { max-width: 80%; }
 /* Heading and paragraphs centred, one column */
 .teams__head { display: flex; flex-direction: column; align-items: center; text-align: center; row-gap: 14px; }
@@ -50,3 +50,6 @@
 /* Paragraph spacing: every gap between paragraphs is 14px (the head's row-gap alone), less than the 24px under the heading */
 .teams__body { margin-top: 0; }
 :root .prog__img { border-radius: var(--r-xs); }   /* programme photos: 4px corners */
+/* the beige band fills from the left on scroll (--hl set by js/sections/teams.js), like "a network" */
+.teams__lead .hl { background-size: calc(var(--hl, 1) * 100%) .98em; }
+@media (max-width: 760px) { .prog__cap { padding: 8px; } .prog__cap b { font-size: 12px; } }   /* Review 8 Dec: program captions on phones: 8px padding, titles 12px */

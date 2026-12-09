@@ -1,7 +1,7 @@
 /* UPCOMING EVENTS (Figma: IHRC_InDev, Upcoming Events Section). Shown only while there is an event
    (js/sections/upcoming.js). One white card per event: a pill with the date, time and place; the title and line with
    a Register button on the right; then a row of four speaker tiles, each on its own soft tint. Sharp corners. */
-.upc { background: #fff; }   /* white, so it stands apart from Past events above (soft white) */
+.upc { background: var(--paper); }   /* soft white; Past events above is white (swapped 4 Dec) */
 .upc .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
 .upc__h { margin: 0 0 40px; text-align: center; }
 .upc__list { display: flex; flex-direction: column; gap: 40px; }
@@ -74,12 +74,12 @@
    rounded box on two lines, the title and line, a full-width Register button, then the speaker tiles - each 190 x 260,
    name and role on top and the photo on its tint below - scrolling sideways. No arrow or fade: the row is swiped. */
 @media (max-width: 760px) {
-  .upc .wrap { padding-top: 80px; padding-bottom: 80px; }
-  .upc .upc__h { margin-bottom: 40px; font-size: 24px; letter-spacing: -.9px; text-align: left; }
+  .upc .wrap { padding-top: 64px; padding-bottom: 64px; }
+  .upc .upc__h { margin-bottom: 32px; font-size: 24px; letter-spacing: -.9px; text-align: left; }
   .upc__list { gap: 24px; }
   .ucard { border-color: #d2d4d6; }
   .ucard__top { padding: 16px; gap: 8px; }
-  .ucard__when { align-self: stretch; flex-direction: column; align-items: flex-start; gap: 0; padding: 5px 9px; border-radius: 8px; font-size: 12px; line-height: 20px; }
+  .ucard__when { align-self: stretch; flex-direction: column; align-items: flex-start; gap: 0; padding: 5px 9px; border-radius: 4px; font-size: 12px; line-height: 20px; }
   .ucard__i { min-height: 24px; }
   .ucard__i svg { width: 14px; height: 14px; }
   .ucard__sep { display: none; }
@@ -95,5 +95,14 @@
   .sp__ph::before { left: 16px; right: 16px; height: 110px; }
   .sp__ph img { left: 50%; width: 158px; height: 150px; translate: -50% 0; object-position: 50% 0; }
   .ucard__fade, .ucard__arrow { display: none; }
+  .ucard__strip { margin-top: 12px; }   /* Review 8 Dec: 12px between the event details and the speakers strip */
 }
 :root .ucard__cta { border-radius: var(--r-xs); }   /* Upcoming events "Register" button: 4px corners */
+
+/* Same dot grid as "More than just a network" (members.css): fine Forest dots, strongest at the edges, fading out
+   behind the cards. */
+.upc { position: relative; isolation: isolate; }
+.upc::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(0, 44, 33, .16) 1px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 35%, #000 100%);
+          mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 35%, #000 100%); }

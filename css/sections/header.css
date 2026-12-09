@@ -17,3 +17,18 @@
 @media (min-width: 1201px) { .menu { display: none !important; } }
 .menu a[hidden] { display: none; }   /* links to sections that are hidden for now stay out of the menu */
 :root .head__cta { border-radius: var(--r-xs); }   /* header "Log In / Sign Up": 4px corners */
+/* Review 8 Dec: on phones the menu button shows a hamburger (three lines) instead of the word "Menu" (a cross while the
+   menu is open). Tablet and small laptops keep the word ("Menu" / "Close"). */
+.menu-btn svg { width: 20px; height: 20px; }
+@media (min-width: 761px) { .menu-btn svg { display: none !important; } }
+@media (max-width: 760px) { .menu-btn__txt { display: none; } }
+.menu-btn__dots { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menu-btn__x { display: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menu-btn[aria-expanded="true"] .menu-btn__dots { display: none; }
+.menu-btn[aria-expanded="true"] .menu-btn__x { display: block; }
+/* Review 8 Dec: on phones the open menu lies over the page under the header instead of pushing the page down.
+   The header is sticky, so the menu hangs from its bottom edge, full width, on the header's dark ground. */
+@media (max-width: 760px) {
+  .menu { position: absolute; top: 100%; left: 0; right: 0; background: var(--ink);
+    box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .6); max-height: calc(100svh - 100%); overflow-y: auto; }
+}

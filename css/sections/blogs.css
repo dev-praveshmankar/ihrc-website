@@ -1,0 +1,64 @@
+/* BLOGS PAGE (blogs.html; references: Rox "Latest Articles" and Mintlify blog lists on Mobbin).
+   Heading on the left, then a bar: search on the left, the live site's Year and Month filters on the right.
+   Then a three-column grid of white cards (see Card below). */
+.blogs { background: var(--paper); }   /* Review 9 Dec: soft grey page (back from white), as the blog page */
+.blogs .wrap { padding-top: 64px; padding-bottom: var(--section-y); }   /* Review 9 Dec: 64px above the heading */
+.blogs__head .h-xl { margin: 0; }
+
+.blogs__bar { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.blogs__search { position: relative; flex: 0 1 360px; }
+.blogs__search svg { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--g-500); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
+.blogs__search input, .blogs__sel select { width: 100%; height: 48px; border: 1px solid var(--line-light); border-radius: var(--r-xs); background: #fff;
+  font: 400 15px var(--f-body); color: var(--ink); transition: border-color .2s ease; }
+.blogs__search input { padding: 0 16px 0 44px; }
+.blogs__search input::placeholder { color: var(--g-500); }
+.blogs__search input::-webkit-search-cancel-button { cursor: pointer; }
+.blogs__filters { display: flex; gap: 12px; }
+.blogs__sel { position: relative; width: 168px; }
+.blogs__sel select { appearance: none; -webkit-appearance: none; padding: 0 40px 0 16px; cursor: pointer; }
+.blogs__sel::after { content: ""; position: absolute; right: 18px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+.blogs__search input:hover, .blogs__sel select:hover { border-color: var(--g-300); }
+.blogs__search input:focus-visible, .blogs__sel select:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-color: var(--green); }
+
+.blogs__grid { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.blogs__grid > li { display: flex; }
+.blogs__empty { margin-top: 48px; text-align: center; font-size: var(--fs-body-l); color: var(--g-600); }
+
+/* Card (Review 9 Dec, after the Rox reference): a 3:2 soft-white panel with fine diagonal lines in place of a thumbnail
+   (no thumbnails until product decides), then the title (2 lines max, fixed height so the rows line up), then the author:
+   round photo, name and designation, with the date on the right. */
+.bcd { flex: 1; display: flex; flex-direction: column; background: #fff; border: 0; box-shadow: 0 1px 2px rgba(0, 44, 33, .035), 0 10px 24px -14px rgba(0, 44, 33, .155);   /* Review 9 Dec: 30% lighter */   /* Review 9 Dec: no border, a soft shadow */
+   border-radius: var(--r-sm); overflow: hidden; color: var(--ink);
+  transition: box-shadow .35s var(--ease), transform .35s var(--ease), border-color .35s var(--ease); }
+.bcd:hover { opacity: 1; transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 44, 33, .035), 0 20px 40px -20px rgba(0, 44, 33, .225); }
+.bcd:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+
+.bcd__media { display: block; margin: 24px 24px 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-xs); background-color: var(--paper);   /* Review 9 Dec: light, not black; */
+  background-image: repeating-linear-gradient(135deg, var(--line-light) 0 1px, transparent 1px 14px); }                           /* inset by the same 24px as the text below */
+.bcd__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.bcd:hover .bcd__media img { transform: scale(1.04); }
+
+.bcd__body { flex: 1; display: flex; flex-direction: column; padding: 24px; }
+.bcd__t { --lh: 1.25; font: 500 20px/var(--lh) var(--f-head); letter-spacing: -.02em; height: calc(2em * var(--lh));
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bcd__foot { margin-top: 32px; display: flex; align-items: center; gap: 12px; }
+.bcd__av { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; background: var(--paper); }
+.bcd__by { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bcd__by b { font: 500 14px/1.4 var(--f-sub); text-transform: capitalize; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bcd__by span { font-size: 13px; line-height: 1.4; color: var(--g-500); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bcd__date { flex: none; font-size: 13px; color: var(--g-500); }
+
+@media (max-width: 980px) {
+  .blogs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .blogs__bar { margin-top: 24px; flex-direction: column; align-items: stretch; gap: 12px; }
+  .blogs__search { flex: none; }
+  .blogs__search input, .blogs__sel select { height: 40px; font-size: 14px; }
+  .blogs__sel { flex: 1; width: auto; }
+  .blogs__grid { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+  .bcd__body { padding: 16px; }
+  .bcd__media { margin: 16px 16px 0; }
+  .bcd__foot { margin-top: 20px; }
+}
+.nl[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 var(--mint); }   /* the page you are on (Blogs) */

@@ -14,8 +14,9 @@ export function initHeader() {
   const pinView = $('[data-pin-view]');
   const benefits = $('#members .bstack');
   function inPinnedScene() {
-    // Member benefits on desktop: the sticky title and cards fill the screen, so the header stays out of the way
-    if (benefits && window.innerWidth > 980) {
+    // Member benefits: the sticky title and cards fill the screen, so the header stays out of the way
+    // (Review 8 Dec: on phones too, since they stack the cards under a sticky title; not on tablet)
+    if (benefits && (window.innerWidth > 980 || window.innerWidth <= 760)) {
       const b = benefits.getBoundingClientRect();
       if (b.top < window.innerHeight * 0.6 && b.bottom > window.innerHeight * 0.4) return true;
     }
@@ -34,13 +35,13 @@ export function initHeader() {
       if (y <= 160) hide = false;
       if (inPinnedScene()) hide = true;
       if (document.querySelector('[data-menu-btn]')?.getAttribute('aria-expanded') === 'true') hide = false;   // never slide away with the menu open   // the pinned "What members get" scene fills the screen; the header would cover its top
-      if (hide !== hidden) { hidden = hide; gsap.to(head, { yPercent: hide ? -100 : 0, duration: dur, ease: 'power1.out', overwrite: true });   /* overwrite: a new hide/show replaces one still running, so the two never fight */ }
+      if (hide !== hidden) { hidden = hide; document.documentElement.classList.toggle('head-hidden', hide);   /* lets pinned blocks (blog page cards) move up while the header is away */ gsap.to(head, { yPercent: hide ? -100 : 0, duration: dur, ease: 'power1.out', overwrite: true });   /* overwrite: a new hide/show replaces one still running, so the two never fight */ }
       updateActive();
     }
   });
 
   function updateActive() {
-    const ids = ['members', 'record', 'gatherings', 'why', 'teams', 'invite'];
+    const ids = ['members', 'record', 'teams', 'why', 'gatherings', 'invite'];   // page order (Review 8 Dec: 1 Finance and Teams moved up, after Conversations)
     let active = '';
     ids.forEach((id) => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top <= 140) active = id; });
     links.forEach((a) => a.setAttribute('aria-current', a.dataset.nav === active ? 'location' : 'false'));
@@ -58,7 +59,7 @@ export function initHeader() {
 
   // Menu (below 1201px the nav links collapse into it).
   const btn = $('[data-menu-btn]'), menu = $('[data-menu]');
-  const setMenu = (open) => { btn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('is-open', open); btn.textContent = open ? 'Close' : 'Menu'; };
+  const setMenu = (open) => { btn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('is-open', open); btn.setAttribute('aria-label', open ? 'Close' : 'Menu'); const t = btn.querySelector('.menu-btn__txt'); if (t) t.textContent = open ? 'Close' : 'Menu'; };
   btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); } });

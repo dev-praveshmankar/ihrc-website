@@ -52,7 +52,7 @@
 /* Card text panel: an icon badge for the benefit, the heading, then the points as rows split by hairlines.
    A soft mint glow rises from the panel's lower-left corner. */
 .bcard__text { background: radial-gradient(120% 90% at 0% 100%, rgba(118, 221, 172, .16), transparent 60%), #fff; gap: 0; }
-.bcard__icon { display: grid; place-items: center; width: 56px; height: 56px; background: var(--forest); }
+.bcard__icon { display: grid; place-items: center; width: 56px; height: 56px; background: var(--forest); border-radius: 4px; }
 .bcard__icon svg { width: 30px; height: 30px; fill: none; stroke: var(--mint); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .bcard__text .bcard__t { margin-top: 28px; }
 .bcard__text .bcard__ul { margin-top: 32px; gap: 0; }
@@ -97,3 +97,53 @@
 .members__head .eyebrow { margin-bottom: 0; }
 .members__head .members-h { line-height: 1.05; }
 
+/* The card height follows the screen, so on shorter screens the text is fitted to it: tighter spacing, and the
+   title steps down a little, so the last list item is never cut off. */
+@media (min-width: 981px) {
+  .members .bcard__text { padding-top: 40px; padding-bottom: 40px; }
+  .members .bcard__text .bcard__t { margin-top: 24px; font-size: clamp(34px, 4.6svh, 44px); }
+  .members .bcard__text .bcard__ul { margin-top: 24px; }
+  .members .bcard__text .bcard__ul li { padding: 12px 0; }
+}
+
+/* Review 8 Dec: phones (760px and below) keep the stacking too; tablet keeps the flat list. Each card sticks just under the header and the next one slides
+   up over it; the covered card shrinks, blurs and fades (js/sections/members.js). The card is kept short enough to fit
+   on a phone screen (photo 2:1 under the text), so its last point is seen before the next card covers it.
+   Card heading 24px, points 16px. The flat layout before this is in backup/members-mobile-flat/. */
+@media (max-width: 760px) {
+  .members .bstack { gap: 24px; }
+  .members .bstack::after { display: block; height: 32px; }
+  .members .bcard { position: sticky; top: 84px; }
+  .members .bcard__text { padding: 24px 22px; }
+  .members .bcard__icon { width: 48px; height: 48px; }
+  .members .bcard__icon svg { width: 26px; height: 26px; }
+  .members .bcard__text .bcard__t { margin-top: 18px; font-size: 24px; line-height: 1.15; }
+  .members .bcard__text .bcard__ul { margin-top: 18px; }
+  .members .bcard__text .bcard__ul li { padding: 11px 0; font-size: 14px; line-height: 1.4; }
+  .members .bcard__media { aspect-ratio: 2 / 1; }
+}
+
+/* Review 8 Dec (2): phones get the sticky title too, built the same way as desktop. The header slides
+   away while the stack is on screen (js/sections/header.js), so the title sits near the top; each card fills the
+   rest of the screen under it (text first, the photo takes whatever height is left), and title and last card
+   let go together. */
+@media (max-width: 760px) {
+  .members { --title-h: 56px; --stack-gap: 28px; --m: 12px;   /* title box just fits eyebrow + one-line heading (no empty space above) */
+    --mcard-h: calc(100svh - 2 * var(--m) - var(--title-h) - var(--stack-gap)); }
+  .members__head { position: sticky; top: var(--m); z-index: 2; height: var(--title-h);
+    margin: 0 auto calc(var(--stack-gap) + var(--mcard-h));
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .members .bstack { margin-top: calc(-1 * var(--mcard-h)); }
+  .members .bcard { top: calc(var(--m) + var(--title-h) + var(--stack-gap)); height: var(--mcard-h);
+    grid-template-rows: auto minmax(0, 1fr); }
+  .members .bcard__media { aspect-ratio: auto; height: 100%; }
+  .members__head .members-h { margin-top: 6px; }   /* heading sits close under the eyebrow; the room goes below it instead (--stack-gap) */
+}
+
+/* Review 8 Dec: phones only (760px and below): tighter card padding and a smaller icon badge */
+@media (max-width: 760px) {
+  .members .bcard__text { padding: 16px; }
+  .members .bcard__icon { width: 40px; height: 40px; }
+  .members .bcard__icon svg { width: 22px; height: 22px; }
+}
+:root .members .bcard { border-radius: 8px; }   /* Review 8 Dec: 8px corners on the benefit cards, every screen size (photo clipped to them) */

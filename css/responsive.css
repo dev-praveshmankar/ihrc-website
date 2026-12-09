@@ -55,7 +55,7 @@
   .head__nav { padding: 12px 5%; flex-wrap: nowrap; }
   .head__links { flex-wrap: nowrap; gap: 8px; }
   .head__logo img { height: 43px; }
-  .head__cta { padding: 10px 12px; font-size: 13px; white-space: nowrap; }
+  .head__cta { padding: 10px 12px; font-size: 12px; white-space: nowrap; }
   .outside__inner { padding-top: 48px; padding-bottom: 44px; }
   .outside { padding-bottom: 0; }
   .cl { gap: 2.5vw; }
@@ -66,16 +66,17 @@
   .hero-lede { font-size: 18px; margin-top: 28px; }
   .btn { min-height: 52px; padding: 0 22px; }
   .inside__inner { padding: 56px 5% 64px; }
-  .inside-h { font-size: 40px; line-height: 1.1; }
+  .inside-h { font-size: 24px; line-height: 1.15; }   /* Review 8 Dec: 24px on phones */
+  .inside__left .row-ctas .btn { font-size: 12px; }   /* Review 8 Dec: hero CTA text 12px on phones */
   .inside__p { font-size: 17px; }
   .h-xl { font-size: 40px; }
-  .numbers__grid { grid-template-columns: 1fr; }
-  .num { padding: 24px 22px; border-left: 0; border-top: 1px solid var(--line-dark); }
+  .numbers__grid { grid-template-columns: 1fr; margin-top: 32px; }   /* Review 8 Dec: 32px under the title on phones */
+  .num { padding: 16px 22px; border-left: 0; border-top: 0; }   /* Review 8 Dec: no dark line between the stacked number cards */
   .num:first-child { border-top: 0; }
   .numbers__hatch { height: 40px; }
   .numbers .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
-  .logos { padding: var(--section-y) 0; }
-  .num__v { font-size: 64px; }
+  .logos { padding: 0 0 var(--section-y); }   /* Review 8 Dec: no space above; the numbers section already leaves 64px before the title */
+  .num__v { font-size: 40px; }   /* Review 8 Dec: 40px on phones */
   .logo-cell { width: 160px; height: 88px; padding: 0 16px; }
   .logo-cell img { width: calc(var(--w) * .68px); }
   .record .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
@@ -93,7 +94,7 @@
   .ev__title { font-size: 20px; }
   .why .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
   .teams__lead .h-xl { font-size: 42px; }
-  .programs { gap: 32px 16px; margin-top: 56px; }
+  .programs { gap: 24px 16px; margin-top: 56px; }
   .prog__t { font-size: 16px; display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }   /* narrow cards: let titles wrap fully instead of cutting them */
   .prog__meta { gap: 10px; }
   .form { grid-template-columns: 1fr; }
@@ -123,9 +124,31 @@
 @media (min-width: 761px) {
   .gath__hint, .record .sec-intro, .teams__intro, .teams__body,
   .inside__grid:has(> .env[hidden]) .inside__p { max-width: 80%; }
+  .teams__body { max-width: 90%; }
 }
 
 /* Corners: every button square (review 4 Dec), cards in Upcoming Events 12px (loaded last so it wins over section rules). */
 .btn, .head__cta, .menu-btn, .ic__google, .ic__send { border-radius: 0; }
-.ucard { border-radius: 12px; }
+.ucard { border-radius: 8px; }   /* Review 8 Dec: 8px, same as the benefit cards (was 12px) */
 :root .btn { border-radius: var(--r-xs); }   /* every button-style link: 4px corners */
+
+/* Review 8 Dec: every section heading is 24px on phones (hero heading set above). :root lifts it above the per-section sizes. */
+@media (max-width: 760px) {
+  :root :is(.h-xl, .members__head .members-h, .numbers__title, .logos__title) { font-size: 24px; line-height: 1.15; }
+}
+
+/* Review 8 Dec: on phones the mint eyebrow ("Welcome to India HR Community") is 12px, and every button is 40px tall at
+   most, the header "Log In / Sign Up" and menu button included. :root lifts these above the per-section sizes. */
+@media (max-width: 760px) {
+  :root .eyebrow--mint { font-size: 12px; }
+  :root :is(.btn, .head__cta, .menu-btn, .ucard__cta, .ic__google, .ic__send, .sent__done, .form button) {
+    min-height: 0; height: 40px; max-height: 40px; padding-top: 0; padding-bottom: 0; }
+  :root .menu-btn { min-width: 40px; }
+}
+/* Review 8 Dec: on phones every section heading sits 16px above its intro paragraph (was 24px) */
+@media (max-width: 760px) {
+  :root :is(.record, .gath) .sec-head { row-gap: 16px; }
+  :root .teams__lead .teams__intro { margin-top: 16px; }
+  :root :is(.teams__intro, .teams__body) { max-width: none; margin-left: 0; margin-right: 0; }   /* Teams text full width on phones */
+  :root :is(.record .sec-intro p, .gath__hint, .teams__p, .why__body p) { font-size: 14px; }   /* intro and body paragraphs 14px on phones */
+}

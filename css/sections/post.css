@@ -1,0 +1,88 @@
+/* BLOG DETAILS (blog.html; reference: the 1 Finance blog page). White page. Breadcrumb, then two columns:
+   the article (title, date, text; Review 9 Dec: no share row) and, on the right, the picture, the author card and the join card
+   (the author and join cards stick while the article scrolls). Then "Read more blogs" with three list cards (css/sections/blogs.css). */
+.post { background: var(--paper); }   /* Review 9 Dec: soft grey page, as the Blogs list had first */
+.post__wrap { padding-top: 64px; padding-bottom: var(--section-y); }
+.post__crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-small); color: var(--g-500); }
+.post__crumb a { color: var(--g-600); }
+.post__crumb a:hover { color: var(--ink); opacity: 1; }
+.post__crumb [aria-current] { color: var(--ink); max-width: 60ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.post__grid { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: start; }
+.post__main { max-width: 760px; }
+.post__t { font: 500 40px/1.15 var(--f-head); letter-spacing: -.03em; text-wrap: balance; }
+.post__date { display: block; margin-top: 16px; font-size: var(--fs-small); color: var(--g-500); }
+.post__img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-sm); background: var(--paper); }   /* top of the right column */
+.post__body { margin-top: 40px; }
+.post__body p { font-size: 18px; line-height: 28px; color: var(--g-700); }   /* Review 9 Dec: 18/28 */
+.post__body p + p { margin-top: 20px; }
+
+
+/* Right column */
+/* Review 9 Dec: picture, author card and join card, 24px apart. The picture scrolls away with the page; the author
+   and join cards then stay pinned together (112px from the top, under the header) until the article ends. */
+.post__side { align-self: stretch; display: flex; flex-direction: column; gap: 24px; }
+.post__stick { position: sticky; top: 112px; display: flex; flex-direction: column; gap: 24px; transition: top .35s ease; }
+html.head-hidden .post__stick { top: 32px; }   /* Review 9 Dec: 32px from the top while the header is slid away (112px left a big empty gap) */
+.pa { padding: 24px; background: #fff; border: 0; box-shadow: 0 1px 2px rgba(0, 44, 33, .035), 0 10px 24px -14px rgba(0, 44, 33, .155);   /* Review 9 Dec: 30% lighter */   /* Review 9 Dec: no border, soft shadow (as the blog cards) */
+  border-radius: var(--r-sm); display: flex; flex-direction: column; align-items: flex-start; }
+/* Badge (Review 9 Dec): exactly as the reference badge the user supplied, its own colours on purpose (cream fill,
+   burnt-orange star and label, an edge fading from burnt orange to light amber), fully rounded. */
+.pa__badge { order: -1; margin-bottom: 20px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px 5px 12px; border: 1px solid transparent; border-radius: var(--r-pill);
+  background: linear-gradient(#fdf8e6, #fdf8e6) padding-box,
+              linear-gradient(90deg, #c2410c, #f6c56f) border-box;
+  font-size: 13px; font-weight: 600; color: #c2410c; }
+.pa__badge svg { width: 14px; height: 14px; fill: currentColor; }
+.pa__av { width: 66px; height: 66px;   /* Review 9 Dec: as tall as the name, designation and company beside it */ border-radius: 6px;   /* Review 9 Dec: rounded square (6px), not a circle */ object-fit: cover; object-position: 50% 20%; background: var(--paper); }
+.pa__who { display: flex; align-items: center; gap: 12px; }   /* Review 9 Dec: name and role to the right of the photo */
+.pa__av { flex: none; }
+.pa__id { min-width: 0; display: flex; flex-direction: column; }
+.pa__n { font: 600 18px/1.2 var(--f-sub); text-transform: capitalize; }
+/* Review 9 Dec: grouped spacing. The name stands apart (6px above the designation); designation and company sit
+   together (2px), the company a step quieter. */
+.pa__r { margin-top: 6px; font-size: var(--fs-small); line-height: 1.35; color: var(--g-600); }
+.pa__c { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--g-500); }
+.pa__tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.pa__tags span { padding: 5px 10px; border-radius: var(--r-xs); background: var(--paper); font-size: 12px; color: var(--g-600); }   /* Review 9 Dec: light grey, no border */
+.pa__bio { margin-top: 16px; font-size: var(--fs-small); line-height: 1.6; color: var(--g-600); }
+
+/* Join card (reference: Photon's dark "Start building" card; Review 9 Dec mock-up): a gradient from dark green to light green, the mark, the heading with its last word in mint, the tagline, and the button with an arrow.
+   Spacing is grouped, not even: the heading sits close to its tagline, with more room above it and before the button. */
+.pj { position: relative; overflow: hidden; padding: 40px 24px 32px; border-radius: var(--r-sm); color: #fff; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  background:   /* Review 9 Dec: dark green at the top easing to light green at the foot; no arcs */
+    radial-gradient(circle, rgba(255, 255, 255, .05) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(180deg, var(--forest) 0%, var(--forest-2) 40%, var(--green) 80%, var(--green-data) 100%); }
+.pj > * { position: relative; }
+.pj__mark { width: 64px; height: 64px; }   /* no glow filter: it made the mark look blurred */
+.pj__h { margin-top: 32px; font: 500 24px/1.25 var(--f-head); letter-spacing: -.02em; text-wrap: balance; }
+.pj__h span { color: var(--mint); }
+.pj__sub { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--beige); }
+.pj__sub > span { white-space: nowrap; }
+.pj__btn { margin-top: 32px; width: 100%; min-height: 48px; padding: 0 16px; gap: 8px; border-radius: var(--r-xs); white-space: nowrap; }
+.pj__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.pj__btn:hover svg { transform: translateX(3px); }
+
+/* Read more blogs */
+.post__more { background: var(--paper); border-top: 1px solid #ececec; }
+.post__more .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+.post__more-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.post__more-head .h-xl { margin: 0; }
+.post__more-head .btn { min-height: 48px; border-radius: var(--r-xs); }
+
+@media (max-width: 1100px) {
+  .post__grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; }
+}
+@media (max-width: 980px) {
+  .post__grid { grid-template-columns: 1fr; }
+  .post__stick { position: static; }
+  .post__side { order: -1; }   /* picture and author above the article */
+  .post__main { max-width: none; }
+}
+@media (max-width: 760px) {
+  .post__wrap { padding-top: 32px; }
+  .post__t { font-size: 28px; }
+  .post__body { margin-top: 24px; }
+  .post__body p { font-size: var(--fs-body); }
+  .post__more-head .btn { height: 40px; }
+}
