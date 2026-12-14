@@ -81,8 +81,169 @@ html.head-hidden .post__stick { top: 32px; }   /* Review 9 Dec: 32px from the to
 }
 @media (max-width: 760px) {
   .post__wrap { padding-top: 32px; }
-  .post__t { font-size: 28px; }
+  .post__t { font-size: 22px; }   /* Review 10 Dec: 22px (was 28) */
   .post__body { margin-top: 24px; }
   .post__body p { font-size: var(--fs-body); }
   .post__more-head .btn { height: 40px; }
 }
+
+/* Review 10 Dec: "Home" in the Blogs breadcrumb is a house icon, as on the live site. The icon is 20px, but the link
+   is a 44 x 44 tap area; negative margins keep the icon on the page edge and the line at its height. */
+.post__home { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -12px -8px -12px -12px; }
+.post__home svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Review 10 Dec: on phones the picture stays at the top, and the author card and join card follow the article
+   instead of sitting above it. */
+@media (max-width: 760px) {
+  .post__side { display: contents; }
+  .post__img { order: -1; }
+  .post__stick { order: 1; }
+}
+
+/* Review 10 Dec: the blog page opens with a back link (dark circle with a white arrow, then "Blogs") instead of the
+   breadcrumb. The whole link is a 44px tall tap area; the negative margin keeps the circle on the page edge. */
+.post__back { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin: -6px 0; font-size: 16px; color: var(--g-600); }
+.post__back-i { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,44,33,.035), 0 6px 16px -8px rgba(0,44,33,.2);
+  transition: transform .25s var(--ease), background-color .2s ease, color .2s ease; }   /* Review 10 Dec: white circle, dark arrow (was a black circle) */
+.post__back:hover .post__back-i { background: var(--forest); color: var(--mint); }
+.post__back-i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.post__back:hover { color: var(--ink); opacity: 1; }
+.post__back:hover .post__back-i { transform: translateX(-3px); }
+
+/* Review 10 Dec: author card as the user's sketch (after a profile-card reference). A light mint band runs across the
+   top; the photo, round with a white ring, sits on the band's lower edge with the badge to its right; name, role and
+   company stack below it, then the tags. */
+.pa { position: relative; overflow: hidden; padding: 0 24px 24px; align-items: stretch; }
+.pa::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 64px; background: linear-gradient(90deg, rgba(118, 221, 172, .22), rgba(118, 221, 172, .08)); }
+.pa__top { position: relative; margin-top: 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.pa__av { width: 80px; height: 80px; border-radius: var(--r-sm); border: 2px solid #fff;   /* Review 10 Dec: thinner white frame (was 4px) */ box-shadow: 0 4px 12px -6px rgba(0, 44, 33, .25); }
+.pa__top .pa__badge { order: 0; margin: 0 0 6px; }
+.pa__id { margin-top: 16px; }
+.pa__n { font-size: 20px; }
+.pa__tags { margin-top: 20px; }
+
+/* Review 10 Dec: the Founding Member badge sits in the mint band (top right), no longer a capsule: a small gold disc
+   with a forest star, then the label in forest green, on a soft white plate with 4px corners. */
+.pa__top .pa__badge { position: absolute; top: 16px; right: 24px; margin: 0; gap: 8px; padding: 4px 12px 4px 4px; border: 0; border-radius: var(--r-xs);
+  background: rgba(255, 255, 255, .75); box-shadow: 0 1px 2px rgba(0, 44, 33, .06); font-size: 13px; font-weight: 600; letter-spacing: .01em; color: var(--forest); }
+.pa__top .pa__badge svg { box-sizing: content-box; width: 12px; height: 12px; padding: 6px; border-radius: 50%; background: var(--beige); fill: var(--forest); }
+.pa__top { position: static; }
+.pa__top .pa__av { position: relative; }
+
+/* Review 10 Dec: the author card's band takes the join card's green, running left to right (dark forest to light
+   green, with its fine dots). Founding Member sits straight on it, no plate: the gold disc with the star, label in white. */
+.pa::before { background:
+    radial-gradient(circle, rgba(255, 255, 255, .05) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(90deg, var(--forest) 0%, var(--forest-2) 40%, var(--green) 80%, var(--green-data) 100%); }
+.pa__top .pa__badge { top: 20px; padding: 0; background: none; box-shadow: none; color: #fff; }   /* 24px tall, centred in the 64px band */
+/* Review 10 Dec: back to the light band (mint easing left to right), the fine dots kept; the badge label in forest green. */
+.pa::before { background:
+    radial-gradient(circle, rgba(0, 44, 33, .05) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgba(118, 221, 172, .32) 0%, rgba(118, 221, 172, .16) 55%, rgba(118, 221, 172, .06) 100%); }
+.pa__top .pa__badge { color: var(--forest); }
+/* Review 10 Dec: trying the brand beige for the band instead of mint (light, easing left to right). Previous: mint .32 > .16 > .06 */
+.pa::before { background:
+    radial-gradient(circle, rgba(0, 44, 33, .05) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgba(232, 210, 153, .55) 0%, rgba(232, 210, 153, .28) 55%, rgba(232, 210, 153, .1) 100%); }
+
+/* Review 10 Dec: from the IHRC_InDev Figma member card. Founding Member uses its gold medal star (assets/images/blogs/
+   founding-star.svg, its own gold colours), and the photo frame is that card's gradient ring as a 2px gradient border:
+   pale cream to orange to burnt orange. */
+.pa__star { width: 24px; height: 24px; flex: none; }
+.pa__av { border: 2px solid transparent;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box,
+              linear-gradient(250deg, #fff5d0 15%, #ff8800 50%, #b74a00 85%) border-box; }
+
+/* Review 10 Dec (round 2): band about 30% shorter (64 > 44px); the gold star sits on the photo's lower right corner;
+   "Founding Member" is a full-width strip at the foot of the card, as the Figma member card (cream fill, light amber
+   edge, small burnt-orange star and label, centred). */
+.pa::before { height: 44px; }
+.pa__top { margin-top: 12px; }
+.pa__ph { position: relative; display: inline-block; }
+.pa__ph .pa__star { position: absolute; right: -8px; bottom: -6px; width: 26px; height: 26px; }
+.pa__fm { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 32px; padding: 6px 12px;
+  border: 1px solid #fff5d0; border-radius: var(--r-sm); background: #fffbeb; font-size: 13px; font-weight: 600; line-height: 16px; color: #c2440c; }
+.pa__fm svg { width: 13px; height: 13px; flex: none; fill: currentColor; }
+
+/* Review 10 Dec (round 3): "Name, Role" on one line, clipped with an ellipsis when too long; the company below.
+   The Founding Member strip gets the gradient edge (burnt orange to light amber), as the earlier badge. */
+.pa__line { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 18px/1.3 var(--f-sub); color: var(--g-600); }
+.pa__line .pa__n { font: inherit; font-weight: 600; color: var(--ink); }
+.pa__line .pa__r { margin: 0; font: inherit; color: inherit; }
+.pa__c { margin-top: 4px; font-size: var(--fs-small); }
+.pa__fm { border-color: transparent;
+  background: linear-gradient(#fffbeb, #fffbeb) padding-box, linear-gradient(90deg, #c2410c, #f6c56f) border-box; }
+.pa__line .pa__r { font-size: 14px; }   /* Review 10 Dec: the role 14px beside the 18px name */
+
+/* Review 10 Dec (round 4): a more premium Founding Member strip. Warm gold fill with a soft highlight, a gold edge that
+   runs burnt orange > amber > burnt orange, the medal star, the label set in spaced capitals in a gold gradient, and a
+   slow light sweep across it once it comes into view (none with reduced motion). */
+.pa__fm { position: relative; overflow: hidden; gap: 10px; min-height: 40px; padding: 8px 16px;
+  background: linear-gradient(90deg, #fff6dc, #fde7b4 50%, #fff6dc) padding-box,
+              linear-gradient(90deg, #c2410c, #f6c56f 50%, #c2410c) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 6px 16px -10px rgba(194, 65, 12, .45); }
+.pa__fm-i { width: 20px; height: 20px; flex: none; }
+.pa__fm-t { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  background: linear-gradient(90deg, #9a3412, #c2410c 45%, #e1740c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pa__fm::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent); transform: skewX(-20deg);
+  animation: pa-sheen 4.5s ease-in-out 1s infinite; }
+@keyframes pa-sheen { 0% { left: -40%; } 35%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .pa__fm::after { animation: none; display: none; } }
+.pa__fm { border: 0; background: linear-gradient(90deg, #fff6dc, #fde7b4 50%, #fff6dc); }   /* Review 10 Dec: no gradient edge */
+.pa__fm { box-shadow: none; }   /* Review 10 Dec: no shadow, no star in the strip (the star stays on the photo) */
+.pa__fm-i { display: none; }
+.pa__av { border-radius: var(--r-xs); }   /* Review 10 Dec: tighter corners on the photo (4px, was 8) */
+.pa__av { border-width: 1px; }   /* Review 10 Dec: 1px gradient frame (was 2) */
+.pa__fm { min-height: 32px; padding: 4px 16px; }   /* Review 10 Dec: shorter strip (32px, was 40) */
+.pa__fm { border-radius: 6px; }   /* Review 10 Dec: 6px corners (was 8) */
+.pa::before { height: 40px; }   /* Review 10 Dec: band 40px (was 44) */
+.pa__av { width: 64px; height: 64px; }   /* Review 10 Dec: photo 64px (was 80) */
+/* Review 10 Dec: the band fades down into the white card (beige at the top edge to nothing), no hard line; the fine dots
+   fade with it. The photo loses the orange gradient frame: a plain 1px white edge. */
+.pa::before { height: 56px; background:
+    radial-gradient(circle, rgba(0, 44, 33, .05) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgba(232, 210, 153, .55) 0%, rgba(232, 210, 153, .28) 55%, rgba(232, 210, 153, .1) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent); mask-image: linear-gradient(180deg, #000 30%, transparent); }
+.pa__av { border: 1px solid #fff; background: var(--paper); }
+.pa::before { background: linear-gradient(90deg, rgba(232, 210, 153, .55) 0%, rgba(232, 210, 153, .28) 55%, rgba(232, 210, 153, .1) 100%); }   /* Review 10 Dec: no dots in the band */
+.pa__fm-t { text-transform: none; letter-spacing: .01em; font-size: 13px; font-weight: 600; }   /* Review 10 Dec: "Founding Member" as written, not capitals */
+
+/* Review 11 Dec: the blog page ground is a very subtle beige wash for a warmer, more premium feel: a faint glow of the
+   brand beige at the top left, easing into the soft grey paper further down. */
+.post { background:
+    radial-gradient(120% 60% at 0% 0%, rgba(232, 210, 153, .22), transparent 70%),
+    linear-gradient(180deg, rgba(232, 210, 153, .12), rgba(232, 210, 153, 0) 900px),
+    var(--paper); }
+/* Review 11 Dec (round 2): no grey at all. The whole page is a faint beige on white, a touch warmer at the top and
+   lighter further down; no corner glow. */
+.post { background: linear-gradient(180deg, rgba(232, 210, 153, .16), rgba(232, 210, 153, .07) 1200px), #fff; }
+
+/* Review 11 Dec: on the blog page "Read more blogs" and the join card sit 64px apart with a light grey rule between
+   them, as on the policy pages (the join card no longer fills a whole screen here). */
+.post__more .wrap { padding-bottom: 64px; }
+.page-blog .invite { border-top: 1px solid #e6e6e6; }
+.page-blog .invite__wrap { min-height: 0; padding-top: 64px; padding-bottom: 64px; }
+@media (max-width: 760px) { .post__more .wrap { padding-bottom: 40px; } .page-blog .invite__wrap { padding-top: 40px; padding-bottom: 40px; } }
+.post__more { border-top: 0; }   /* Review 11 Dec: no rule above "Read more blogs" */
+
+/* Review 11 Dec: no flashy shine on the Founding Member strip. Instead its gold fill drifts slowly from side to side
+   (the gradient is twice the strip's width and its position glides back and forth); still under reduced motion. */
+.pa__fm::after { content: none; animation: none; }
+.pa__fm { background: linear-gradient(90deg, #fff6dc, #fde7b4 25%, #fff6dc 50%, #fde7b4 75%, #fff6dc) 0 0 / 200% 100%;
+  animation: pa-drift 8s ease-in-out infinite alternate; }
+@keyframes pa-drift { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .pa__fm { animation: none; } }
+/* Review 11 Dec: the drift was too faint to notice: deeper gold bands against the cream, and a quicker 4s glide. */
+.pa__fm { background: linear-gradient(90deg, #fff7e0, #f8d687 25%, #fff7e0 50%, #f8d687 75%, #fff7e0) 0 0 / 200% 100%;
+  animation: pa-drift 4s ease-in-out infinite alternate; }
+/* Review 11 Dec: no hard edge between the article and "Read more blogs". The whole blog page is one ground: light beige
+   on white at the top, easing over the length of the article into the light grey paper that "Read more blogs" and the
+   join section sit on. */
+.post { background: linear-gradient(180deg, color-mix(in srgb, var(--beige) 16%, #fff) 0, color-mix(in srgb, var(--beige) 8%, #fff) 900px, var(--paper) 100%); }
+.post__more { background: transparent; }
+.post__more { border-top: 1px solid #e6e6e6; }   /* Review 11 Dec: a light grey rule above "Read more blogs" again */
+.pa__top { margin-top: 24px; }   /* Review 11 Dec: photo 24px from the top, the same as from the left edge (was 12px) */
+
+/* Review 14 Dec: phone, heading and View all blogs button centred on one line */
+@media (max-width: 760px) { .post__more-head { align-items: center; } }

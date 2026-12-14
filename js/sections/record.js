@@ -77,8 +77,18 @@ export function initRecord() {
     });
   }
 
-  build();
-  window.addEventListener('resize', () => { build(); time(); });
+  /* Review 11 Dec: the cards stand still so people can read them. Every conversation is shown once, in a plain grid
+     (3 across on desktop, 2 on tablet, a row you swipe by hand on phones). Nothing moves on its own and nothing is
+     faded out. The scrolling columns are kept in backup/record-scrolling-columns/. */
+  const STATIC = true;
+  function still() {
+    box.innerHTML = '';
+    box.classList.add('files--grid');
+    all.forEach((f) => box.appendChild(card(f)));
+  }
+
+  if (STATIC) still();
+  else { build(); window.addEventListener('resize', () => { build(); time(); }); }
 
   /* Pointer on a column: it eases down to a quarter of its speed (it keeps moving), and back up when the pointer leaves. */
   const SLOW = 0.25;
@@ -90,7 +100,7 @@ export function initRecord() {
   };
   box.addEventListener('pointerover', (e) => { const c = e.target.closest('.files__col'); if (c && !c.contains(e.relatedTarget)) ease(c, SLOW); });
   box.addEventListener('pointerout', (e) => { const c = e.target.closest('.files__col'); if (c && !c.contains(e.relatedTarget)) ease(c, 1); });
-  if (document.fonts) document.fonts.ready.then(time);
+  if (!STATIC && document.fonts) document.fonts.ready.then(time);
   if (prefersReducedMotion()) box.classList.add('files--still');
 
   /* Curved top edge: starts as a dome when the section comes into view, straight by the time it nears the top. */

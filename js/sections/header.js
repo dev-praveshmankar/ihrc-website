@@ -3,10 +3,14 @@
    Also owns the mobile menu and the floating Conclave pill (both depend on the current section). */
 import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from '../lib/motion.js';
 import { $, $$ } from '../lib/dom.js';
+import { UPCOMING_EVENTS } from '../data/content.js';
 
 export function initHeader() {
   const head = $('[data-head]'), prog = $('[data-prog]'), pill = $('[data-pill]');
   const links = $$('[data-nav]');
+  // Review 10 Dec: the Upcoming events link (header and menu) shows on every page while UPCOMING_EVENTS has an event,
+  // not only on the homepage, where js/sections/upcoming.js also fills the section.
+  if ((UPCOMING_EVENTS || []).length) $$('[data-upcoming-link]').forEach((a) => { a.hidden = false; });
   const dur = prefersReducedMotion() ? 0 : 0.35;
   let hidden = false, pillOn = false, lastY = 0;
 
@@ -63,4 +67,13 @@ export function initHeader() {
   btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); } });
+
+  // Past events dropdown (desktop): opens on hover or focus in CSS; a click pins it open, a click outside or Escape closes it.
+  $$('[data-dd]').forEach((dd) => {
+    const b = $('[data-dd-btn]', dd);
+    const set = (open) => b.setAttribute('aria-expanded', String(open));
+    b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', (e) => { if (!dd.contains(e.target)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
+  });
 }

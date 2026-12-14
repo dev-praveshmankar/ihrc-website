@@ -66,3 +66,6 @@ section[id] { scroll-margin-top: 0; }
 
 /* A line break on desktop only; on tablets and phones the text wraps naturally. */
 @media (max-width: 980px) { .br-wide { display: none; } }
+
+/* Review 11 Dec: while a popup (the event registration dialog) is open, the page behind it does not scroll. */
+html:has(dialog[open]) { overflow: hidden; }

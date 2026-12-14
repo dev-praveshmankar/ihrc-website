@@ -7,7 +7,7 @@
    indicator stay desktop only. */
 import { gsap, ScrollTrigger, MQ } from '../lib/motion.js';
 import { $ } from '../lib/dom.js';
-import { REASONS } from '../data/content.js';
+import { REASONS } from '../data/content.js?v=26';
 
 /* One line icon per benefit, same order as REASONS (24px grid, from the design team):
    connect (people linked), learn (presentation board), grow (newspaper: publish your articles), thrive (briefcase with a plus). */

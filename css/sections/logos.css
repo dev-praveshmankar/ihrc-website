@@ -1,6 +1,6 @@
 /* LOGOS */
 .logos { background: #fff; border-bottom: 1px solid #e6e8e6; padding: calc(var(--section-y) / 2) 0 var(--section-y); }   /* half gap above, to the numbers */
-.logos__title { max-width: var(--max); margin: 0 auto; padding: 0 5%; font: 500 30px/1.2 var(--f-head); letter-spacing: -.01em; color: var(--g-500); text-align: center; }
+.logos__title { max-width: var(--max); margin: 0 auto; padding: 0 5%; font: 500 30px/1.2 var(--f-head); letter-spacing: -.01em; color: var(--g-700); text-align: center; }   /* Review 10 Dec: two shades darker, g-700 */
 .marquee { margin-top: 32px; overflow: hidden; width: 100%;
   /* Soft fade at the left and right edges instead of a hard cut */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
@@ -12,3 +12,13 @@
 .logo-cell img { position: relative; width: calc(var(--w) * .8px + 8px); max-width: 100%; height: auto; transition: transform .35s cubic-bezier(.2,.7,.2,1); }   /* --w per logo, see LOGOS in js/data/content.js */
 .logo-cell:hover img { transform: scale(1.2); }
 
+
+/* Review 10 Dec: at some device sizes (Chrome device mode) the white Numbers and Logos sections meet on a fractional
+   pixel and the dark hero pinned behind them shows through as a thin grey line above "Members from leading
+   organisations". A 2px white edge over the seam hides it. */
+.logos { box-shadow: 0 -2px 0 0 #fff; }
+@media (min-width: 761px) { .logo-cell img { width: calc((var(--w) * .8px + 8px) * 1.15); } }   /* Review 11 Dec: logos 15% larger on desktop */
+@media (min-width: 761px) { .logo-cell img { width: calc((var(--w) * .8px + 8px) * 1.07); } }   /* Review 11 Dec: 7% larger than the original, not 15% */
+@media (min-width: 761px) { .logo-cell img { width: calc((var(--w) * .8px + 8px) * 1.18); } }   /* Review 11 Dec: another 10% (about 18% over the original) */
+.marquee { margin-top: 40px; }   /* Review 11 Dec: 40px between "Members from leading organisations" and the logo strip */
+@media (max-width: 760px) { .logo-cell img { width: calc((var(--w) * .8px + 8px) * 1.2); } }   /* Review 14 Dec: logos 20% larger on phones; desktop unchanged */

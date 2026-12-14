@@ -2,7 +2,7 @@
    The author's photo shows only as the small round avatar at the foot.
    Blogs list (blogs.html): a grid of post cards with the live page's filters (year, month) plus a search
    over title, author, role and company. Posts come from BLOGS in js/data/content.js. */
-import { BLOGS } from '../data/content.js';
+import { BLOGS } from '../data/content.js?v=13';
 import { $, $$, esc } from '../lib/dom.js';
 import { appear } from './appear.js';
 
@@ -45,6 +45,6 @@ export function initBlogs() {
   q.addEventListener('input', render);
   year.addEventListener('change', render);
   month.addEventListener('change', render);
-  appear(['.blogs__head', '.blogs__bar']);
+  appear(['.post__crumb', '.blogs__head', '.blogs__bar']);
   render();
 }

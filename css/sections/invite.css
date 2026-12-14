@@ -116,7 +116,7 @@
 .invite__wrap { min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
   padding-top: clamp(20px, 3vh, 48px); padding-bottom: clamp(20px, 3vh, 48px); }
 @media (min-width: 981px) and (max-height: 900px) {
-  .ic__side { padding-top: 32px; }
+  .ic__side { padding-top: 48px; }
   .ic__list { margin-top: 28px; gap: 16px; }
   .ic__main { padding: 24px 48px 18px; height: min(640px, calc(100svh - 64px)); }
   .ic__title { font-size: clamp(30px, 3.2vw, 40px); }
@@ -195,3 +195,24 @@
 }
 @media (max-width: 760px) { .ic__main { order: 0; } }   /* phones: benefits first, the form under them */
 .burst { top: -12px; }   /* Review 8 Dec: the wheel sits a little higher, so more of it shows above the card foot */
+
+/* Review 10 Dec: on phones the wheel at the foot of the benefits panel shows about 10% less, so the card is shorter. */
+@media (max-width: 760px) { .burst-box { height: clamp(113px, 17vh, 158px); } }
+/* Review 10 Dec: the "By continuing, you agree to our..." line 12px on phones. */
+@media (max-width: 760px) { .ic__main .ic__terms { font-size: 12px; } }
+/* Review 10 Dec: on desktop the terms line sits 40px above the foot of the card (was 18-24px). */
+@media (min-width: 981px) { .ic__main { padding-bottom: 40px; } }
+
+/* Review 11 Dec: on short desktop screens the join card fields are 40px tall (the event form keeps its 44px). */
+@media (min-width: 981px) and (max-height: 900px) { .in { height: 40px; } }
+
+/* Review 11 Dec: the join section sits on a light beige (the blog page wash: brand beige over white, a touch warmer at
+   the top) instead of the grey paper. */
+.invite { background: linear-gradient(180deg, rgba(232, 210, 153, .16), rgba(232, 210, 153, .07)), #fff; }
+.invite { background: linear-gradient(180deg, rgba(232, 210, 153, .09), rgba(232, 210, 153, .04)), #fff; }   /* Review 11 Dec: lighter beige (was .16 > .07) */
+.invite { background: var(--paper); }   /* Review 11 Dec: the join section back on the grey paper */
+.invite { border-top: 1px solid #e6e6e6; }   /* Review 11 Dec: a light grey rule above the join section on every page */
+.page-blogs .invite { border-top: 0; }   /* Review 11 Dec: no rule above the join section on the Blogs list */
+@media (min-width: 981px) and (max-height: 900px) { .ic__side { padding-top: 48px; } }   /* Review 11 Dec: more room above the benefits pill on short desktops (was 32px) */
+.pane--login .ic__google { margin-top: 40px; }   /* Review 11 Dec: 40px between the intro and "Continue with Google" (was 28px) */
+.form .in { height: 40px; }   /* Review 11 Dec: join form fields 40px tall, same as the event form */

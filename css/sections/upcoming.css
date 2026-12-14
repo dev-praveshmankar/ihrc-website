@@ -106,3 +106,8 @@
   background-image: radial-gradient(circle, rgba(0, 44, 33, .16) 1px, transparent 1.4px); background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 35%, #000 100%);
           mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 35%, #000 100%); }
+@media (min-width: 761px) { .upc .wrap { padding-top: 80px; padding-bottom: 80px; } }   /* Review 11 Dec: 80px above and below Upcoming events on desktop */
+@media (min-width: 761px) {   /* Review 11 Dec: roomier event card top on desktop */
+  .ucard__top { padding: 40px 32px 32px; gap: 24px; }
+  .ucard__copy { gap: 12px; }
+}

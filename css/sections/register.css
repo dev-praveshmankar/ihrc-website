@@ -54,3 +54,166 @@ html.reg-open { overflow: hidden; }
   .reg__actions { flex-direction: column-reverse; }
   .reg__actions .btn { width: 100%; }
 }
+
+/* Review 11 Dec: the head takes the join card's green (dark forest easing to green, left to right, with its fine dots),
+   white heading, light line; the close button turns to a light outline on it. The event strip (date, Google Meet, title)
+   repeated the event card behind the dialog, so it shows only on the "sent" step, where it confirms what was booked. */
+.reg__head { background:
+    radial-gradient(circle, rgba(255, 255, 255, .05) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(90deg, var(--forest) 0%, var(--forest-2) 45%, var(--green) 85%, var(--green-data) 100%); color: #fff; }
+.reg__head::after { content: none; }
+.reg__p { color: var(--g-100); }
+.reg__x { border-color: rgba(255, 255, 255, .35); background: transparent; color: #fff; }
+.reg__x:hover { border-color: #fff; }
+.reg:not([data-step="sent"]) .reg__event { display: none; }
+/* Review 11 Dec (round 2): the dark green was too loud. A light mint wash instead (left to right, fading), with the faint
+   dots; dark heading and grey line again; the close button back to its white square. */
+.reg__head { color: var(--ink); background:
+    radial-gradient(circle, rgba(0, 44, 33, .05) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgba(118, 221, 172, .32) 0%, rgba(118, 221, 172, .16) 55%, rgba(118, 221, 172, .06) 100%), #fff; }
+.reg__p { color: var(--g-600); }
+.reg__x { border-color: #e6e6e6; background: #fff; color: var(--ink); }
+.reg__x:hover { border-color: var(--ink); }
+.reg .reg__event { display: none; }   /* Review 11 Dec: the event strip is not shown on any step, the sent screen included */
+/* Review 11 Dec (round 3, after a calendar-app reference): much quieter. A pale mint tint at the very top that fades
+   down into the white of the form, so there is no edge between head and body; a faint grid in the tint that fades with it. */
+.reg__head { background: linear-gradient(180deg, rgba(118, 221, 172, .16) 0%, rgba(118, 221, 172, .05) 60%, #fff 100%); }
+.reg__head::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 1;
+  background: linear-gradient(rgba(0, 44, 33, .045) 1px, transparent 1px) 0 0 / 40px 40px,
+              linear-gradient(90deg, rgba(0, 44, 33, .045) 1px, transparent 1px) 0 0 / 40px 40px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+.reg__head { background: linear-gradient(180deg, rgba(118, 221, 172, .30) 0%, rgba(118, 221, 172, .12) 60%, #fff 100%); }   /* Review 11 Dec: a little more green (top .16 > .30) */
+.reg__head::after { background: radial-gradient(circle, rgba(0, 44, 33, .07) 1px, transparent 1.3px) 0 0 / 18px 18px; }   /* Review 11 Dec: our fine dots instead of the square grid, fading out with the tint */
+/* Review 11 Dec: beige like the blog page's author card band instead of mint: brand beige strongest on the left, easing
+   right, and fading down into the white form; no dots. */
+.reg__head { background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 30%, #fff 100%),
+    linear-gradient(90deg, rgba(232, 210, 153, .55) 0%, rgba(232, 210, 153, .28) 55%, rgba(232, 210, 153, .1) 100%), #fff; }
+.reg__head::after { content: none; }
+/* Review 11 Dec: back to green, tinted from the deep brand green (--green #0b7443) rather than mint, so it reads as a
+   richer green while staying light; fades down into the white form; the fine dots fade with it. */
+.reg__head { background: linear-gradient(180deg, rgba(11, 116, 67, .16) 0%, rgba(11, 116, 67, .06) 60%, #fff 100%), #fff; }
+.reg__head::after { content: ""; background: radial-gradient(circle, rgba(0, 44, 33, .08) 1px, transparent 1.3px) 0 0 / 18px 18px; }
+/* Review 11 Dec (after a payments-dialog reference): the head is an inset panel, 8px in from the dialog's edges with its
+   own rounded corners, filled with the join card's greens minus the near-black end: deep green at the top left through
+   green to mint at the bottom right, the fine dots in white. White heading and line; the close button a light outline. */
+.reg__head { margin: 8px 8px 0; border-radius: 8px; color: #fff;
+  background: radial-gradient(circle, rgba(255, 255, 255, .09) 1px, transparent 1.3px) 0 0 / 18px 18px,
+              linear-gradient(135deg, var(--green) 0%, var(--green-data) 55%, var(--mint) 100%); }
+.reg__head::after { content: none; }
+.reg__p { color: rgba(255, 255, 255, .85); }
+.reg__x { top: 24px; right: 24px; border-color: rgba(255, 255, 255, .45); background: transparent; color: #fff; }
+.reg__x:hover { border-color: #fff; }
+@media (max-width: 760px) { .reg__head { border-radius: 12px; } .reg__x { top: 20px; right: 20px; } }
+.reg__head { background: radial-gradient(circle, rgba(255, 255, 255, .09) 1px, transparent 1.3px) 0 0 / 18px 18px, linear-gradient(135deg, var(--forest-2) 0%, var(--green) 55%, var(--green-data) 100%); }   /* Review 11 Dec: one shade darker (forest-2 > green > green-data; was green > green-data > mint) */
+.reg__head { background: radial-gradient(circle, rgba(255, 255, 255, .09) 1px, transparent 1.3px) 0 0 / 18px 18px, linear-gradient(135deg, var(--forest-2) 0%, var(--green) 55%, color-mix(in srgb, var(--green-data) 50%, var(--green)) 100%); }   /* Review 11 Dec: right end half a step darker (between green-data and green) */
+.reg__form .in { height: 44px; }   /* Review 11 Dec: every field in the event form 44px tall (phone included) */
+.reg__t { font: 500 24px/1.15 var(--f-head); letter-spacing: -.02em; }   /* Review 11 Dec: popup heading 24px (was 28) */
+.reg__p { font-size: 14px; }   /* Review 11 Dec: line under it 14px (was 15) */
+.reg__x { border: 0; background: rgba(255, 255, 255, .12); transition: background-color .2s ease; }   /* Review 11 Dec: no outline, a faint white fill */
+.reg__x:hover { background: rgba(255, 255, 255, .22); }
+.reg .reg__head { padding: 24px; }   /* Review 11 Dec: 24px on every side (all screens) */
+
+/* Review 11 Dec: error line under a wrong field after Submit (js/sections/register.js), in the same red as the required star. */
+.fl__err { margin-top: -2px; font-size: 13px; font-weight: 400; line-height: 1.35; color: #c2412d; }
+.fl__err[hidden] { display: none; }
+.reg__submit { background: var(--green); border-color: var(--green); }   /* Review 11 Dec: the deep green of the header gradient, not near-black Forest */
+.reg__submit:hover:not(:disabled) { background: color-mix(in srgb, var(--green) 85%, #000); border-color: color-mix(in srgb, var(--green) 85%, #000); }
+
+/* Review 11 Dec (premium form, after a reference): the head runs edge to edge across the top (no inset), in deep greens
+   with two faint arcs and a soft glow at the top right, and a calendar tile beside the heading. The form sits on a white
+   sheet whose rounded top rises over the head. Fields get a light grey fill and a leading icon (person, building, phone,
+   mail); +91 is its own box. A hairline above Cancel / Submit; Submit in a green gradient with a soft green glow.
+   The previous version is kept in backup/register-before-premium/. */
+.reg .reg__head { margin: 0; border-radius: 12px 12px 0 0; padding: 28px 88px 44px 28px; color: #fff; overflow: hidden;
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 20px; align-items: center;
+  background: radial-gradient(ellipse 45% 90% at 100% 0%, rgba(118, 221, 172, .22), transparent 70%),
+              linear-gradient(120deg, var(--forest) 0%, var(--forest-2) 45%, var(--green) 100%); }
+.reg__head::before, .reg__head::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(118, 221, 172, .28); background: none; opacity: 1; -webkit-mask-image: none; mask-image: none; }
+.reg__head::before { width: 380px; height: 380px; top: -250px; right: -150px; }
+.reg__head::after { width: 300px; height: 300px; top: 60px; right: -170px; border-color: rgba(118, 221, 172, .16); }
+.reg__ic { grid-row: 1 / span 2; position: relative; z-index: 1; width: 56px; height: 56px; display: grid; place-items: center;
+  border-radius: 12px; background: linear-gradient(145deg, rgba(118, 221, 172, .28), rgba(118, 221, 172, .1));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 6px 16px -6px rgba(0, 0, 0, .45); }
+.reg__ic svg { width: 26px; height: 26px; fill: none; stroke: var(--mint); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.reg__t, .reg__p { grid-column: 2; z-index: 1; }
+.reg__p { margin-top: 6px; color: rgba(255, 255, 255, .82); }
+.reg__x { top: 24px; right: 24px; z-index: 2; border-radius: 10px; }
+
+.reg .reg__pane { position: relative; z-index: 1; margin-top: -16px; background: #fff; border-radius: 16px 16px 0 0; padding: 28px 32px 28px; }
+.reg__form { gap: 20px 24px; }
+.reg__form .fl { font-size: 15px; gap: 8px; }
+
+/* Fields: light grey fill, leading icon, white on focus */
+.reg__form .in { height: 48px; background: #f6f7f6; border-color: #e1e5e2; border-radius: 10px; transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.rin { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.rin input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; font: inherit; font-size: 15px; font-weight: 400; color: var(--ink); }
+.rin input::placeholder { color: var(--g-400); }
+.rin__i { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--g-500); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s ease; }
+.reg__form .rin:focus-within { background: #fff; border-color: var(--green); box-shadow: 0 0 0 3px rgba(11, 116, 67, .14); }
+.rin:focus-within .rin__i { stroke: var(--green); }
+.reg__form .rin:has([aria-invalid]) { border-color: #c2412d; background: #fff; }
+.rin:has([aria-invalid]) .rin__i { stroke: #c2412d; }
+.rphone { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.reg__form .rphone__cc { display: flex; align-items: center; justify-content: center; padding: 0 16px; font-weight: 500; color: var(--g-700); }
+
+/* Hairline above the buttons; Submit in a green gradient with a soft glow */
+.reg__actions { margin-top: 4px; padding-top: 20px; border-top: 1px solid #ececec; }
+.reg__actions .btn { border-radius: 10px; }
+.reg__submit { background: linear-gradient(135deg, var(--forest-2), var(--green)); border: 0; box-shadow: 0 10px 22px -10px rgba(11, 116, 67, .65); }
+.reg__submit:hover:not(:disabled) { background: linear-gradient(135deg, var(--forest-2), color-mix(in srgb, var(--green) 85%, #000)); box-shadow: 0 12px 26px -10px rgba(11, 116, 67, .8); }
+
+@media (max-width: 760px) {
+  .reg .reg__head { border-radius: 16px 16px 0 0; padding: 20px 64px 36px 20px; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
+  .reg__ic { width: 44px; height: 44px; border-radius: 10px; }
+  .reg__ic svg { width: 22px; height: 22px; }
+  .reg__x { top: 18px; right: 16px; }
+  .reg .reg__pane { padding: 24px 20px; }
+  .reg__form { gap: 16px; }
+}
+
+/* Review 11 Dec (round 2): fields match the join card's "Tell us more about yourself" form (white, same border, corners
+   and focus ring); no grey fill. Leading icons are shared by both forms (.rin). Phone keeps the attached +91 box and no
+   phone icon, as in the join form. Behind the head: the India HR Community mark, large and faint, at the right, instead
+   of the arcs. */
+.reg__form .in { background: #fff; border-color: #cfd5d1; border-radius: var(--r-sm); }
+.rin { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.rin:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(11, 116, 67, .14); }
+.reg__form .rin:focus-within { background: #fff; }
+.rin:has([aria-invalid]) { border-color: #c2412d; }
+.reg__form .rin:has([aria-invalid]) { border-color: #c2412d; }
+.reg__actions .btn { border-radius: var(--r-xs); }
+
+.reg__head::before { content: none; }
+.reg__head::after { content: ""; position: absolute; width: 260px; height: 260px; top: -70px; right: -60px; left: auto;
+  border: 0; border-radius: 0; opacity: .14; pointer-events: none;
+  background: url("../../assets/images/global/ihrc-mark.svg") center / contain no-repeat; }
+@media (max-width: 760px) { .reg__head::after { width: 180px; height: 180px; top: -50px; right: -50px; } }
+.reg__form .in { height: 40px; }   /* Review 11 Dec: event form fields 40px tall (phone included) */
+.reg__submit { background: var(--green); box-shadow: none; }   /* Review 11 Dec: solid deep green, no gradient or glow */
+.reg__submit:hover:not(:disabled) { background: color-mix(in srgb, var(--green) 85%, #000); box-shadow: none; }
+.reg__form .in, .form .in { border-radius: 4px; }   /* Review 11 Dec: field corners 4px max, both forms */
+.rin__i { width: 18px; height: 18px; }   /* Review 11 Dec: field icons 18px (was 20px), both forms */
+/* Review 11 Dec: the LinkedIn logo (filled, from the user's file) in the same grey as the other field icons, a touch smaller
+   so its weight matches the line icons. */
+.rin__i--fill { fill: var(--g-500); stroke: none; width: 15px; height: 15px; }
+.rin:focus-within .rin__i--fill { fill: var(--green); }
+/* Review 11 Dec: the thank-you step drops the green head (it only repeats the form's title); the badge and Done sit on
+   plain white, and the close button turns grey on white. */
+.reg[data-step="sent"] .reg__head { display: none; }
+.reg[data-step="sent"] .reg__pane { margin-top: 0; border-radius: 12px; }
+.reg[data-step="sent"] .reg__x { background: var(--g-100); color: var(--ink); }
+.reg[data-step="sent"] .reg__x:hover { background: #e3e6e4; }
+.reg__head::after { width: 440px; height: 440px; top: -270px; right: -250px; }   /* Review 11 Dec: the mark bigger and zoomed in, centred just off the top-right corner so only its bottom-left quarter shows */
+@media (max-width: 760px) { .reg__head::after { width: 300px; height: 300px; top: -190px; right: -170px; } }
+.reg__head::after { width: 340px; height: 340px; top: -170px; right: -150px; }   /* Review 11 Dec: less zoom (was 440px); more of the mark shows, bottom-left still leading */
+@media (max-width: 760px) { .reg__head::after { width: 240px; height: 240px; top: -120px; right: -110px; } }
+/* Review 11 Dec: head back on the thank-you step (it carries the only text there); undoes the hide above. */
+.reg[data-step="sent"] .reg__head { display: grid; }
+.reg[data-step="sent"] .reg__pane { margin-top: -16px; border-radius: 16px 16px 0 0; }
+.reg[data-step="sent"] .reg__x { background: rgba(255, 255, 255, .12); color: #fff; }
+.reg[data-step="sent"] .reg__x:hover { background: rgba(255, 255, 255, .22); }
+.reg__sent { text-align: center; }
+.reg__sent .sent__t { font-size: 26px; }   /* Review 11 Dec: thank-you heading and line under the badge */
+.reg__sent .sent__p { margin-top: 8px; }

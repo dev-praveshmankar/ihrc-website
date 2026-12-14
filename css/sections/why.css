@@ -33,3 +33,6 @@
 .why::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background: linear-gradient(180deg, transparent 35%, rgba(232, 210, 153, .07) 100%); }
 @media (max-width: 760px) { .why__grid { row-gap: 24px; } }   /* Review 8 Dec: 24px between the stat and the paragraphs on phones (tablet keeps 32px) */
+
+/* Review 10 Dec: the 70% label 16px on phones (18 on desktop). */
+@media (max-width: 760px) { .why__lbl { font-size: 16px; } }

@@ -1,16 +1,16 @@
 /* Entry point. One module per section, in page order. */
 import { ScrollTrigger, prefersReducedMotion } from './lib/motion.js';
-import { initSmoothScroll, smoothScrollTo } from './lib/smooth.js';
-import { initHeader } from './sections/header.js';
+import { initSmoothScroll, smoothScrollTo } from './lib/smooth.js?v=2';
+import { initHeader } from './sections/header.js?v=27';
 import { initDoor } from './sections/door.js';
 import { initSound } from './sections/sound.js';
 import { initNumbers } from './sections/numbers.js';
-import { initLogos } from './sections/logos.js';
-import { initUpcoming } from './sections/upcoming.js';
-import { initRegister } from './sections/register.js';
-import { initMembers } from './sections/members.js';
-import { initRecord } from './sections/record.js';
-import { initGatherings } from './sections/gatherings.js';
+import { initLogos } from './sections/logos.js?v=2';
+import { initUpcoming } from './sections/upcoming.js?v=2';
+import { initRegister } from './sections/register.js?v=2';
+import { initMembers } from './sections/members.js?v=13';
+import { initRecord } from './sections/record.js?v=2';
+import { initGatherings } from './sections/gatherings.js?v=7';
 import { initTeams } from './sections/teams.js';
 import { initGlow } from './sections/glow.js';
 import { initPattern } from './sections/pattern.js';

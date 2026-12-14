@@ -17,6 +17,37 @@ function valid() {
   return { name: !!v('name'), company: !!v('company'), phone: PHONE.test(v('phone')), email: EMAIL.test(v('email')) };
 }
 
+/* Review 11 Dec: errors show after Submit, as a short line under each wrong field (Submit is never disabled).
+   Draft wording, to be confirmed. */
+const MSG = {
+  name: () => 'Please enter your full name',
+  company: () => 'Please enter your company name',
+  phone: (v) => (v ? 'Enter a valid 10-digit mobile number' : 'Please enter your phone number'),
+  email: (v) => (v ? 'Enter a valid email address' : 'Please enter your email address'),
+};
+
+// The error line under a field (made once, after the input), linked to it for screen readers.
+function errEl(name) {
+  const input = form.elements[name], label = input.closest('.fl');
+  let el = label.querySelector('.fl__err');
+  if (!el) {
+    el = document.createElement('span');
+    el.className = 'fl__err';
+    el.id = `reg-err-${name}`;
+    label.appendChild(el);
+    input.setAttribute('aria-describedby', el.id);
+  }
+  return el;
+}
+
+function mark(name, bad) {
+  const input = form.elements[name];
+  input.toggleAttribute('aria-invalid', bad);
+  const el = errEl(name);
+  el.textContent = bad ? MSG[name]((input.value || '').trim()) : '';
+  el.hidden = !bad;
+}
+
 function show(step) {
   $$('[data-reg-pane]', dlg).forEach((p) => { p.hidden = p.dataset.regPane !== step; });
   dlg.dataset.step = step;
@@ -37,17 +68,16 @@ export function initRegister() {
     if (back) { const b = back; back = null; b.focus({ preventScroll: true }); }
   });
 
-  // Phone: digits only. Submit unlocks once every field is valid; a field marked wrong clears as soon as it is right.
+  // Phone: digits only. A field marked wrong clears (border and line) as soon as it is right.
   form.addEventListener('input', (e) => {
     if (e.target.name === 'phone') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
     const ok = valid();
-    if (e.target.hasAttribute('aria-invalid') && ok[e.target.name]) e.target.removeAttribute('aria-invalid');
-    submit.disabled = !Object.values(ok).every(Boolean);
+    if (e.target.hasAttribute('aria-invalid') && ok[e.target.name]) mark(e.target.name, false);
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const ok = valid(), bad = Object.keys(ok).filter((k) => !ok[k]);
-    Object.keys(ok).forEach((k) => form.elements[k].toggleAttribute('aria-invalid', !ok[k]));
+    Object.keys(ok).forEach((k) => mark(k, !ok[k]));
     if (bad.length) { form.elements[bad[0]].focus(); return; }
     // TODO(dev): POST name, company, phone and email with the event id to the registration API.
     show('sent');
@@ -62,8 +92,8 @@ export function openRegister({ when, title, from }) {
   if (!dlg) return;
   back = from || null;
   form.reset();
-  $$('[aria-invalid]', form).forEach((el) => el.removeAttribute('aria-invalid'));
-  submit.disabled = true;
+  Object.keys(MSG).forEach((k) => mark(k, false));
+  submit.disabled = false;
   const ev = $('[data-reg-event]', dlg);
   ev.innerHTML = '';
   if (when) { const w = when.cloneNode(true); w.className = 'ucard__when reg__when'; ev.appendChild(w); }

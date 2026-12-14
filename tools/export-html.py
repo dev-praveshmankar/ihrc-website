@@ -12,8 +12,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(f"~/Downloads/IHRC-Homepage-{datetime.date.today().isoformat()}.html")
 MIME = {'.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.json': 'application/json'}
 
-def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
+def read(p): return open(os.path.join(ROOT, p.split('?')[0]), encoding='utf-8').read()
 def data_uri(p):
+    p = p.split('?')[0]
     ext = os.path.splitext(p)[1].lower()
     b = open(os.path.join(ROOT, p), 'rb').read()
     return f"data:{MIME.get(ext) or mimetypes.guess_type(p)[0]};base64,{base64.b64encode(b).decode()}"
@@ -35,7 +36,7 @@ html = read('index.html')
 html = html.replace('<html lang="en">', '<html lang="en" data-single>', 1)   # one file: no join.html, so the join flow stays in the card
 html = re.sub(r'<link rel="preload"[^>]*>\n?', '', html)
 html = html.replace('<link rel="stylesheet" href="css/fonts.css">\n', '')
-html = html.replace('<link rel="stylesheet" href="css/main.css">', f'<style>\n{css}\n</style>')
+html = re.sub(r'<link rel="stylesheet" href="css/main\.css(\?[^"]*)?">', lambda m: f'<style>\n{css}\n</style>', html)
 def attr(m):
     name, val = m.group(1), m.group(2)
     # Images go in the shared table (window.__ASSETS) once and are filled in at load, so a photo used several times
@@ -98,9 +99,9 @@ document.addEventListener('DOMContentLoaded', function () {{
   import(urls['js/main.js']);
 }})();
 </script>"""
-html = html.replace('<script type="module" src="js/main.js"></script>', boot)
+html = re.sub(r'<script type="module" src="js/main\.js(\?[^"]*)?"></script>', lambda m: boot, html)
 html = html.replace('<head>', '<head>\n<!-- Single-file export of the IHRC homepage prototype (all styles, fonts, images and scripts inlined). -->', 1)
-for bad in (r'(?<![-\w])src="assets/', r'(?<![-\w])srcset="assets/', r'href="css/', r'src="js/main\.js"'):   # data-x-src is fine
+for bad in (r'(?<![-\w])src="assets/', r'(?<![-\w])srcset="assets/', r'href="css/', r'src="js/main\.js'):   # data-x-src is fine
     assert not re.search(bad, html), bad
 open(OUT, 'w', encoding='utf-8').write(html)
 print(f'{OUT}: {os.path.getsize(OUT)/1e6:.1f} MB, {len(order)} modules, {len(assets)} images')

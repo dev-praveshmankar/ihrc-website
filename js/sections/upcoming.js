@@ -5,7 +5,7 @@
 import { $, $$, esc } from '../lib/dom.js';
 import { gsap, prefersReducedMotion } from '../lib/motion.js';
 import { UPCOMING_EVENTS } from '../data/content.js';
-import { openRegister } from './register.js';
+import { openRegister } from './register.js?v=2';
 
 const ICON = {
   cal: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 1.5v2.25M12 1.5v2.25M3.75 2.25h10.5c.83 0 1.5.67 1.5 1.5v10.5c0 .83-.67 1.5-1.5 1.5H3.75c-.83 0-1.5-.67-1.5-1.5V3.75c0-.83.67-1.5 1.5-1.5zM2.25 6.75h13.5M6 9.75h.01M9 9.75h.01M12 9.75h.01M6 12.75h.01M9 12.75h.01M12 12.75h.01"/></svg>',

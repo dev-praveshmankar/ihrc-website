@@ -1,7 +1,7 @@
 /* NUMBERS */
 .numbers { background: #fff; color: var(--ink); }   /* white, so it stands apart from the dark video hero it slides over */
 .numbers .wrap { padding-top: var(--section-y); padding-bottom: calc(var(--section-y) / 2); }   /* half gap to the logos below (with .logos padding-top) */
-.numbers__title { font: 500 30px/1.2 var(--f-head); letter-spacing: -.01em; color: var(--g-500); text-align: center; }   /* same as the logos heading */
+.numbers__title { font: 500 30px/1.2 var(--f-head); letter-spacing: -.01em; color: var(--g-700); text-align: center; }   /* same as the logos heading (Review 10 Dec: two shades darker, g-700) */
 .numbers__head { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 24px; }
 .numbers__grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line-light); background: #fff; }   /* boxed white cells */
 .num { padding: 32px 28px 28px; border-left: 1px solid var(--line-light); }
@@ -15,3 +15,11 @@
 /* Light diagonal hatch band under the boxed numbers, closed by the same border. */
 .numbers__hatch { height: 56px; border: 1px solid var(--line-dark); border-top: 0;
   background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .07) 0 1px, transparent 1px 9px); }
+.numbers .accent { color: color-mix(in srgb, var(--beige) 55%, var(--beige-deep)); }   /* Review 11 Dec: the + and M+ closer to the main beige (was the deep beige) */
+.numbers .accent { color: #b68e2c; }   /* Review 11 Dec: the + and M+ in the colour the user picked */
+.numbers .accent { color: var(--green); }   /* Review 11 Dec: the + and M+ in the deep green (6.2:1 on white) instead of beige */
+.numbers .accent { color: var(--green-data); }   /* Review 11 Dec: a shade lighter, the green of the bars below */
+.num__bar i { background: var(--beige); }   /* Review 11 Dec: the line under each number in the main beige (green now on the + instead) */
+.numbers .accent { color: var(--green); }   /* Review 11 Dec: back to the deep green */
+.numbers .accent { color: var(--green-data); }   /* Review 11 Dec: #049d5e, 3.5:1 on white (AA for the large figures) */
+@media (min-width: 761px) { .num__v { font-size: 74px; } }   /* Review 11 Dec: figures 74px on desktop (were 64px) */

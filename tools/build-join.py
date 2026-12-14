@@ -21,6 +21,8 @@ def links(x):
     return re.sub(r'href="#([a-z][\w-]*)"', r'href="index.html#\1"', x)
 
 header, footer = links(header), links(footer)
+# Review 10 Dec: inner pages leave out the homepage-only items Member benefits and Conversations (header and menu).
+header = re.sub(r'\n\s*<a[^>]*href="index\.html#(members|record)"[^>]*>[^<]*</a>', '', header)
 
 # invite: drop the login pane and open on the details form
 i, j = inv.index('<div class="pane pane--login"'), inv.index('<div class="pane pane--details"')
@@ -50,7 +52,7 @@ out = f'''{head}<body class="page-join">
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="js/join.js"></script>
+<script type="module" src="js/join.js?v=27"></script>
 </body>
 </html>
 '''

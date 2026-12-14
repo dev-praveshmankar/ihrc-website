@@ -12,7 +12,7 @@
 @media (prefers-reduced-motion: reduce) { .foot::before { animation: none; } }
 .foot .wrap { padding-top: 64px; padding-bottom: 32px; }
 .foot__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
-@media (min-width: 1101px) { .foot__grid { grid-template-columns: 1.2fr 1fr 1fr 1.4fr .9fr; } }   /* logo, events, community, contact (long email), find us on */
+@media (min-width: 1101px) { .foot__grid { grid-template-columns: 1.6fr 1fr 1.4fr .8fr; } }   /* logo, events, contact (long email), find us on (Review 10 Dec: no Community column; its links moved to the base row) */
 .foot__grid img { height: 52px; width: auto; }
 .foot__by { margin-top: 20px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--g-300); }
 .foot__by img { height: 20px; }
@@ -22,8 +22,18 @@
 .foot__social a { display: inline-flex; transition: transform .2s ease, opacity .2s ease; }
 .foot__social a:hover { opacity: .85; transform: translateY(-2px); }
 .foot__social svg { height: 26px; width: auto; }
-.foot__social a:first-child svg { height: 20px; }   /* the YouTube mark is wider than tall */
+.foot__social a:first-child svg { height: 17px; }   /* the YouTube mark is wider than tall (Review 10 Dec: 3px smaller) */
 .foot__base { margin-top: 56px; padding-top: 20px; border-top: 1px solid; border-image: var(--line-glow) 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #fff; }
 
 .foot__by a { display: inline-flex; transition: opacity .2s ease; } .foot__by a:hover { opacity: .75; }
 .foot__base a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Review 10 Dec: base row is the copyright on the left and the three policy pages on the right (no SEBI line, no underline). */
+.foot__base { align-items: center; }
+.foot__legal { display: flex; flex-wrap: wrap; gap: 8px 40px; }
+.foot__base .foot__legal a { text-decoration: none; color: var(--g-100); transition: color .2s ease; }
+.foot__base .foot__legal a:hover { color: #fff; opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .foot__legal { gap: 8px 24px; } }
+.foot__by img { height: 24px; }   /* Review 11 Dec: 1 Finance logo 20% larger (was 20px) */
+.foot__by img { height: 26px; }   /* Review 11 Dec: another 10% (was 24px) */
+.foot__by { margin-top: 28px; }   /* Review 11 Dec: 8px more space below the India HR Community logo (was 20px) */

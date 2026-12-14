@@ -3,7 +3,9 @@
    Then a three-column grid of white cards (see Card below). */
 .blogs { background: var(--paper); }   /* Review 9 Dec: soft grey page (back from white), as the blog page */
 .blogs .wrap { padding-top: 64px; padding-bottom: var(--section-y); }   /* Review 9 Dec: 64px above the heading */
-.blogs__head .h-xl { margin: 0; }
+.blogs__head .h-xl { margin: 0; font: 500 40px/1.15 var(--f-head); letter-spacing: -.03em; }   /* Review 10 Dec: 40px, as the blog and policy page titles */
+@media (max-width: 760px) { .blogs__head .h-xl { font-size: 28px; } }
+.blogs .post__crumb + .blogs__head { margin-top: 32px; }   /* breadcrumb, then the heading, as on the blog page */
 
 .blogs__bar { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
 .blogs__search { position: relative; flex: 0 1 360px; }
@@ -33,7 +35,7 @@
 .bcd:hover { opacity: 1; transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 44, 33, .035), 0 20px 40px -20px rgba(0, 44, 33, .225); }
 .bcd:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 
-.bcd__media { display: block; margin: 24px 24px 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-xs); background-color: var(--paper);   /* Review 9 Dec: light, not black; */
+.bcd__media { display: block; margin: 24px 24px 0; aspect-ratio: 16 / 9;   /* Review 10 Dec: 16:9 (was 3:2) */ overflow: hidden; border-radius: var(--r-xs); background-color: var(--paper);   /* Review 9 Dec: light, not black; */
   background-image: repeating-linear-gradient(135deg, var(--line-light) 0 1px, transparent 1px 14px); }                           /* inset by the same 24px as the text below */
 .bcd__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .bcd:hover .bcd__media img { transform: scale(1.04); }
@@ -62,3 +64,21 @@
   .bcd__foot { margin-top: 20px; }
 }
 .nl[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 var(--mint); }   /* the page you are on (Blogs) */
+
+/* Review 10 Dec: on phones the Blogs page has 40px above the breadcrumb and below the last card. */
+@media (max-width: 760px) { .blogs .wrap { padding-top: 40px; padding-bottom: 40px; } }
+@media (max-width: 760px) { .blogs .post__crumb + .blogs__head { margin-top: 16px; } }   /* Review 10 Dec: 16px from the breadcrumb to the heading on phones */
+
+/* Review 11 Dec: the Blogs list on the same ground as the blog page: faint beige over white, warmer at the top. */
+.blogs { background: linear-gradient(180deg, rgba(232, 210, 153, .16), rgba(232, 210, 153, .07) 1200px), #fff; }
+/* Review 11 Dec: search and filters without a border; the cards' soft shadow keeps them visible on the light ground. */
+.blogs__search input, .blogs__sel select { border: 0; box-shadow: 0 1px 2px rgba(0, 44, 33, .035), 0 10px 24px -14px rgba(0, 44, 33, .155); }
+.blogs__search input, .blogs__sel select { border: 1px solid rgba(232, 210, 153, .6); box-shadow: none; }   /* Review 11 Dec: back to a border, now a light beige (no shadow) */
+.blogs__search input, .blogs__sel select { border-color: rgba(232, 210, 153, .35); }   /* Review 11 Dec: lighter beige edge (was .6) */
+.blogs { background: linear-gradient(180deg, rgba(232, 210, 153, .16) 0, rgba(232, 210, 153, .16) 280px, rgba(232, 210, 153, .03) 520px), #fff; }   /* Review 11 Dec: beige behind the heading and search bar, fading much lighter from the cards down */
+.blogs { background: linear-gradient(180deg, rgba(232, 210, 153, .18) 0, rgba(232, 210, 153, 0) 220px), #fff; }   /* Review 11 Dec: beige only at the top, fading to white before the search bar (about 240px down) */
+@media (max-width: 760px) { .blogs { background: linear-gradient(180deg, rgba(232, 210, 153, .18) 0, rgba(232, 210, 153, 0) 160px), #fff; } }
+.blogs { background: linear-gradient(180deg, rgba(232, 210, 153, .18) 0, rgba(232, 210, 153, 0) 220px), color-mix(in srgb, var(--paper) 50%, #fff); }   /* Review 11 Dec: fades into a very light grey (half paper, half white), not white */
+@media (max-width: 760px) { .blogs { background: linear-gradient(180deg, rgba(232, 210, 153, .18) 0, rgba(232, 210, 153, 0) 160px), color-mix(in srgb, var(--paper) 50%, #fff); } }
+.bcd:hover { box-shadow: 0 1px 2px rgba(0, 44, 33, .03), 0 16px 32px -18px rgba(176, 140, 60, .32); }   /* Review 11 Dec: a softer, warm beige lift on hover instead of the dark green-grey */
+.blogs__search input, .blogs__sel select { border-color: rgba(232, 210, 153, .55); }   /* Review 11 Dec: beige edge one shade darker (was .35) */

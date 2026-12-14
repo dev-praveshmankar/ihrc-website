@@ -1,7 +1,7 @@
 /* Logo marquee: moves at a constant speed; scrolling only flips its direction. Pauses on hover. */
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/motion.js';
 import { $ } from '../lib/dom.js';
-import { LOGOS } from '../data/content.js';
+import { LOGOS } from '../data/content.js?v=14';
 
 export function initLogos() {
   const track = $('[data-track]');

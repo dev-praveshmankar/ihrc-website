@@ -5,7 +5,7 @@
    one before) and settle level as the row moves up the screen. */
 import { gsap, MQ } from '../lib/motion.js';
 import { $, esc } from '../lib/dom.js';
-import { EDITIONS, gatheringSrc } from '../data/content.js';
+import { EDITIONS, gatheringSrc } from '../data/content.js?v=26';
 
 const VIDEOS = 'https://youtube.com/@indiahrcommunity';
 

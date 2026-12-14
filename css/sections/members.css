@@ -147,3 +147,12 @@
   .members .bcard__icon svg { width: 22px; height: 22px; }
 }
 :root .members .bcard { border-radius: 8px; }   /* Review 8 Dec: 8px corners on the benefit cards, every screen size (photo clipped to them) */
+
+/* Review 10 Dec: tick circles 20 x 20 on phones (24 on desktop). */
+@media (max-width: 760px) { .bcard__ul svg { width: 20px; height: 20px; padding: 2.5px; } }
+
+/* Review 14 Dec: photo at 4:5 (portrait, like the uploads) on desktop; text column takes the rest */
+@media (min-width: 981px) {
+  .members .bcard { grid-template-columns: calc(100cqw - var(--mcard-h) * .8) minmax(0, 1fr); }   /* text column fixed at its full-size width (no rewrap while the card widens); only the photo grows */
+  .members .bcard__text .bcard__t, .members .bcard__text .bcard__ul { max-width: calc(50cqw - 144px); }   /* headings and points wrap as before (2-line headings) */
+}

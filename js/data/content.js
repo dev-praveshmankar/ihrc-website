@@ -8,15 +8,15 @@ const IMG = 'assets/images';
    Wide wordmarks come out shorter, compact marks taller. They render at 66.6% of these widths (56.6% on mobile), and never wider than their cell. */
 export const LOGOS = [
   ['amazon', 'Amazon', 95], ['microsoft', 'Microsoft', 122], ['oracle', 'Oracle', 136], ['walmart', 'Walmart', 117], ['havells', 'Havells', 118],
-  ['techmahindra', 'Tech Mahindra', 105], ['syngene', 'Syngene', 111], ['gehealthcare', 'GE HealthCare', 146], ['commbank', 'Commonwealth Bank', 170]
+  ['techmahindra', 'Tech Mahindra', 105], ['syngene', 'Syngene', 111], ['gehealthcare', 'GE HealthCare', 146], ['commbank', 'Commonwealth Bank', 98]
 ].map(([file, alt, w]) => ({ src: `${IMG}/logos/logo-${file}.svg`, alt, w }));
 
 /* Member benefits: one stacked card each (eyebrow name, heading, points) with a photo on the right (img). */
 export const REASONS = [
-  { name: 'Connect', img: `${IMG}/gatherings/desktop/gatherings-mixer-2024.jpg`, title: 'Build connections that matter', points: ['A verified network of HR and business leaders', 'Members-only peer discussions', 'Priority access to IHRC events'], quote: 'The conversations you cannot have on LinkedIn.', alt: 'You at the centre of the table, connecting to the seats around you and the wider network behind each one' },
-  { name: 'Learn', img: `${IMG}/gatherings/desktop/gatherings-conclave-2025.jpg`, title: 'Learn from those shaping the industry', points: ['Exclusive webinars and learning sessions', 'Insights and key takeaways from past events', 'Industry research and articles by fellow members'], quote: 'Real answers from people who have been there.', alt: 'One seat at the table speaking while signals travel across the room' },
-  { name: 'Grow', img: `${IMG}/gatherings/desktop/gatherings-conclave-2026.jpg`, title: 'Share your ideas. Build your voice', points: ['Publish your articles on the IHRC portal', 'Contribute to discussions on current HR issues', 'Get recognised for your contributions'], quote: 'Be known for how you think, not just your title.', alt: 'One seat moving to the centre of the table as every other seat points to it' },
-  { name: 'Thrive', img: `${IMG}/teams/desktop/teams-employee-financial-wellbeing.jpg`, title: 'Make financial wellbeing part of your workplace', points: ['Complimentary expert-led financial wellbeing sessions', 'Practical insights on personal finance, taxation and financial planning', 'Opportunities to organise sessions for your employees'], stat: '2 in 3 professionals say personal finances add to their stress during work hours.', source: '1 Finance workplace survey, 2026 (637 professionals, six metros)', alt: 'A steady pulse running across the table with every seat lit' }
+  { name: 'Connect', img: `${IMG}/benefits/benefit-connect.webp?v=2`, title: 'Build connections that matter', points: ['A verified network of HR and business leaders', 'Members-only peer discussions', 'Priority access to IHRC events'], quote: 'The conversations you cannot have on LinkedIn.', alt: 'You at the centre of the table, connecting to the seats around you and the wider network behind each one' },
+  { name: 'Learn', img: `${IMG}/benefits/benefit-learn.webp?v=4`, title: 'Learn from those shaping the industry', points: ['Exclusive webinars and learning sessions', 'Insights and key takeaways from past events', 'Industry research and articles by fellow members'], quote: 'Real answers from people who have been there.', alt: 'One seat at the table speaking while signals travel across the room' },
+  { name: 'Grow', img: `${IMG}/benefits/benefit-grow.webp?v=4`, title: 'Share your ideas. Build your voice', points: ['Publish your articles on the IHRC portal', 'Contribute to discussions on current HR issues', 'Get recognised for your contributions'], quote: 'Be known for how you think, not just your title.', alt: 'One seat moving to the centre of the table as every other seat points to it' },
+  { name: 'Thrive', img: `${IMG}/benefits/benefit-thrive.webp?v=4`, title: 'Make financial wellbeing part of your workplace', points: ['Complimentary expert-led financial wellbeing sessions', 'Practical insights on personal finance, taxation and financial planning', 'Opportunities to organise sessions for your employees'], stat: '2 in 3 professionals say personal finances add to their stress during work hours.', source: '1 Finance workplace survey, 2026 (637 professionals, six metros)', alt: 'A steady pulse running across the table with every seat lit' }
 ];
 
 
@@ -43,13 +43,13 @@ export const speakerSrc = (file) => `${IMG}/gatherings/speakers/${file}`;
    PLACEHOLDER picks until the final highlight videos are chosen: Conclave 2026 = "Event Highlights & Key Moments",
    Conclave 2025 = "Richa Singh Interview", Mixer 2024 = "Mumbai HR Mixer 2024 - Highlights". */
 export const EDITIONS = [
-  { file: 'gatherings-conclave-2026.jpg', pos: '50% 14%', youtube: 'bRnUVI8e1-g', label: 'INDIA HR CONCLAVE 2026', title: 'The Human Edge', watch: 'Watch India HR Conclave 2026', meta: '500+ founders, HR heads & CXOs | 20+ speakers',
+  { file: 'gatherings-conclave-2026-thumb.webp', pos: '42% 50%', youtube: 'bRnUVI8e1-g', label: 'INDIA HR CONCLAVE 2026', title: 'The Human Edge', watch: 'Watch India HR Conclave 2026', meta: '500+ founders, HR heads & CXOs | 20+ speakers',
     intro: 'As AI takes on more tasks, what remains uniquely human? The Human Edge explored the judgement, empathy and trust that shape leadership, employee wellbeing and the future of work.',
     peopleLabel: 'SPEAKERS', people: [['S. Ramann', 'Chairperson, PFRDA'], ['Dilip Sinha', 'President & CHRO, Jindal Steel Ltd'], ['Prabir Jha', 'Founder & CEO, Prabir Jha People Advisory'], ['Mussarat Hussain', 'Head of HR, Suzuki R&D Center, India'], ['Padma Priya Saraswatula', 'Partner & Executive Director, IBM Consulting'], ['Mukesh Jain', 'CTO & Executive Vice President, Capgemini']] },
-  { file: 'gatherings-conclave-2025.jpg', pos: '50% 40%', youtube: 'IX37EZMgW-k', label: 'INDIA HR CONCLAVE 2025', title: 'Empower. Upskill. Grow.', watch: 'Watch India HR Conclave 2025', meta: '4 April 2025 · Courtyard by Marriott, Bengaluru · 200+ leaders',
+  { file: 'gatherings-conclave-2025-thumb.jpg', pos: '53% 50%', youtube: 'IX37EZMgW-k', label: 'INDIA HR CONCLAVE 2025', title: 'Empower. Upskill. Grow.', watch: 'Watch India HR Conclave 2025', meta: '4 April 2025 · Courtyard by Marriott, Bengaluru · 200+ leaders',
     intro: 'Over 200 founders, CXOs and leaders came together for a packed day of conversations that mattered. From shaping personal presence and tackling burnout to building more inclusive, growth-focused workplaces.',
     peopleLabel: 'AWARD WINNERS', people: [['Rajesh Pal', 'Thought Leader of the Year · Head HR, American Air Filter'], ['Aparna Sharma', 'Woman Leader of the Year · Author & HR Thought Leader'], ['Gloria Davis', 'Talent Acquisition Leader Award · MBB Labs'], ['Prabhakar Jaiswal', 'Talent Acquisition Leader Award · Syngene International']] },
-  { file: 'gatherings-mixer-2024.jpg', pos: '50% 62%', youtube: '5vAor18fHLY', label: 'INDIA HR MIXER 2024', title: 'India HR Mixer', watch: 'Watch India HR Mixer 2024', meta: 'Mumbai',
+  { file: 'gatherings-mixer-2024-panel.jpg', pos: '100% 50%', youtube: '5vAor18fHLY', label: 'INDIA HR MIXER 2024', title: 'India HR Mixer', watch: 'Watch India HR Mixer 2024', meta: 'Mumbai',
     intro: 'A focused circle of HR and business leaders came together to reflect on what truly supports people at work. From financial wellness to evolving employee expectations, the day was rooted in honest dialogue and meaningful exchange.',
     peopleLabel: 'COMPANIES IN THE ROOM', people: [['Zepto', 'HR Mixer 2024'], ['Borosil', 'HR Mixer 2024'], ['Welspun', 'HR Mixer 2024'], ['Lalit Suri', 'HR Mixer 2024'], ['HCLTech', 'HR Mixer 2024']] }
 ];
@@ -77,8 +77,11 @@ export const gatheringSrc = (file, size) => `${IMG}/gatherings/${size}/${file}`;
    badge, tags, bio, body (paragraphs): the details page (blog.html), copied from the live post. Review 9 Dec: one details page only,
    so every card opens blog.html, which shows the first post. live: the post's address on the live site. */
 const BLOG = 'https://indiahrcommunity.com/blog/';
-const CDN = 'https://d3eaaex9d02d1j.cloudfront.net/Website_ihrc/users/';
+const CDN = 'https://d3eaaex9d02d1j.cloudfront.net/Website_ihrc/users/';   // the live photo; Review 10 Dec: a local copy of each (assets/images/blogs/authors/<user id>.jpg) is shown, since the shared preview cannot load outside images
 const THUMBS = ['blog-thumb-1.webp', 'blog-thumb-2.png', 'blog-thumb-3.png'].map((f) => `${IMG}/blogs/${f}`);   // Review 9 Dec: every post has a picture; posts without their own reuse these in turn
+// Review 11 Dec: author names shown in one style whatever the live spelling ("SATYAJIT NATH", "anurag kaushik"):
+// each word with only its first letter capital ("Satyajit Nath", "Anurag Kaushik").
+const nameCase = (n) => n.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, sep, ch) => sep + ch.toUpperCase());
 export const BLOGS = [
   { title: 'HR Doesn\'t End at Recruitment: Understanding the Employee Lifecycle', name: 'Aditya Pradhan', role: 'Human Capital Associate', company: 'Mahindra Finance',   /* Review 9 Dec: company as given by the user (live site: NA) */ date: '2026-11-16', slug: 'hr-doesn-t-end-at-recruitment-understanding-the-employee-lifecycle', badge: 'Founding Member', tags: ['Talent Acquisition', 'HR Operations'],
     bio: 'Building people functions, shaping HR foundations and driving talent initiatives. Experienced in Talent Acquisition, HR Operations and HR setup.',
@@ -98,8 +101,8 @@ export const BLOGS = [
       'Because ultimately, behind every HR process, there is a person. And remembering that makes all the difference.'
     ], thumb: `${IMG}/blogs/blog-thumb-1.webp`, img: '2311/profile-1794510884848368431.jpg' },
   { title: 'HRBP role vs Real-time', name: 'anurag kaushik', role: 'Regional Business -HR', company: 'Mahindra Finance', date: '2026-11-03', slug: 'hrbp-role-vs-real-time', thumb: `${IMG}/blogs/blog-thumb-2.png`, img: '2751/profile-1793432169121943967.jpg' },
-  { title: 'HR is Not Just about Policies, Its About People', name: 'SATYAJIT NATH', role: 'Cheif HR Manager', company: 'Shivajyoti Conpro Private Limited', date: '2026-10-28', slug: 'hr-is-not-just-about-policies-its-about-people', thumb: `${IMG}/blogs/blog-thumb-3.png`, img: '2478/profile-1793170504038059433.jpg' },
+  { title: 'HR is Not Just about Policies, Its About People', name: 'SATYAJIT NATH', role: 'Chief HR Manager',   /* Review 11 Dec: spelling corrected (live site: "Cheif") */ company: 'Shivajyoti Conpro Private Limited', date: '2026-10-28', slug: 'hr-is-not-just-about-policies-its-about-people', thumb: `${IMG}/blogs/blog-thumb-3.png`, img: '2478/profile-1793170504038059433.jpg' },
   { title: 'Technology and the Future of Work:', name: 'Kaustav Bhowmick', role: 'Corporate HR', company: 'Mallcom India Limited', date: '2026-10-26', slug: 'technology-and-the-future-of-work', img: '1453/profile-1790750904922674521.jpg' },
   { title: 'Can we be honest about exit interviews for a minute?', name: 'Gururaj G', role: 'AVP HRBP', company: 'Edelweiss Asset Management', date: '2026-09-24', slug: 'can-we-be-honest-about-exit-interviews-for-a-minute', img: '1222/profile-1789655546600243978.jpg' },
   { title: 'Productivity, Learning and Career Growth', name: 'Anjali Vengurlekar', role: 'Lead HR', company: 'JSW Infrastructure Ltd', date: '2026-09-22', slug: 'productivity-learning-and-career-growth', img: '1123/profile-1789643932349961977.jpg' }
-].map((b, i) => ({ ...b, href: 'blog.html', live: BLOG + b.slug, img: CDN + b.img, thumb: b.thumb || THUMBS[i % THUMBS.length] }));
+].map((b, i) => ({ ...b, name: nameCase(b.name), href: 'blog.html', live: BLOG + b.slug, img: `${IMG}/blogs/authors/${b.img.split('/')[0]}.jpg`, photo: CDN + b.img, thumb: b.thumb || THUMBS[i % THUMBS.length] }));

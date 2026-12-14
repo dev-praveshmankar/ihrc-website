@@ -22,10 +22,13 @@ def links(x):
     return re.sub(r'href="#(?!invite")([a-z][\w-]*)"', r'href="index.html#\1"', x)
 
 header, footer = links(header), links(footer)
+# Review 10 Dec: inner pages leave out the homepage-only items Member benefits and Conversations (header and menu).
+header = re.sub(r'\n\s*<a[^>]*href="index\.html#(members|record)"[^>]*>[^<]*</a>', '', header)
 header = header.replace('<a class="nl" href="blogs.html">', '<a class="nl" href="blogs.html" aria-current="page">')
 
 blogs = '''<section class="blogs" aria-labelledby="blogs-h">
   <div class="wrap">
+    <nav class="post__crumb" aria-label="Breadcrumb"><a class="post__home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a><span aria-hidden="true">/</span><span aria-current="page">Blogs</span></nav><!-- Review 10 Dec: breadcrumb on the Blogs list only (the heading below may go) -->
     <div class="blogs__head">
       <h1 id="blogs-h" class="h-xl">Blogs</h1>
     </div>
@@ -47,7 +50,7 @@ blogs = '''<section class="blogs" aria-labelledby="blogs-h">
 
 post = '''<article class="post" data-post>
   <div class="wrap post__wrap">
-    <nav class="post__crumb" aria-label="Breadcrumb"><a href="blogs.html">Blogs</a><span aria-hidden="true">/</span><span aria-current="page" data-post-crumb></span></nav>
+    <a class="post__back" href="blogs.html"><span class="post__back-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>All blogs</a><!-- Review 10 Dec: a back link (arrow in a circle) in place of the "Blogs / title" breadcrumb -->
     <div class="post__grid">
       <div class="post__main">
         <h1 class="post__t" data-post-title></h1>
@@ -99,7 +102,7 @@ def page(cls, note, title, body, js):
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="js/{js}?v=25"></script>
+<script type="module" src="js/{js}?v=37"></script>
 </body>
 </html>
 '''

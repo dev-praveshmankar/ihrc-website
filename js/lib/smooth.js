@@ -23,6 +23,7 @@ function go() { if (!running) { running = true; requestAnimationFrame(tick); } }
 
 function onWheel(e) {
   if (e.ctrlKey || e.defaultPrevented) return;
+  if (document.querySelector('dialog[open]')) return;   // Review 11 Dec: a popup is open, so the page stays put (the popup scrolls itself)
   // let scrollable boxes inside the page (dialogs, carousels) scroll themselves
   for (let el = e.target; el && el !== document.body; el = el.parentElement) {
     if (el.nodeType !== 1) continue;

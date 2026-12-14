@@ -32,3 +32,34 @@
   .menu { position: absolute; top: 100%; left: 0; right: 0; background: var(--ink);
     box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .6); max-height: calc(100svh - 100%); overflow-y: auto; }
 }
+
+/* Review 10 Dec: Past events dropdown (desktop; after the live site's panel). A white card under the header: each event
+   series on the left (name in green, its line in grey), a thin rule, then its years. Opens on hover, focus or click. */
+.nd { position: relative; }
+.nd__btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; font: inherit; cursor: pointer; }
+.nd__chev { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.nd__panel { position: absolute; top: calc(100% + 24px); right: -24px; width: 520px; padding: 12px 32px; background: #fff; color: var(--ink);
+  border-radius: var(--r-sm); box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+.nd__panel::before { content: ""; position: absolute; left: 0; right: 0; top: -24px; height: 24px; }   /* keeps hover alive across the gap */
+.nd:hover .nd__panel, .nd:focus-within .nd__panel, .nd__btn[aria-expanded="true"] + .nd__panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.nd:hover .nd__chev, .nd__btn[aria-expanded="true"] .nd__chev { transform: rotate(180deg); }
+.nd:hover .nd__btn { color: #fff; }
+.nd__row { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 20px 0; }
+.nd__row + .nd__row { border-top: 1px solid #ececec; }
+.nd__info { padding-right: 32px; border-right: 1px solid #ececec; }
+.nd__name { font: 500 18px/1.3 var(--f-head); color: var(--green); }
+.nd__tag { margin-top: 4px; font-size: 14px; color: var(--g-500); }
+.nd__years { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px 24px; padding-top: 2px; }
+.nd__years a { font-size: 16px; color: var(--ink); cursor: pointer; transition: color .2s ease; }
+.nd__years a:hover { color: var(--green); opacity: 1; }
+
+/* Phone and tablet menu: each event series opens to its years. */
+.menu__grp { border-bottom: 1px solid var(--cell-2); }
+.menu__grp summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 14px 0; color: var(--g-100); font-size: 16px; cursor: pointer; }
+.menu__grp summary::-webkit-details-marker { display: none; }
+.menu__grp[open] .nd__chev { transform: rotate(180deg); }
+.menu__sub { display: flex; flex-direction: column; padding: 0 0 8px 16px; }
+.menu__sub a { padding: 10px 0; border-bottom: 0; color: var(--g-300); font-size: 15px; cursor: pointer; }
+.menu__sub a:hover { color: #fff; opacity: 1; }
+.nd__panel { z-index: 5; }   /* Review 10 Dec: above the green scroll-progress line under the header (it was drawn over the panel) */

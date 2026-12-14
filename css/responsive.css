@@ -94,7 +94,7 @@
   .ev__title { font-size: 20px; }
   .why .wrap { padding-top: var(--section-y); padding-bottom: var(--section-y); }
   .teams__lead .h-xl { font-size: 42px; }
-  .programs { gap: 24px 16px; margin-top: 56px; }
+  .programs { gap: 24px 16px; margin-top: 40px; }   /* Review 10 Dec: 40px from the text to the photos on phones (was 56) */
   .prog__t { font-size: 16px; display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }   /* narrow cards: let titles wrap fully instead of cutting them */
   .prog__meta { gap: 10px; }
   .form { grid-template-columns: 1fr; }
@@ -151,4 +151,18 @@
   :root .teams__lead .teams__intro { margin-top: 16px; }
   :root :is(.teams__intro, .teams__body) { max-width: none; margin-left: 0; margin-right: 0; }   /* Teams text full width on phones */
   :root :is(.record .sec-intro p, .gath__hint, .teams__p, .why__body p) { font-size: 14px; }   /* intro and body paragraphs 14px on phones */
+}
+
+/* Review 10 Dec: "The community in numbers" and "Members from leading organisations" 18px on phones. */
+@media (max-width: 760px) { :root .numbers .numbers__title, :root .logos .logos__title { font-size: 18px; } }   /* specific enough to beat the 24px phone heading rule above */
+
+/* Review 10 Dec: below 1200px the Past events dropdown goes with the other nav links into the menu. */
+@media (max-width: 1200px) { .head__links .nd { display: none; } }
+
+/* Review 11 Dec: above phone size every button is 48px tall, the header "Log In / Sign Up" and menu button included
+   (phones keep 40px, above). */
+@media (min-width: 761px) {
+  :root :is(.btn, .head__cta, .menu-btn, .ucard__cta, .ic__google, .ic__send, .sent__done, .form button, .reg__submit, .reg__cancel, .pj__btn) {
+    min-height: 0; height: 48px; max-height: 48px; padding-top: 0; padding-bottom: 0; }
+  :root .menu-btn { min-width: 48px; }
 }
