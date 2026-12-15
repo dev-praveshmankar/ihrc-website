@@ -115,3 +115,6 @@
 .ev__year { transition: transform .4s var(--ease), color .35s ease; }
 .ev:hover .ev__year, .ev:focus-visible .ev__year { color: #fff; }
 @media (max-width: 760px) { .gath__hint { font-size: 16px; } }   /* Review 8 Dec: intro 16px on phones */
+
+/* Review 14 Dec: phones, narrower event cards so one shows in full and at least half of the next */
+@media (max-width: 760px) { .gath .events .ev { flex-basis: 62%; } }

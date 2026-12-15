@@ -3,14 +3,14 @@
    Also owns the mobile menu and the floating Conclave pill (both depend on the current section). */
 import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from '../lib/motion.js';
 import { $, $$ } from '../lib/dom.js';
-import { UPCOMING_EVENTS } from '../data/content.js';
+import { UPCOMING_EVENTS, SHOW_UPCOMING } from '../data/content.js?v=30';
 
 export function initHeader() {
   const head = $('[data-head]'), prog = $('[data-prog]'), pill = $('[data-pill]');
   const links = $$('[data-nav]');
   // Review 10 Dec: the Upcoming events link (header and menu) shows on every page while UPCOMING_EVENTS has an event,
   // not only on the homepage, where js/sections/upcoming.js also fills the section.
-  if ((UPCOMING_EVENTS || []).length) $$('[data-upcoming-link]').forEach((a) => { a.hidden = false; });
+  if (SHOW_UPCOMING && (UPCOMING_EVENTS || []).length) $$('[data-upcoming-link]').forEach((a) => { a.hidden = false; });
   const dur = prefersReducedMotion() ? 0 : 0.35;
   let hidden = false, pillOn = false, lastY = 0;
 

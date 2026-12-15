@@ -52,7 +52,7 @@ out = f'''{head}<body class="page-join">
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="js/join.js?v=27"></script>
+<script type="module" src="js/join.js?v=28"></script>
 </body>
 </html>
 '''

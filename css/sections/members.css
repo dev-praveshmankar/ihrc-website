@@ -156,3 +156,22 @@
   .members .bcard { grid-template-columns: calc(100cqw - var(--mcard-h) * .8) minmax(0, 1fr); }   /* text column fixed at its full-size width (no rewrap while the card widens); only the photo grows */
   .members .bcard__text .bcard__t, .members .bcard__text .bcard__ul { max-width: calc(50cqw - 144px); }   /* headings and points wrap as before (2-line headings) */
 }
+
+/* Review 14 Dec: benefit cards on Forest green; text, icon tile, ticks and dividers switched to light colours */
+.members .bcard { background: var(--forest); }
+.members .bcard__text { background: radial-gradient(120% 90% at 0% 100%, rgba(118, 221, 172, .14), transparent 60%), var(--forest); }
+.members .bcard__text .bcard__t { color: #fff; }
+.members .bcard__text .bcard__ul li { color: rgba(255, 255, 255, .86); border-top-color: rgba(255, 255, 255, .14); }
+.members .bcard__text .bcard__ul li:last-child { border-bottom-color: rgba(255, 255, 255, .14); }
+.members .bcard__text .bcard__ul svg { background: var(--mint); stroke: var(--forest); }
+.members .bcard__icon { background: linear-gradient(145deg, rgba(118, 221, 172, .28), rgba(118, 221, 172, .1)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+
+/* Review 14 Dec: phones, photo square (1:1); the card still fills the screen, extra room goes to the text panel */
+@media (max-width: 760px) {
+  .members .bcard { height: auto; grid-template-rows: auto auto; }   /* text panel only as tall as its text (no stretching to fill the screen) */
+  .members .bcard__text { padding-bottom: 40px; }   /* 40px between the last point and the photo */
+  .members .bcard__media { aspect-ratio: 1 / 1; height: auto; }
+}
+
+/* Review 14 Dec: desktop, points use the full text column so each fits on one line (heading keeps its 2-line width) */
+@media (min-width: 981px) { .members .bcard__text .bcard__ul { width: max-content; max-width: 100%; } }   /* divider lines end where the longest point ends */

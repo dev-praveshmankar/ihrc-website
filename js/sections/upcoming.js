@@ -4,7 +4,7 @@
    there is at least one event. */
 import { $, $$, esc } from '../lib/dom.js';
 import { gsap, prefersReducedMotion } from '../lib/motion.js';
-import { UPCOMING_EVENTS } from '../data/content.js';
+import { UPCOMING_EVENTS, SHOW_UPCOMING } from '../data/content.js?v=30';
 import { openRegister } from './register.js?v=2';
 
 const ICON = {
@@ -13,9 +13,7 @@ const ICON = {
   venue: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16.5s5.25-4.6 5.25-9a5.25 5.25 0 0 0-10.5 0c0 4.4 5.25 9 5.25 9z"/><circle cx="9" cy="7.5" r="1.9"/></svg>'
 };
 
-// Hidden for now (4 Dec): the section and the header/menu links stay hidden even when UPCOMING_EVENTS has events.
-// Set to true to show them again.
-const SHOW_UPCOMING = true;
+// Hidden for now: SHOW_UPCOMING lives in js/data/content.js (shared with the header links).
 
 export function initUpcoming() {
   if (!SHOW_UPCOMING) return;

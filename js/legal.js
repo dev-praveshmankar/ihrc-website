@@ -1,6 +1,6 @@
 /* Policy pages (terms-of-membership.html, privacy-policy.html, community-rules.html): header, the join card at the foot,
    the blog pages' basic entrance, and the pinned list of sections on the left, which marks the section being read. */
-import { initHeader } from './sections/header.js?v=27';
+import { initHeader } from './sections/header.js?v=28';
 import { initInvite } from './sections/invite.js';
 import { appear } from './sections/appear.js';
 

@@ -23,3 +23,6 @@
 .numbers .accent { color: var(--green); }   /* Review 11 Dec: back to the deep green */
 .numbers .accent { color: var(--green-data); }   /* Review 11 Dec: #049d5e, 3.5:1 on white (AA for the large figures) */
 @media (min-width: 761px) { .num__v { font-size: 74px; } }   /* Review 11 Dec: figures 74px on desktop (were 64px) */
+
+/* Review 14 Dec: phones, each number, label and line centred */
+@media (max-width: 760px) { .num { text-align: center; } .num__l, .num__bar { margin-left: auto; margin-right: auto; } }

@@ -167,7 +167,7 @@
 /* the 981–1200px grid layout doesn't apply here: one centred column */
 .inside--video .inside__grid:has(> .env[hidden]) { display: flex; }
 .inside--video .inside__left { display: flex; }
-@media (prefers-reduced-motion: reduce) { .inside__video { display: none; } .inside__media { background: url("../../assets/video/conclave-2026-poster.jpg") center / cover; } }
+@media (prefers-reduced-motion: reduce) { .inside__video { display: none; } .inside__media { background: url("../../assets/video/ihrc-highlights-poster.webp") center / cover; } }
 /* Scroll-out (js/sections/door.js): the hero squashes and tilts on the light page colour while the numbers section slides over it. */
 .door-scene { background: #00150f; overflow: hidden; }   /* deeper than --forest (#002c21) */
 #numbers, .logos { position: relative; z-index: 2; }   /* above the pinned hero while it is covered (GSAP wraps the hero in a pin-spacer, so no sibling selector) */

@@ -102,7 +102,7 @@ def page(cls, note, title, body, js):
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="js/{js}?v=37"></script>
+<script type="module" src="js/{js}?v=38"></script>
 </body>
 </html>
 '''

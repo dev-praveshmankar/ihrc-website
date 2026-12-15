@@ -111,7 +111,7 @@ for key, name in PAGES:
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="js/legal.js?v=34"></script>
+<script type="module" src="js/legal.js?v=35"></script>
 </body>
 </html>
 '''

@@ -87,8 +87,18 @@ export function initRecord() {
     all.forEach((f) => box.appendChild(card(f)));
   }
 
-  if (STATIC) still();
-  else { build(); window.addEventListener('resize', () => { build(); time(); }); }
+  /* Review 14 Dec: phones get the two sliding rows back (top row right to left, bottom left to right, about 2.5 small
+     cards across); desktop and tablet keep the still grid. The phone swipe row is kept in backup/record-mobile-swipe/. */
+  function render() {
+    if (STATIC && !rows()) {
+      if (built !== 'grid') { built = 'grid'; box.classList.remove('files--rows'); still(); }
+      return;
+    }
+    box.classList.remove('files--grid');
+    build();
+  }
+  render();
+  window.addEventListener('resize', () => { render(); if (rows()) time(); });
 
   /* Pointer on a column: it eases down to a quarter of its speed (it keeps moving), and back up when the pointer leaves. */
   const SLOW = 0.25;
@@ -100,7 +110,7 @@ export function initRecord() {
   };
   box.addEventListener('pointerover', (e) => { const c = e.target.closest('.files__col'); if (c && !c.contains(e.relatedTarget)) ease(c, SLOW); });
   box.addEventListener('pointerout', (e) => { const c = e.target.closest('.files__col'); if (c && !c.contains(e.relatedTarget)) ease(c, 1); });
-  if (!STATIC && document.fonts) document.fonts.ready.then(time);
+  if (document.fonts) document.fonts.ready.then(time);
   if (prefersReducedMotion()) box.classList.add('files--still');
 
   /* Curved top edge: starts as a dome when the section comes into view, straight by the time it nears the top. */

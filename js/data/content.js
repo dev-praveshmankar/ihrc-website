@@ -13,10 +13,10 @@ export const LOGOS = [
 
 /* Member benefits: one stacked card each (eyebrow name, heading, points) with a photo on the right (img). */
 export const REASONS = [
-  { name: 'Connect', img: `${IMG}/benefits/benefit-connect.webp?v=2`, title: 'Build connections that matter', points: ['A verified network of HR and business leaders', 'Members-only peer discussions', 'Priority access to IHRC events'], quote: 'The conversations you cannot have on LinkedIn.', alt: 'You at the centre of the table, connecting to the seats around you and the wider network behind each one' },
-  { name: 'Learn', img: `${IMG}/benefits/benefit-learn.webp?v=4`, title: 'Learn from those shaping the industry', points: ['Exclusive webinars and learning sessions', 'Insights and key takeaways from past events', 'Industry research and articles by fellow members'], quote: 'Real answers from people who have been there.', alt: 'One seat at the table speaking while signals travel across the room' },
+  { name: 'Connect', img: `${IMG}/benefits/benefit-connect.jpg`, title: 'Build connections that matter', points: ['A verified network of HR and business leaders', 'Members-only peer discussions', 'Priority access to IHRC events'], quote: 'The conversations you cannot have on LinkedIn.', alt: 'You at the centre of the table, connecting to the seats around you and the wider network behind each one' },
+  { name: 'Learn', img: `${IMG}/benefits/benefit-learn.jpg`, title: 'Learn from those shaping the industry', points: ['Exclusive webinars and learning sessions', 'Insights and key takeaways from past events', 'Industry research and articles by fellow members'], quote: 'Real answers from people who have been there.', alt: 'One seat at the table speaking while signals travel across the room' },
   { name: 'Grow', img: `${IMG}/benefits/benefit-grow.webp?v=4`, title: 'Share your ideas. Build your voice', points: ['Publish your articles on the IHRC portal', 'Contribute to discussions on current HR issues', 'Get recognised for your contributions'], quote: 'Be known for how you think, not just your title.', alt: 'One seat moving to the centre of the table as every other seat points to it' },
-  { name: 'Thrive', img: `${IMG}/benefits/benefit-thrive.webp?v=4`, title: 'Make financial wellbeing part of your workplace', points: ['Complimentary expert-led financial wellbeing sessions', 'Practical insights on personal finance, taxation and financial planning', 'Opportunities to organise sessions for your employees'], stat: '2 in 3 professionals say personal finances add to their stress during work hours.', source: '1 Finance workplace survey, 2026 (637 professionals, six metros)', alt: 'A steady pulse running across the table with every seat lit' }
+  { name: 'Thrive', img: `${IMG}/benefits/benefit-thrive.webp?v=4`, title: 'Make financial wellbeing part of your workplace', points: ['Complimentary financial wellbeing sessions', 'Practical insights on taxation and financial planning', 'Opportunities to organise sessions for your employees'], stat: '2 in 3 professionals say personal finances add to their stress during work hours.', source: '1 Finance workplace survey, 2026 (637 professionals, six metros)', alt: 'A steady pulse running across the table with every seat lit' }
 ];
 
 
@@ -57,6 +57,10 @@ export const EDITIONS = [
    blinking dot) only appear while this list has at least one event; empty it ([]) to hide both.
    where: 'online' shows a video icon, 'venue' a location pin. photo: a file in assets/images/events/speakers/.
    Content from the Figma file IHRC_InDev (Upcoming Events Section). register: the sign-up link (TODO: real link). */
+/* Review 14 Dec: one switch for the whole Upcoming events feature (section, header link and menu link, every page).
+   false hides it even while UPCOMING_EVENTS has events; set true to bring it back. */
+export const SHOW_UPCOMING = false;
+
 export const UPCOMING_EVENTS = [
   { date: 'Friday, Oct 30', time: '4:00 – 5:00 PM', where: 'online', place: 'Google Meet',
     title: 'Building a Financially Confident Workforce',

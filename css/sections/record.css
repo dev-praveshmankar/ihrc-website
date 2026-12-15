@@ -180,3 +180,9 @@
 @media (min-width: 761px) { .record .files.files--grid { row-gap: 20px; } }   /* Review 11 Dec: half of 40px */
 @media (min-width: 761px) { .record .files-wrap { margin-top: 40px; } }   /* Review 11 Dec: 40px under the intro (was 48px) */
 @media (hover: hover) { .file:hover .x { background-color: var(--beige); } }   /* Review 11 Dec: hovering a card turns its highlighted word from mint to beige */
+
+/* Review 14 Dec: phones, two sliding rows again (about 1.6 landscape cards across; 2.5 made them taller than wide) */
+@media (max-width: 760px) {
+  .files--rows .file { width: calc((100vw - 24px) / 1.6); padding: 30px 14px 12px; }   /* landscape: wider than tall, about 1.6 across */
+  .files--rows .file__type { left: 10px; }
+}
