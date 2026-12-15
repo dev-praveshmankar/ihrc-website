@@ -8,7 +8,7 @@ import { initNumbers } from './sections/numbers.js';
 import { initLogos } from './sections/logos.js?v=2';
 import { initUpcoming } from './sections/upcoming.js?v=6';
 import { initRegister } from './sections/register.js?v=2';
-import { initMembers } from './sections/members.js?v=22';
+import { initMembers } from './sections/members.js?v=23';
 import { initRecord } from './sections/record.js?v=3';
 import { initGatherings } from './sections/gatherings.js?v=11';
 import { initTeams } from './sections/teams.js';

@@ -175,3 +175,10 @@
 
 /* Review 14 Dec: desktop, points use the full text column so each fits on one line (heading keeps its 2-line width) */
 @media (min-width: 981px) { .members .bcard__text .bcard__ul { width: max-content; max-width: 100%; } }   /* divider lines end where the longest point ends */
+
+/* Review 15 Dec: phones, the photo stays 1:1 in every card. The stack uses the tallest card's real height (set from
+   js/sections/members.js); when title + card don't fit the screen the title scrolls away and the cards stick near the top. */
+@media (max-width: 760px) {
+  .members.members--tall .members__head { position: relative; top: auto; }
+  .members.members--tall .bcard { top: var(--m); }
+}

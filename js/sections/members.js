@@ -99,4 +99,25 @@ export function initMembers() {
     });
     return () => gsap.set(cards, { clearProps: 'transform,opacity,filter' });
   });
+
+  // Review 15 Dec: phones keep every photo 1:1, so on phones with larger text a card can be taller than the room
+  // under the sticky title. The stack spacing uses the tallest card's real height, and when title + card don't fit
+  // the screen the title scrolls away and the cards stick near the top instead (no card slides over the title).
+  const sec = document.getElementById('members');
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  const fit = () => {
+    if (!sec) return;
+    if (!matchMedia('(max-width: 760px)').matches) { sec.style.removeProperty('--mcard-h'); sec.classList.remove('members--tall'); return; }
+    const h = Math.max(...cards.map((c) => c.offsetHeight));
+    const cs = getComputedStyle(sec);
+    const room = probe.offsetHeight - 2 * parseFloat(cs.getPropertyValue('--m')) - parseFloat(cs.getPropertyValue('--title-h')) - parseFloat(cs.getPropertyValue('--stack-gap'));
+    sec.style.setProperty('--mcard-h', h + 'px');
+    sec.classList.toggle('members--tall', h > room + 1);
+    ScrollTrigger.refresh();
+  };
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
 }
