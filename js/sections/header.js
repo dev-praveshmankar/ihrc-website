@@ -3,7 +3,7 @@
    Also owns the mobile menu and the floating Conclave pill (both depend on the current section). */
 import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from '../lib/motion.js';
 import { $, $$ } from '../lib/dom.js';
-import { UPCOMING_EVENTS, SHOW_UPCOMING } from '../data/content.js?v=30';
+import { UPCOMING_EVENTS, SHOW_UPCOMING } from '../data/content.js?v=31';
 
 export function initHeader() {
   const head = $('[data-head]'), prog = $('[data-prog]'), pill = $('[data-pill]');
