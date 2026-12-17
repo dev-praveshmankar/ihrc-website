@@ -182,3 +182,6 @@
   .members.members--tall .members__head { position: relative; top: auto; }
   .members.members--tall .bcard { top: var(--m); }
 }
+
+/* Thrive photo: keep the speaker on the right in view when the card crops it */
+.bcard__media img[src*="benefit-thrive"] { object-position: 100% 50%; }

@@ -4,7 +4,7 @@
    there is at least one event. */
 import { $, $$, esc } from '../lib/dom.js';
 import { gsap, prefersReducedMotion } from '../lib/motion.js';
-import { UPCOMING_EVENTS, SHOW_UPCOMING } from '../data/content.js?v=31';
+import { UPCOMING_EVENTS, SHOW_UPCOMING } from '../data/content.js?v=32';
 import { openRegister } from './register.js?v=2';
 
 const ICON = {
