@@ -22,20 +22,21 @@ export const REASONS = [
 
 /* Conversation cards: the platform at the top left (Conclave, Mixer or Blog), the topic, and the speaker at the bottom.
    x is the highlighted word in the topic. photo is a file in assets/images/gatherings/speakers/ (see SPEAKER_PHOTOS).
-   PLACEHOLDER: topics and speaker pairings are samples until the content team shares the real cards.
+   Singh and Pradhan have no photo yet (marked red).
    Only the first 6 show (SHOW in js/sections/record.js); the last row fades out. */
 export const CONVERSATIONS = [
-  { platform: 'Conclave', a: 'When ', x: 'AI', b: ' can do the rest, what do we still need people for?', who: 'Padma Priya Saraswatula', role: 'Partner & Executive Director, IBM Consulting' },
-  { platform: 'Blog', a: 'Why ', x: 'financial wellbeing', b: ' belongs in every benefits conversation', who: 'S. Ramann', role: 'Chairperson, PFRDA' },
-  { platform: 'Mixer', a: 'Our people earn well. So why are they ', x: 'running short', b: ' every month?', who: 'Dilip Sinha', role: 'President & CHRO, Jindal Steel Ltd' },
-  { platform: 'Conclave', a: 'How do you convince the board that ', x: 'burnout', b: ' is a business problem?', who: 'Prabir Jha', role: 'Founder & CEO, Prabir Jha People Advisory' },
-  { platform: 'Blog', a: 'Which ', x: 'benefits', b: ' are worth keeping when everyone is cutting costs?', who: 'Mussarat Hussain', role: 'Head of HR, Suzuki R&D Center, India' },
-  { platform: 'Conclave', a: 'Leading teams through ', x: 'change', b: ' without losing the people', who: 'Mukesh Jain', role: 'CTO & Executive Vice President, Capgemini' }
+  { platform: 'Conclave 2026', a: 'What does a team look like when ', x: 'AI', b: ' becomes a team member?', who: 'Mukesh Jain', role: 'CTO & Executive Vice President, Capgemini' },
+  { platform: 'Blog', a: 'HR is not just about ', x: 'policies', b: ', it is about people', who: 'Satyajit Nath', role: 'Chief HR Manager, Shivajyoti Conpro Private Limited' },
+  { platform: 'Conclave 2025', a: 'The 70 or 90 hour work week. ', x: 'Burnout', b: ' or breakthrough?', who: 'Richa Singh', role: 'Co-founder, YourDost' },
+  { platform: 'Member Discussions', a: 'What ', x: 'retention', b: ' strategies actually keep employees from leaving?', who: 'Kaustav Bhowmick', role: 'Corporate HR, Mallcom India Limited' },
+  { platform: 'Conclave 2026', a: 'What does ', x: 'loyalty', b: ' mean in 2026, and can employers still expect it?', who: 'Mussarat Hussain', role: 'Head of HR, Suzuki R&D Center, India' },
+  { platform: 'Member Discussions', a: 'Is ', x: 'Work From Home', b: ' a benefit, an expectation or a business decision?', who: 'Aditya Pradhan', role: 'Human Capital Associate' }
 ];
 
 export const SPEAKER_PHOTOS = {
   'S. Ramann': 'speaker-ramann.jpg', 'Dilip Sinha': 'speaker-sinha.jpg', 'Prabir Jha': 'speaker-jha.jpg',
-  'Mussarat Hussain': 'speaker-hussain.jpg', 'Padma Priya Saraswatula': 'speaker-saraswatula.jpg', 'Mukesh Jain': 'speaker-jain.jpg'
+  'Mussarat Hussain': 'speaker-hussain.jpg', 'Padma Priya Saraswatula': 'speaker-saraswatula.jpg', 'Mukesh Jain': 'speaker-jain.jpg',
+  'Satyajit Nath': 'speaker-nath.jpg', 'Kaustav Bhowmick': 'speaker-bhowmick.jpg'   /* their live blog author photos */
 };
 export const speakerSrc = (file) => `${IMG}/gatherings/speakers/${file}`;
 
