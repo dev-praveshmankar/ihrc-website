@@ -22,7 +22,6 @@ export const REASONS = [
 
 /* Conversation cards: the platform at the top left (Conclave, Mixer or Blog), the topic, and the speaker at the bottom.
    x is the highlighted word in the topic. photo is a file in assets/images/gatherings/speakers/ (see SPEAKER_PHOTOS).
-   Singh and Pradhan have no photo yet (marked red).
    Only the first 6 show (SHOW in js/sections/record.js); the last row fades out. */
 export const CONVERSATIONS = [
   { platform: 'Conclave 2026', a: 'What does a team look like when ', x: 'AI', b: ' becomes a team member?', who: 'Mukesh Jain', role: 'CTO & Executive Vice President, Capgemini' },
@@ -36,7 +35,7 @@ export const CONVERSATIONS = [
 export const SPEAKER_PHOTOS = {
   'S. Ramann': 'speaker-ramann.jpg', 'Dilip Sinha': 'speaker-sinha.jpg', 'Prabir Jha': 'speaker-jha.jpg',
   'Mussarat Hussain': 'speaker-hussain.jpg', 'Padma Priya Saraswatula': 'speaker-saraswatula.jpg', 'Mukesh Jain': 'speaker-jain.jpg',
-  'Satyajit Nath': 'speaker-nath.jpg', 'Kaustav Bhowmick': 'speaker-bhowmick.jpg'   /* their live blog author photos */
+  'Satyajit Nath': 'speaker-nath.jpg?v=2', 'Kaustav Bhowmick': 'speaker-bhowmick.jpg?v=2', 'Aditya Pradhan': 'speaker-pradhan.jpg', 'Richa Singh': 'speaker-singh.jpg?v=2'
 };
 export const speakerSrc = (file) => `${IMG}/gatherings/speakers/${file}`;
 

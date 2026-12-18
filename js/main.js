@@ -9,7 +9,7 @@ import { initLogos } from './sections/logos.js?v=2';
 import { initUpcoming } from './sections/upcoming.js?v=8';
 import { initRegister } from './sections/register.js?v=2';
 import { initMembers } from './sections/members.js?v=25';
-import { initRecord } from './sections/record.js?v=6';
+import { initRecord } from './sections/record.js?v=10';
 import { initGatherings } from './sections/gatherings.js?v=13';
 import { initTeams } from './sections/teams.js';
 import { initGlow } from './sections/glow.js';

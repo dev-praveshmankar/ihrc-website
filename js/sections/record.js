@@ -10,7 +10,7 @@
    The previous grid (last row fading out, cards dropping on scroll-out) is kept in backup/record-grid/. */
 import { gsap, MQ, prefersReducedMotion } from '../lib/motion.js';
 import { $ } from '../lib/dom.js';
-import { CONVERSATIONS, SPEAKER_PHOTOS, speakerSrc } from '../data/content.js?v=35';
+import { CONVERSATIONS, SPEAKER_PHOTOS, speakerSrc } from '../data/content.js?v=39';
 
 const SPEED = 28;   // px per second
 

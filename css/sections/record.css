@@ -34,6 +34,8 @@
 .file__who > span { display: flex; flex-direction: column; min-width: 0; }
 .file__name { font-size: 14px; font-weight: 600; color: var(--ink); }
 .file__role { font-size: 12px; line-height: 1.35; color: var(--g-500); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }   /* up to 2 lines, then … */
+.files:not(.files--rows) .file__who { align-items: flex-start; }
+.files:not(.files--rows) .file__role { min-height: 2.7em; }   /* every card keeps room for 2 lines, so dividers, photos and names line up across a row */
 
 /* Last row: each of its cards fades to transparent toward its bottom (rows are marked by js/sections/record.js). */
 .file.is-fading { pointer-events: none;   /* no hover lift on the faded row */
@@ -187,6 +189,4 @@
   .files--rows .file__type { left: 10px; }
 }
 
-/* TEMP: red marks a missing speaker photo until the content team sends it. Remove once every photo is in. */
-.file__av { background: #fde8e8; outline: 2px dashed #e53935; outline-offset: -2px; }
 
